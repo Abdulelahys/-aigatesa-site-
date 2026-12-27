@@ -1,0 +1,33 @@
+# بوابة Ai — Ai Gate SA
+
+> بوابة Ai موقع عربي للمبتدئين يشرح الذكاء الاصطناعي بلغة بسيطة: أدوات مجانية فعلًا بحدود صريحة، برومبتات جاهزة للنسخ، وشروحات من الصفر. التميمة «شقردي» يجرب الأدوات قبل الزائر ويجيب الزبدة.
+> Ai Gate SA is an Arabic site for beginners explaining AI in simple language: genuinely free tools with explicit limits, copy-ready prompts, and from-scratch guides. Its mascot Shaqardi tests tools before visitors do.
+
+وعدنا: كل أداة نرشحها نذكر حدود خطتها المجانية صراحة (وش تشمل، وش حدّها، هل تحتاج تسجيل دخول أو بطاقة بنكية، ومتى تنتهي) من المصدر الرسمي للأداة، مع تاريخ آخر تحديث للحدود على كل بطاقة وصفحة. وما لم نتحقق منه نسمّيه صراحة بدل تقديره.
+Our promise: every recommended tool lists its free-plan limits explicitly (what is included, the cap, whether sign-in or a bank card is required, and when it ends), taken from the tool's official source, with a last-updated date on every card and page. Anything unverified is labeled as such instead of estimated.
+
+## أهم الصفحات — Key pages
+
+- [الصفحة الرئيسية](https://aigatesa.com/): مكتبة بوابة Ai الكاملة — 8 أدوات مجانية، 80 برومبتًا جاهزًا، 150 شرحًا، وقسم Skills.
+- [تعليم الذكاء الاصطناعي للمبتدئين](https://aigatesa.com/learn-ai/): مسار تعلّم مرتب في 6 خطوات من الصفر بدون دورات مدفوعة.
+- [أفضل أدوات ذكاء اصطناعي مجانية بالعربي](https://aigatesa.com/free-ai-tools/): مقارنة الأدوات الثماني بحدود خططها المجانية الصريحة.
+- [برومبتات جاهزة بالعربي](https://aigatesa.com/ai-prompts/): برومبتات مصنفة للشغل والدراسة والمحتوى واليومي، انسخ والصق.
+- [الذكاء الاصطناعي للموظفين](https://aigatesa.com/ai-for-employees/): إيميل واجتماعات وتقارير ببرومبتات جاهزة تمنع اختراع المعلومات.
+- [الأدوات المجانية](https://aigatesa.com/tools/): فهرس صفحات الأدوات الثماني، لكل أداة صفحة بحدودها ومصدرها.
+- [الشروحات المبسطة](https://aigatesa.com/guides/): شروحات بصيغة أسئلة المبتدئ: أساسيات وشغل ودراسة ويومي وبحث وصور.
+- [كيف نختبر في بوابة Ai؟](https://aigatesa.com/how-we-test/): منهجية التجربة ومصدر حدود المجاني وسياسة عدم بيع الترشيح.
+
+## صفحات الأدوات — Tool pages
+
+- [ChatGPT مجانًا بالعربي](https://aigatesa.com/tools/chatgpt/): وش تشمل الخطة المجانية ووش حدودها للرسائل والصور والملفات.
+- [Gemini مجانًا بالعربي](https://aigatesa.com/tools/gemini/): حدود الاستخدام المجاني ودورات التجدد من المصدر الرسمي.
+- [Claude مجانًا بالعربي](https://aigatesa.com/tools/claude/): حد الجلسة وحدود الملفات في الخطة المجانية.
+- [Perplexity مجانًا بالعربي](https://aigatesa.com/tools/perplexity/): البحث الأساسي والمتقدم وحدوده اليومية والشهرية.
+- [Gemini Notebook مجانًا](https://aigatesa.com/tools/gemini-notebook/): عدد الدفاتر والمصادر في الخطة المجانية للمذاكرة من ملفاتك.
+- [Copilot مجانًا بالعربي](https://aigatesa.com/tools/copilot/): البدء بدون تسجيل دخول وما لم يُنشر رسميًا من حدود.
+- [Leonardo AI مجانًا](https://aigatesa.com/tools/leonardo/): التوكنز اليومية وخصوصية الأعمال في الخطة المجانية.
+- [Canva مجانًا بالعربي](https://aigatesa.com/tools/canva/): رصيد مزايا الذكاء الاصطناعي الشهري في الخطة المجانية.
+
+## تواصل — Contact
+
+- حساب X الرسمي: https://x.com/AIGateSA — للإبلاغ عن خطأ أو حد تغيّر، راسلنا هناك.
