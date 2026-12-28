@@ -1,10 +1,11 @@
 <!doctype html>
+<!-- bundle: deploy assets/favicon.ico also at /favicon.ico and assets/404.html at /404.html; og-image.jpg and mini-mark-192.png stay under /assets/ -->
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="light" />
-<meta name="description" content="بوابة Ai تجمع للمبتدئ العربي 21 أداة ذكاء اصطناعي مجانية مع حدود استخدامها المجاني من مصادر رسمية، و218 برومبتًا و156 شرحًا بلغة بسيطة." />
+<meta name="description" content="بوابة Ai تجمع للمبتدئ العربي 22 أداة ذكاء اصطناعي مجانية مع حدود استخدامها المجاني من مصادر رسمية، و218 برومبتًا و156 شرحًا بلغة بسيطة." />
 <meta name="application-name" content="بوابة Ai" />
 <meta name="apple-mobile-web-app-title" content="بوابة Ai" />
 <meta name="referrer" content="strict-origin-when-cross-origin" />
@@ -18,7 +19,7 @@
 <meta property="og:locale" content="ar_SA" />
 <meta property="og:site_name" content="بوابة Ai" />
 <meta property="og:title" content="أدوات ذكاء اصطناعي مجانية بالعربي للمبتدئين | بوابة Ai" />
-<meta property="og:description" content="بوابة Ai تجمع للمبتدئ العربي 21 أداة ذكاء اصطناعي مجانية مع حدود استخدامها المجاني من مصادر رسمية، و218 برومبتًا و156 شرحًا بلغة بسيطة." />
+<meta property="og:description" content="بوابة Ai تجمع للمبتدئ العربي 22 أداة ذكاء اصطناعي مجانية مع حدود استخدامها المجاني من مصادر رسمية، و218 برومبتًا و156 شرحًا بلغة بسيطة." />
 <meta property="og:image" content="https://aigatesa.com/assets/og-image.jpg" />
 <meta property="og:image:secure_url" content="https://aigatesa.com/assets/og-image.jpg" />
 <meta property="og:image:type" content="image/jpeg" />
@@ -30,12 +31,12 @@
 <meta name="twitter:site" content="@AIGateSA" />
 <meta name="twitter:creator" content="@AIGateSA" />
 <meta name="twitter:title" content="أدوات ذكاء اصطناعي مجانية بالعربي للمبتدئين | بوابة Ai" />
-<meta name="twitter:description" content="بوابة Ai تجمع للمبتدئ العربي 21 أداة ذكاء اصطناعي مجانية مع حدود استخدامها المجاني من مصادر رسمية، و218 برومبتًا و156 شرحًا بلغة بسيطة." />
+<meta name="twitter:description" content="بوابة Ai تجمع للمبتدئ العربي 22 أداة ذكاء اصطناعي مجانية مع حدود استخدامها المجاني من مصادر رسمية، و218 برومبتًا و156 شرحًا بلغة بسيطة." />
 <meta name="twitter:image" content="https://aigatesa.com/assets/og-image.jpg" />
 <meta name="twitter:image:alt" content="بوابة Ai — الذكاء الاصطناعي بلغة بسيطة، مع شقردي بالشماغ الأحمر" />
 <link rel="icon" href="data:image/x-icon;base64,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" sizes="any" />
 <link rel="icon" type="image/png" href="data:image/png;base64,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" />
-<link rel="manifest" href="data:application/octet-stream;base64,ewogICJuYW1lIjogItio2YjYp9io2KkgQWkg4oCUINin2YTYsNmD2KfYoSDYp9mE2KfYtdi32YbYp9i52Yog2KjZhNi62Kkg2KjYs9mK2LfYqSIsCiAgInNob3J0X25hbWUiOiAi2KjZiNin2KjYqSBBaSIsCiAgImRlc2NyaXB0aW9uIjogIjIxINij2K/Yp9ipINiw2YPYp9ihINin2LXYt9mG2KfYudmKINmF2KzYp9mG2YrYqSDZiDIxOCDYqNix2YjZhdio2KrZi9inINmIMTU2INi02LHYrdmL2Kcg2KjZhNi62Kkg2KjYs9mK2LfYqSDZhNmE2YXYqNiq2K/YpiDYp9mE2LnYsdio2YouIiwKICAibGFuZyI6ICJhciIsCiAgImRpciI6ICJydGwiLAogICJzdGFydF91cmwiOiAiaHR0cHM6Ly9haWdhdGVzYS5jb20vIiwKICAic2NvcGUiOiAiaHR0cHM6Ly9haWdhdGVzYS5jb20vIiwKICAiZGlzcGxheSI6ICJzdGFuZGFsb25lIiwKICAiYmFja2dyb3VuZF9jb2xvciI6ICIjRkFGM0U2IiwKICAidGhlbWVfY29sb3IiOiAiIzBBMkE2RSIsCiAgImljb25zIjogWwogICAgewogICAgICAic3JjIjogIm1pbmktbWFyay0xOTIucG5nIiwKICAgICAgInNpemVzIjogIjE5MngxOTIiLAogICAgICAidHlwZSI6ICJpbWFnZS9wbmciLAogICAgICAicHVycG9zZSI6ICJhbnkiCiAgICB9CiAgXQp9Cg==" />
+<link rel="manifest" href="data:application/octet-stream;base64,ewogICJuYW1lIjogItio2YjYp9io2KkgQWkg4oCUINin2YTYsNmD2KfYoSDYp9mE2KfYtdi32YbYp9i52Yog2KjZhNi62Kkg2KjYs9mK2LfYqSIsCiAgInNob3J0X25hbWUiOiAi2KjZiNin2KjYqSBBaSIsCiAgImRlc2NyaXB0aW9uIjogIjIyINij2K/Yp9ipINiw2YPYp9ihINin2LXYt9mG2KfYudmKINmF2KzYp9mG2YrYqSDZiDIxOCDYqNix2YjZhdio2KrZi9inINmIMTU2INi02LHYrdmL2Kcg2KjZhNi62Kkg2KjYs9mK2LfYqSDZhNmE2YXYqNiq2K/YpiDYp9mE2LnYsdio2YouIiwKICAibGFuZyI6ICJhciIsCiAgImRpciI6ICJydGwiLAogICJzdGFydF91cmwiOiAiaHR0cHM6Ly9haWdhdGVzYS5jb20vIiwKICAic2NvcGUiOiAiaHR0cHM6Ly9haWdhdGVzYS5jb20vIiwKICAiZGlzcGxheSI6ICJzdGFuZGFsb25lIiwKICAiYmFja2dyb3VuZF9jb2xvciI6ICIjRkFGM0U2IiwKICAidGhlbWVfY29sb3IiOiAiIzBBMkE2RSIsCiAgImljb25zIjogWwogICAgewogICAgICAic3JjIjogIm1pbmktbWFyay0xOTIucG5nIiwKICAgICAgInNpemVzIjogIjE5MngxOTIiLAogICAgICAidHlwZSI6ICJpbWFnZS9wbmciLAogICAgICAicHVycG9zZSI6ICJhbnkiCiAgICB9CiAgXQp9Cg==" />
 <link rel="apple-touch-icon" href="data:image/png;base64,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" />
 <title>أدوات ذكاء اصطناعي مجانية بالعربي للمبتدئين | بوابة Ai</title>
 <script type="application/ld+json">
@@ -49,7 +50,7 @@
       "name": "بوابة Ai",
       "alternateName": "Bawabat Ai",
       "inLanguage": "ar",
-      "description": "بوابة Ai تجمع للمبتدئ العربي 21 أداة ذكاء اصطناعي مجانية مع حدود استخدامها المجاني من مصادر رسمية، و218 برومبتًا و156 شرحًا بلغة بسيطة.",
+      "description": "بوابة Ai تجمع للمبتدئ العربي 22 أداة ذكاء اصطناعي مجانية مع حدود استخدامها المجاني من مصادر رسمية، و218 برومبتًا و156 شرحًا بلغة بسيطة.",
       "publisher": {
         "@id": "https://aigatesa.com/#organization"
       }
@@ -84,7 +85,7 @@
       "@id": "https://aigatesa.com/#webpage",
       "url": "https://aigatesa.com/",
       "name": "أدوات ذكاء اصطناعي مجانية بالعربي للمبتدئين | بوابة Ai",
-      "description": "بوابة Ai تجمع للمبتدئ العربي 21 أداة ذكاء اصطناعي مجانية مع حدود استخدامها المجاني من مصادر رسمية، و218 برومبتًا و156 شرحًا بلغة بسيطة.",
+      "description": "بوابة Ai تجمع للمبتدئ العربي 22 أداة ذكاء اصطناعي مجانية مع حدود استخدامها المجاني من مصادر رسمية، و218 برومبتًا و156 شرحًا بلغة بسيطة.",
       "inLanguage": "ar",
       "isPartOf": {
         "@id": "https://aigatesa.com/#website"
@@ -124,7 +125,7 @@
           "@id": "https://aigatesa.com/#tools",
           "url": "https://aigatesa.com/#tools",
           "name": "أدوات ذكاء اصطناعي مجانية بالعربي",
-          "description": "21 أداة مجانية مع وش تعطيك مجانًا ومتى يتجدد استخدامك المجاني، من مصادر رسمية.",
+          "description": "22 أداة مجانية مع وش تعطيك مجانًا ومتى يتجدد استخدامك المجاني، من مصادر رسمية.",
           "inLanguage": "ar"
         },
         {
@@ -254,134 +255,140 @@
       "@type": "ItemList",
       "@id": "https://aigatesa.com/#tools-list",
       "url": "https://aigatesa.com/#tools",
-      "name": "21 أداة ذكاء اصطناعي مجانية بالعربي",
+      "name": "22 أداة ذكاء اصطناعي مجانية بالعربي",
       "description": "قائمة أدوات بوابة Ai المجانية، وكل بطاقة تشرح وش تعطيك الأداة مجانًا ومتى يتجدد استخدامك المجاني مع رابط المصدر الرسمي.",
-      "numberOfItems": 21,
+      "numberOfItems": 22,
       "itemListOrder": "https://schema.org/ItemListUnordered",
       "itemListElement": [
         {
           "@type": "ListItem",
           "position": 1,
+          "name": "Muse",
+          "url": "https://aigatesa.com/#tool-muse"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
           "name": "ChatGPT",
           "url": "https://aigatesa.com/#tool-chatgpt"
         },
         {
           "@type": "ListItem",
-          "position": 2,
+          "position": 3,
           "name": "Gemini",
           "url": "https://aigatesa.com/#tool-gemini"
         },
         {
           "@type": "ListItem",
-          "position": 3,
+          "position": 4,
           "name": "Claude",
           "url": "https://aigatesa.com/#tool-claude"
         },
         {
           "@type": "ListItem",
-          "position": 4,
+          "position": 5,
           "name": "Perplexity",
           "url": "https://aigatesa.com/#tool-perplexity"
         },
         {
           "@type": "ListItem",
-          "position": 5,
+          "position": 6,
           "name": "Gemini Notebook",
           "url": "https://aigatesa.com/#tool-notebook"
         },
         {
           "@type": "ListItem",
-          "position": 6,
+          "position": 7,
           "name": "Microsoft Copilot",
           "url": "https://aigatesa.com/#tool-copilot"
         },
         {
           "@type": "ListItem",
-          "position": 7,
+          "position": 8,
           "name": "Leonardo AI",
           "url": "https://aigatesa.com/#tool-leonardo"
         },
         {
           "@type": "ListItem",
-          "position": 8,
+          "position": 9,
           "name": "Canva",
           "url": "https://aigatesa.com/#tool-canva"
         },
         {
           "@type": "ListItem",
-          "position": 9,
+          "position": 10,
           "name": "DeepSeek",
           "url": "https://aigatesa.com/#tool-deepseek"
         },
         {
           "@type": "ListItem",
-          "position": 10,
+          "position": 11,
           "name": "Mistral Vibe",
           "url": "https://aigatesa.com/#tool-mistral"
         },
         {
           "@type": "ListItem",
-          "position": 11,
+          "position": 12,
           "name": "Qwen",
           "url": "https://aigatesa.com/#tool-qwen"
         },
         {
           "@type": "ListItem",
-          "position": 12,
+          "position": 13,
           "name": "Duck.ai",
           "url": "https://aigatesa.com/#tool-duck"
         },
         {
           "@type": "ListItem",
-          "position": 13,
+          "position": 14,
           "name": "Consensus",
           "url": "https://aigatesa.com/#tool-consensus"
         },
         {
           "@type": "ListItem",
-          "position": 14,
+          "position": 15,
           "name": "Gamma",
           "url": "https://aigatesa.com/#tool-gamma"
         },
         {
           "@type": "ListItem",
-          "position": 15,
+          "position": 16,
           "name": "Napkin AI",
           "url": "https://aigatesa.com/#tool-napkin"
         },
         {
           "@type": "ListItem",
-          "position": 16,
+          "position": 17,
           "name": "Adobe Express",
           "url": "https://aigatesa.com/#tool-adobe-express"
         },
         {
           "@type": "ListItem",
-          "position": 17,
+          "position": 18,
           "name": "Recraft",
           "url": "https://aigatesa.com/#tool-recraft"
         },
         {
           "@type": "ListItem",
-          "position": 18,
+          "position": 19,
           "name": "Grammarly",
           "url": "https://aigatesa.com/#tool-grammarly"
         },
         {
           "@type": "ListItem",
-          "position": 19,
+          "position": 20,
           "name": "DeepL",
           "url": "https://aigatesa.com/#tool-deepl"
         },
         {
           "@type": "ListItem",
-          "position": 20,
+          "position": 21,
           "name": "Suno",
           "url": "https://aigatesa.com/#tool-suno"
         },
         {
           "@type": "ListItem",
-          "position": 21,
+          "position": 22,
           "name": "ElevenLabs",
           "url": "https://aigatesa.com/#tool-elevenlabs"
         }
@@ -1795,7 +1802,7 @@
   <noscript>
     <div class="noscript-note">
       <h2>بوابة Ai: أدوات ذكاء اصطناعي مجانية بالعربي للمبتدئين</h2>
-      <p>بوابة Ai تجمع 21 أداة مجانية — منها ChatGPT وGemini وClaude وPerplexity وGemini Notebook وLeonardo AI وCanva — مع وش تعطيك كل أداة مجانًا ومتى يتجدد استخدامك المجاني، و218 برومبتًا جاهزًا وتفاعليًا، و156 شرحًا بلغة بسيطة، وكورس «ابدأ من الصفر» من 5 دروس قصيرة. بدء الخطط المجانية المعروضة لا يحتاج بطاقة بنكية.</p>
+      <p>بوابة Ai تجمع 22 أداة مجانية — منها Muse وChatGPT وGemini وClaude وPerplexity وGemini Notebook وLeonardo AI وCanva — مع وش تعطيك كل أداة مجانًا ومتى يتجدد استخدامك المجاني، و218 برومبتًا جاهزًا وتفاعليًا، و156 شرحًا بلغة بسيطة، وكورس «ابدأ من الصفر» من 5 دروس قصيرة. بدء الخطط المجانية المعروضة لا يحتاج بطاقة بنكية.</p>
       <p>فعّل الجافاسكربت لتجربة البحث والبرومبتات التفاعلية، أو اقرأ الصفحات المستقلة: <a href="https://aigatesa.com/learn-ai/">تعلّم Ai من الصفر</a> · <a href="https://aigatesa.com/free-ai-tools/">أدوات ذكاء اصطناعي مجانية</a> · <a href="https://aigatesa.com/ai-prompts/">برومبتات جاهزة بالعربي</a></p>
     </div>
   </noscript>
@@ -1957,7 +1964,7 @@
   <!-- tools -->
   <section id="tools" aria-labelledby="toolsTitle">
     <div class="wrap">
-      <div class="sec-head"><h2 id="toolsTitle">أي أداة ذكاء اصطناعي مجانية تناسب مهمتك؟</h2><p>الجواب المختصر: للمحادثة والكتابة ابدأ بـ<a href="#tool-chatgpt"><span class="latin">ChatGPT</span></a>، وللبحث بالمصادر <a href="#tool-perplexity"><span class="latin">Perplexity</span></a>، ولمذاكرة ملفاتك <a href="#tool-notebook"><span class="latin">Gemini Notebook</span></a>، وللصور <a href="#tool-leonardo"><span class="latin">Leonardo AI</span></a>. وكل بطاقة من الـ21 أداة تشرح وش تسوي لك، ووش تعطيك مجانًا، ومتى يتجدد استخدامك المجاني — مع رابط المصدر الرسمي. وقارنها بسرعة في <a href="#compare">جدول مقارنة الأدوات المجانية</a>.</p><span class="stamp">آخر تحديث: 28 ديسمبر 2026 — راجعناها من المصادر الرسمية، وتفاصيل الاستخدام المجاني تتغير، فتحقق من مصدر كل أداة قبل أي قرار</span></div>
+      <div class="sec-head"><h2 id="toolsTitle">أي أداة ذكاء اصطناعي مجانية تناسب مهمتك؟</h2><p>الجواب المختصر: للمحادثة والكتابة ابدأ بـ<a href="#tool-muse"><span class="latin">Muse</span></a> أو <a href="#tool-chatgpt"><span class="latin">ChatGPT</span></a>، وللبحث بالمصادر <a href="#tool-perplexity"><span class="latin">Perplexity</span></a>، ولمذاكرة ملفاتك <a href="#tool-notebook"><span class="latin">Gemini Notebook</span></a>، وللصور <a href="#tool-leonardo"><span class="latin">Leonardo AI</span></a>. وكل بطاقة من الـ22 أداة تشرح وش تسوي لك، ووش تعطيك مجانًا، ومتى يتجدد استخدامك المجاني — مع رابط المصدر الرسمي. وقارنها بسرعة في <a href="#compare">جدول مقارنة الأدوات المجانية</a>.</p><span class="stamp">آخر تحديث: 28 ديسمبر 2026 — راجعناها من المصادر الرسمية، وتفاصيل الاستخدام المجاني تتغير، فتحقق من مصدر كل أداة قبل أي قرار</span></div>
       <div class="start-strip" aria-label="ابدأ بثلاث خطوات">
         <div class="ss"><b>1 · اختر وش تبغى تسوي</b><span>إيميل؟ مذاكرة؟ صورة؟ اختر هدفك ونرشّح لك الأداة المناسبة.</span></div>
         <div class="ss"><b>2 · انسخ برومبت جاهز</b><span>218 برومبتًا جاهزًا لك: 176 للنسخ الفوري و42 تفاعليًا بحقول.</span></div>
@@ -1990,7 +1997,7 @@
       </div>
       <div class="compare" id="compare">
         <h3>أي أداة مجانية تناسبك؟ مقارنة سريعة</h3>
-        <p>للمحادثة اليومية ابدأ بـChatGPT، وللبحث بالمصادر Perplexity، ولمذاكرة ملفاتك Gemini Notebook، وللصور Leonardo، وللتصميم Canva. أو قارن أي أداتين بنفسك:</p>
+        <p>للمحادثة اليومية ابدأ بـMuse أو ChatGPT، وللبحث بالمصادر Perplexity، ولمذاكرة ملفاتك Gemini Notebook، وللصور Leonardo، وللتصميم Canva. أو قارن أي أداتين بنفسك:</p>
         <div class="compare-two">
           <div><label for="compareA">الأداة الأولى</label><select id="compareA"></select></div>
           <span class="vs" aria-hidden="true">ضد</span>
@@ -2556,6 +2563,16 @@
   "use strict";
 
   var TOOLS = [
+    { id:"muse", name:"Muse", badge:"Mu", cat:"chat", catLabel:"محادثة وكتابة",
+      answer:"<b>Muse وكيلك الشخصي من Meta</b> ما يكتفي يجاوبك: ينفّذ مهامك خطوة بخطوة بموافقتك، من البحث والترتيب والكتابة إلى متابعة شغلك اليومي. <b>مجاني فعلًا</b> بحد استخدام أسبوعي يتجدد، وبدون بطاقة لبدء المجاني — وتوفره يختلف حسب الدولة.",
+      facts:[["من يستحقها؟","البالغون في الدول المدعومة؛ التوفر يتوسع تدريجيًا ويختلف حسب الدولة، فتحقق من توفره في دولتك عند التسجيل."],
+        ["وش تشمل؟","محادثة وكتابة وبحثًا وتنفيذ مهام متعددة الخطوات بموافقتك، مع ذاكرة لسياقك وتفضيلاتك، من الويب والتطبيق."],
+        ["متى يتجدد استخدامك المجاني؟","حد استخدام أسبوعي مجاني يتجدد؛ الرقم الدقيق غير منشور برقم ثابت، والمهام الطويلة والبحث العميق تستهلكه أسرع. الخطط المدفوعة ترفع حدك الأسبوعي إذا احتجت أكثر."],
+        ["بطاقة أو اشتراك؟","لا بطاقة ولا اشتراك مدفوع لبدء المجاني."],
+        ["موعد نهاية؟","لا موعد نهاية معلن للخطة المجانية في المصدر الرسمي الذي راجعناه؛ تفاصيل الاستخدام المجاني نفسها قد تتغير."]],
+      watch:"لأنه ينفّذ فعليًا، راجع كل خطوة حساسة قبل الموافقة — خصوصًا الإرسال والدفع والحذف — ولا تشاركه بياناتك البنكية أو كلمات المرور.",
+      source:"https://muse.ai", sourceLabel:"الموقع الرسمي لـMuse",
+      related:["#course","كورس ابدأ من الصفر — أول محادثة مجانية خطوة بخطوة"], url:"https://muse.ai" },
     { id:"chatgpt", name:"ChatGPT", badge:"C", cat:"chat", catLabel:"محادثة وكتابة",
       answer:"<b>ChatGPT مساعد محادثة عام من OpenAI</b> ينفع المبتدئ اللي يبغى كتابة وتلخيصًا وأفكارًا وشرحًا وصورًا وصوتًا في مكان واحد. <b>مجاني فعلًا:</b> خطته المجانية تبدأ بدون اشتراك مدفوع وبدون بطاقة.",
       facts:[["من يستحقها؟","أي شخص في دولة مدعومة؛ تقدر تبدأ المحادثة بدون حساب غالبًا، والحساب المجاني يحفظ محادثاتك."],
@@ -4027,6 +4044,7 @@
   ];
 
   var LOGIN = {
+    muse:"يحتاج حسابًا مجانيًا، وبدون بطاقة — والتوفر يختلف حسب الدولة.",
     chatgpt:"تقدر تبدأ بدون حساب غالبًا، وتسجيل الدخول المجاني يحفظ محادثاتك ويفتح مزايا أكثر.",
     gemini:"يحتاج حساب Google — إذا عندك Gmail فأنت جاهز، ما يحتاج تسجيل جديد.",
     claude:"يحتاج حسابًا مجانيًا بالإيميل، وبدون بطاقة.",
@@ -6330,14 +6348,14 @@
   "use strict";
   var BASE="https://aigatesa.com/";
   var HOME={t:"أدوات ذكاء اصطناعي مجانية بالعربي للمبتدئين | بوابة Ai",
-            d:"بوابة Ai تجمع للمبتدئ العربي 21 أداة ذكاء اصطناعي مجانية مع حدود استخدامها المجاني من مصادر رسمية، و218 برومبتًا و156 شرحًا بلغة بسيطة."};
+            d:"بوابة Ai تجمع للمبتدئ العربي 22 أداة ذكاء اصطناعي مجانية مع حدود استخدامها المجاني من مصادر رسمية، و218 برومبتًا و156 شرحًا بلغة بسيطة."};
   var SECTIONS={
     "top":HOME,
-    "services":{t:"وش تلقى في بوابة Ai؟ كورس وأدوات وبرومبتات مجانية | بوابة Ai",d:"أربع خدمات مجانية للمبتدئ العربي: كورس ابدأ من الصفر، تحويل فكرتك لبرومبت، 21 أداة مجانية بحدود واضحة، و218 برومبتًا جاهزًا وتفاعليًا."},
+    "services":{t:"وش تلقى في بوابة Ai؟ كورس وأدوات وبرومبتات مجانية | بوابة Ai",d:"أربع خدمات مجانية للمبتدئ العربي: كورس ابدأ من الصفر، تحويل فكرتك لبرومبت، 22 أداة مجانية بحدود واضحة، و218 برومبتًا جاهزًا وتفاعليًا."},
     "builder":{t:"حوّل فكرتك إلى برومبت احترافي مجانًا | بوابة Ai",d:"اكتب طلبك بكلماتك العادية واحصل على برومبت مرتب جاهز للنسخ بدون تسجيل، مع ترشيح أفضل أداة مجانية لمهمتك."},
     "course":{t:"تعلّم الذكاء الاصطناعي من الصفر — كورس مجاني من 5 دروس | بوابة Ai",d:"كورس مجاني للمبتدئين: وش هو الذكاء الاصطناعي، أول محادثة مجانية، كتابة طلب مضبوط، استخدامات يومية، والاستخدام الآمن — كل درس 3 دقائق مع تجربة عملية."},
     "prompt-today":{t:"برومبت اليوم: لخّص أي رسالة أو ملف طويل | بوابة Ai",d:"برومبت جاهز يلخّص رسالتك أو ملفك الطويل في نقاط قصيرة مع وش المطلوب منك، تنسخه وتجرّبه فورًا في أداة مجانية."},
-    "tools":{t:"أدوات ذكاء اصطناعي مجانية بالعربي — حدود الاستخدام المجاني | بوابة Ai",d:"21 أداة ذكاء اصطناعي مجانية للمبتدئ العربي: وش تعطيك كل أداة مجانًا، ومتى يتجدد استخدامك المجاني، وهل تحتاج بطاقة — من مصادر رسمية محدّثة."},
+    "tools":{t:"أدوات ذكاء اصطناعي مجانية بالعربي — حدود الاستخدام المجاني | بوابة Ai",d:"22 أداة ذكاء اصطناعي مجانية للمبتدئ العربي: وش تعطيك كل أداة مجانًا، ومتى يتجدد استخدامك المجاني، وهل تحتاج بطاقة — من مصادر رسمية محدّثة."},
     "compare":{t:"مقارنة أدوات الذكاء الاصطناعي المجانية | بوابة Ai",d:"قارن أشهر الأدوات المجانية: الاستخدام اليومي، حدود الاستخدام المجاني، تسجيل الدخول، ودعم العربية — وقارن أي أداتين بنفسك."},
     "prompts":{t:"176 برومبتًا جاهزًا بالعربي للنسخ الفوري | بوابة Ai",d:"مكتبة برومبتات عربية جاهزة للشغل والدراسة والمحتوى والحياة اليومية: انسخ بضغطة، بدّل ما بين الأقواس بمعلوماتك، والصقه في أداة مجانية."},
     "interactive":{t:"42 برومبتًا تفاعليًا بحقول تعبئة ومعاينة | بوابة Ai",d:"برومبتات تفاعلية بالعربي تعبّي حقولها وتعاين النتيجة قبل النسخ، منها 24 مطوّرًا لمواقف يومك الحقيقية."},
