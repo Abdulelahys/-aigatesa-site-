@@ -422,7 +422,8 @@
   .mylib-item{background:#fff;border:1px solid var(--sky-line);border-radius:16px;padding:14px 16px;display:flex;flex-direction:column;gap:8px;min-width:0}
   .mylib-item b{color:var(--navy);line-height:1.45}
   .mylib-item .mi-sub{font-size:.83rem;color:var(--faint)}
-  .mylib-item .mi-text{margin:0;background:var(--cream);border:1px solid var(--cream-line);border-radius:10px;padding:10px 12px;font-size:.9rem;color:var(--ink);white-space:pre-line;word-break:break-word;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+  .mylib-item .mi-text{margin:0;background:var(--cream);border:1px solid var(--cream-line);border-radius:10px;padding:10px 12px;font-size:.9rem;line-height:1.9;color:var(--ink);white-space:pre-line;word-break:break-word}
+  .mylib-item .mi-text .mi-in{display:-webkit-box;-webkit-line-clamp:3;line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
   .mylib-item .mi-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:auto}
   .mylib-item .mi-actions .copy-btn{flex:1;padding:10px 18px;min-height:46px}
   .mi-btn{background:#fff;border:1.5px solid var(--sky-line);color:var(--navy);font-weight:800;border-radius:999px;padding:10px 16px;min-height:46px}
@@ -972,7 +973,8 @@
   .tool-limit-line b{color:var(--navy)}
   .tool-more,.card-more{display:flex;flex-direction:column;gap:10px}
   .tool-more[hidden],.card-more[hidden]{display:none}
-  .prompt .ptext.clamp{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+  .prompt .ptext.clamp .ptext-in{display:-webkit-box;-webkit-line-clamp:3;line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+  .prompt .ptext{line-height:1.9;word-break:break-word}
   .feat-actions-row{display:flex;gap:10px;flex-wrap:wrap}
   .mobile-try{transition:transform .25s ease}
   body:has(.search-panel:not([hidden])) .mobile-try,
@@ -1032,7 +1034,7 @@
   .task-result .tr-limit{margin:0 0 6px;color:var(--muted)}
   .task-result .tr-limit b{color:var(--navy)}
   .task-result .tr-prompt{margin:14px 0 6px;font-weight:900;color:var(--navy)}
-  .task-result .ptext{max-height:150px;overflow:auto}
+  .task-result .ptext{background:var(--cream);border:1px solid var(--cream-line);border-radius:12px;padding:14px 16px;margin:0;font-size:.95rem;line-height:1.9;color:var(--ink);white-space:pre-line;word-break:break-word;max-height:calc(30px + 4*1.9em);overflow:auto}
   .tr-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px;align-items:center}
   .tr-primary{background:var(--sky);color:#fff;border:1.5px solid var(--sky);border-radius:14px;padding:12px 22px;font-weight:900;font-size:1rem;min-height:52px}
   .tr-primary:hover{background:var(--sky-deep)}
@@ -1154,7 +1156,9 @@
   .tool-badge.badge-chatgpt{background:#10A37F;color:#fff}
   .tool-badge.badge-gemini{background:#2563EB;color:#fff}
   .tool-badge.badge-claude{background:#D97757;color:#fff}
-  .tool .answer,.tool-limit-line{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+  .tool .answer{display:-webkit-box;-webkit-line-clamp:3;line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+  .tool-limit-line{line-height:1.9}
+  .tool-limit-line .tll-in{display:-webkit-box;-webkit-line-clamp:3;line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
   .continue-card{background:#fff;border:1px solid #E5DAC4;border-radius:24px;padding:24px}
   .continue-card h3{margin:4px 0 8px;font-size:1.35rem;font-weight:900}
   .lib-extra{margin-top:18px}
@@ -1414,7 +1418,7 @@
       <div class="lessons">
         <details class="lesson" id="lesson-1">
           <summary><span class="lesson-num">1</span><span class="lesson-title">وش هو الذكاء الاصطناعي أصلاً؟</span><span class="lesson-mins">3 دقائق</span></summary>
-          <div class="lesson-body"><p>تخيّل عندك مساعد ذكي جدًا في جوالك أو الكمبيوتر. تكتب له بالعربي العادي مثل ما تكلم صاحبك، وهو يرد عليك: يكتب، يلخّص، يشرح، أو يطلع لك أفكار. هو <b>برنامج تسأله ويجاوبك</b>، مو روبوت ولا شي مخيف.</p><p><b>مثال:</b> رسالة طويلة من المدرسة وما عندك وقت؟ قل له «لخّص لي هذي الرسالة في 3 نقاط» وبيعطيك أهم شي فيها.</p><ul><li>يكتب لك رسالة أو إيميل</li><li>يلخّص كلامًا طويلًا ويشرح ما ما فهمته</li><li>يرتب وقتك ومهامك ويطلع أفكارًا جديدة</li></ul><p><b>انتبه:</b> مو دايم كلامه صح 100٪، راجع المعلومات المهمة. وما يعرف عنك إلا اللي تقوله له.</p>
+          <div class="lesson-body"><p>تخيّل عندك مساعد ذكي جدًا في جوالك أو الكمبيوتر. تكتب له بالعربي العادي مثل ما تكلم صاحبك، وهو يرد عليك: يكتب، يلخّص، يشرح، أو يطلع لك أفكار. هو <b>برنامج تسأله ويجاوبك</b>، مو روبوت ولا شي مخيف.</p><p><b>مثال:</b> رسالة طويلة من المدرسة وما عندك وقت؟ قل له «لخّص لي هذي الرسالة في 3 نقاط» وبيعطيك أهم شي فيها.</p><ul><li>يكتب لك رسالة أو إيميل</li><li>يلخّص كلامًا طويلًا ويشرح اللي ما فهمته</li><li>يرتب وقتك ومهامك ويطلع أفكارًا جديدة</li></ul><p><b>انتبه:</b> مو دايم كلامه صح 100٪، راجع المعلومات المهمة. وما يعرف عنك إلا اللي تقوله له.</p>
             <div class="try-box"><p class="try-box-title">جرّبها بنفسك الحين</p>
             <p class="ptext course-prompt">مرحبا! أنا جديد على الذكاء الاصطناعي. عرّفني بنفسك في 3 أسطر بسيطة، وقل لي 3 أشياء تقدر تساعدني فيها في يومي.</p>
             <button type="button" class="copy-btn course-copy">انسخ البرومبت</button>
@@ -2996,7 +3000,7 @@
       text:"تصرّف كخبير تواصل مهني. حوّل النقاط التالية إلى إيميل احترافي مختصر بالعربية الفصحى البسيطة، موجّه إلى [المدير / العميل / الفريق]، وهدفه [طلب اعتماد / متابعة / اعتذار عن تأخير]. اجعل العنوان واضحًا، واختم بخطوة تالية واحدة محددة.\nالنقاط: [اكتب نقاطك هنا]",
       tip:"كل ما كانت نقاطك أوضح، طلع الإيميل أقرب للي في بالك." },
     { cat:"work", catLabel:"شغل", title:"تلخيص اجتماع وتحويله لمهام",
-      text:"هذا نص اجتماع / ملاحظاتي منه: [الصق النص هنا].\nلخّصه في: 1) أهم القرارات، 2) المهام مع المسؤول عن كل مهمة وموعدها إن ذُكر، 3) نقاط ما زالت مفتوحة وتحتاج متابعة. لا تضف أي معلومة غير موجودة في النص.",
+      text:"هذا نص اجتماع / ملاحظاتي منه: [الصق النص هنا].\nلخّصه في: 1. أهم القرارات، 2. المهام مع المسؤول عن كل مهمة وموعدها إن ذُكر، 3. نقاط ما زالت مفتوحة وتحتاج متابعة. لا تضف أي معلومة غير موجودة في النص.",
       tip:"جملة «لا تضف معلومة» مهمة — تمنع الأداة من اختراع مهام ما انقالت." },
     { cat:"work", catLabel:"شغل", title:"تحويل أفكار مبعثرة إلى تقرير مرتب",
       text:"عندي أفكار وملاحظات مبعثرة عن [الموضوع]: [الصقها هنا].\nرتّبها في تقرير قصير من صفحة واحدة: مقدمة من سطرين، ثم عناوين فرعية ونقاط تحت كل عنوان، واختم بتوصية عملية واحدة. حافظ على أفكاري كما هي ولا تخترع أرقامًا.",
@@ -3029,7 +3033,7 @@
       text:"ترجم الرسالة التالية إلى [الإنجليزية / العربية] بأسلوب مهذّب وطبيعي يناسب [إيميل عمل / رسالة واتساب / رد على عميل]، ولا تترجم حرفيًا إذا المعنى يحتاج صياغة مختلفة. أعطني الترجمة فقط، ثم سطرًا واحدًا يشرح أي اختيار صياغي مهم.\nالرسالة: [الصق رسالتك هنا]",
       tip:"«لا تترجم حرفيًا» تفرق كثير في الرسائل الحساسة." },
     { cat:"work", catLabel:"شغل", title:"تحضير لاجتماع مهم",
-      text:"عندي اجتماع عن [الموضوع] مع [من سيحضر] وهدفي منه [الهدف]. جهّز لي: 1) أجندة قصيرة ببنود مرتبة بالأهمية، 2) أهم 3 أسئلة لازم أطرحها، 3) اعتراضات محتملة وكيف أرد عليها بهدوء. خلّ التحضير عمليًا ومختصرًا.",
+      text:"عندي اجتماع عن [الموضوع] مع [من سيحضر] وهدفي منه [الهدف]. جهّز لي: 1. أجندة قصيرة ببنود مرتبة بالأهمية، 2. أهم 3 أسئلة لازم أطرحها، 3. اعتراضات محتملة وكيف أرد عليها بهدوء. خلّ التحضير عمليًا ومختصرًا.",
       tip:"ادخل الاجتماع وأنت عارف وش تبي تطلع فيه — هذا نصف النجاح." },
     { cat:"work", catLabel:"شغل", title:"رد هادئ على عميل زعلان",
       text:"وصلني هذا الكلام من عميل زعلان: [الصق رسالته]. اكتب لي ردًا مهذبًا وحازمًا: يعترف بالمشكلة بدون ما يعتذر عن شي ما صار، ويوضح الخطوة التالية وموعدها. أعطني نسخة قصيرة ونسخة أطول شوي، ولا تخترع أي وعد ما قلته لك.",
@@ -3371,7 +3375,7 @@
       fields:[
         {k:"notes",label:"ملاحظات الاجتماع",type:"textarea",ph:"الصق ملاحظاتك أو نص الاجتماع…",ex:"اتفقنا نطلق الصفحة التجريبية أول الشهر. سارة تتابع التصميم. ما حسمّنا ميزانية الإعلان. محمد يراجع النصوص قبل الإطلاق، والموعد ما تحدد."}
       ],
-      tpl:"هذه ملاحظات اجتماع. لا تضف قرارًا أو موعدًا غير مذكور.\n<الملاحظات>\n{{notes}}\n</الملاحظات>\nأخرج النتيجة في جدول بأعمدة: القرار أو المهمة | المسؤول | الموعد | ملاحظة.\nبعد الجدول اكتب قسمين: «غير محسوم» لما لم يُتفق عليه، و«معلومات ناقصة» لما يحتاج تأكيدًا.\nإذا لم يُذكر المسؤول أو الموعد اكتب «غير مذكور» ولا تخمّن." },
+      tpl:"هذه ملاحظات اجتماع. لا تضف قرارًا أو موعدًا غير مذكور.\n— بداية الملاحظات —\n{{notes}}\n— نهاية الملاحظات —\nأخرج النتيجة في جدول بأعمدة: القرار أو المهمة | المسؤول | الموعد | ملاحظة.\nبعد الجدول اكتب قسمين: «غير محسوم» لما لم يُتفق عليه، و«معلومات ناقصة» لما يحتاج تأكيدًا.\nإذا لم يُذكر المسؤول أو الموعد اكتب «غير مذكور» ولا تخمّن." },
     { id:"exec-summary", cat:"work", catLabel:"شغل وموظفون", mins:"3 دقائق", level:"للمبتدئ",
       title:"تقرير تنفيذي في صفحة واحدة",
       when:"عندك مادة طويلة ومديرك يبغى الزبدة.",
@@ -3379,7 +3383,7 @@
       fields:[
         {k:"material",label:"المادة الطويلة",type:"textarea",ph:"الصق المادة هنا، أو اكتب: مرفق ملف",ex:"الصق هنا نص التقرير أو المحاضرة كاملًا، أو اكتب «مرفق ملف» إذا بترفعه في الأداة."}
       ],
-      tpl:"لخّص المادة التالية لمدير مشغول لا يعرف التفاصيل. المادة أولًا وسؤالي في النهاية.\n<المادة>\n{{material}}\n</المادة>\nالمطلوب صفحة واحدة بهذا الترتيب: الخلاصة في 3 أسطر، أهم 5 نتائج مع أرقامها كما وردت، المخاطر أو العوائق، القرار أو الخطوة المقترحة.\nكل رقم أو ادعاء مهم اذكر بجانبه موضعه في المادة باختصار. إذا تعارضت معلومتان نبّهني ولا تحسم التعارض من عندك." },
+      tpl:"لخّص المادة التالية لمدير مشغول لا يعرف التفاصيل. المادة أولًا وسؤالي في النهاية.\n— بداية المادة —\n{{material}}\n— نهاية المادة —\nالمطلوب صفحة واحدة بهذا الترتيب: الخلاصة في 3 أسطر، أهم 5 نتائج مع أرقامها كما وردت، المخاطر أو العوائق، القرار أو الخطوة المقترحة.\nكل رقم أو ادعاء مهم اذكر بجانبه موضعه في المادة باختصار. إذا تعارضت معلومتان نبّهني ولا تحسم التعارض من عندك." },
     { id:"explain-simple", cat:"study", catLabel:"دراسة ومذاكرة", mins:"دقيقتان", level:"للمبتدئ",
       title:"اشرح لي كأني أول مرة أسمعها",
       when:"مفهوم صعب من محاضرة أو كتاب.",
@@ -3399,7 +3403,7 @@
         {k:"hours",label:"ساعاتك يوميًا",type:"text",ph:"مثال: ساعتان",ex:"ساعتان"},
         {k:"material",label:"مادة المذاكرة",type:"textarea",ph:"الصق المادة، أو اكتب: مرفق ملف",ex:"الصق هنا عناوين المحاضرات أو نص المادة، أو اكتب «مرفق ملف» إذا بترفعه في الأداة."}
       ],
-      tpl:"سأعطيك مادة المذاكرة، وعندي {{days}} أيام و{{hours}} ساعات يوميًا. اعتمد على المادة فقط ولا تضف موضوعًا من خارجها.\n<المادة>\n{{material}}\n</المادة>\nاصنع جدولًا يوميًا: الموضوع، ما أذاكره بالضبط، نشاط استرجاع نشط (أسئلة أو شرح بصوت عالٍ)، ومراجعة قصيرة لما سبق.\nرتّب المواضيع حسب الأهمية الظاهرة في المادة، وعلّم ما يبدو أساسيًا بعلامة ★. إذا المادة أطول من الوقت المتاح قل لي صراحة وش أؤجل." },
+      tpl:"سأعطيك مادة المذاكرة، وعندي {{days}} أيام و{{hours}} ساعات يوميًا. اعتمد على المادة فقط ولا تضف موضوعًا من خارجها.\n— بداية المادة —\n{{material}}\n— نهاية المادة —\nاصنع جدولًا يوميًا: الموضوع، ما أذاكره بالضبط، نشاط استرجاع نشط (أسئلة أو شرح بصوت عالٍ)، ومراجعة قصيرة لما سبق.\nرتّب المواضيع حسب الأهمية الظاهرة في المادة، وعلّم ما يبدو أساسيًا بعلامة ★. إذا المادة أطول من الوقت المتاح قل لي صراحة وش أؤجل." },
     { id:"quiz-me", cat:"study", catLabel:"دراسة ومذاكرة", mins:"3 دقائق", level:"للمبتدئ",
       title:"أسئلة اختبار مع تصحيح يعلّم",
       when:"تبي تختبر نفسك، لا تقرأ الحل جاهزًا.",
@@ -3409,7 +3413,7 @@
         {k:"level",label:"المستوى",type:"select",opts:["سهل","متوسط","صعب"],ex:"متوسط"},
         {k:"material",label:"المادة",type:"textarea",ph:"الصق المادة اللي بتختبر نفسك فيها…",ex:"الصق هنا نص الدرس أو ملخص المحاضرة."}
       ],
-      tpl:"من المادة التالية اصنع {{count}} أسئلة اختيار من متعدد بمستوى {{level}}، كل سؤال 4 خيارات متقاربة.\n<المادة>\n{{material}}\n</المادة>\nاعرض الأسئلة أولًا دون الإجابات، وانتظر ردودي. بعد إجابتي صحّح كل سؤال: الإجابة الصحيحة، لماذا هي الصحيحة بدليل من المادة، ولماذا الخيار الذي اخترته خطأ إن أخطأت.\nلا تستخدم معلومة من خارج المادة." },
+      tpl:"من المادة التالية اصنع {{count}} أسئلة اختيار من متعدد بمستوى {{level}}، كل سؤال 4 خيارات متقاربة.\n— بداية المادة —\n{{material}}\n— نهاية المادة —\nاعرض الأسئلة أولًا دون الإجابات، وانتظر ردودي. بعد إجابتي صحّح كل سؤال: الإجابة الصحيحة، لماذا هي الصحيحة بدليل من المادة، ولماذا الخيار الذي اخترته خطأ إن أخطأت.\nلا تستخدم معلومة من خارج المادة." },
     { id:"sourced-answer", cat:"research", catLabel:"بحث وتحقق", mins:"دقيقتان", level:"للمبتدئ",
       title:"جواب بمصادر وتفاصيل الاستخدام المجاني ثقة",
       when:"سؤال مهم وما تبي إجابة واثقة بلا دليل.",
@@ -3427,7 +3431,7 @@
       fields:[
         {k:"claim",label:"الادعاء كما وصلك",type:"textarea",ph:"الصق الادعاء أو الخبر…",ex:"تطبيق جديد يضاعف دخلك في أسبوع دون أي خبرة"}
       ],
-      tpl:"افحص الادعاء التالي فحصًا نقديًا هادئًا: «{{claim}}»\n1) ما الذي يدّعيه بالضبط؟ 2) ما الدليل المقدم؟ 3) هل المصدر أصلي أم ناقل؟ 4) ما المعلومات الناقصة (تاريخ، عينة، مقارنة، شروط)؟ 5) ما التفسيرات البديلة؟\nاختم بحكم من ثلاث درجات: مدعوم / ناقص الدليل / مضلل، مع سبب واحد واضح. لا تجزم بما لا تملك دليله." },
+      tpl:"افحص الادعاء التالي فحصًا نقديًا هادئًا: «{{claim}}»\n1. ما الذي يدّعيه بالضبط؟ 2. ما الدليل المقدم؟ 3. هل المصدر أصلي أم ناقل؟ 4. ما المعلومات الناقصة (تاريخ، عينة، مقارنة، شروط)؟ 5. ما التفسيرات البديلة؟\nاختم بحكم من ثلاث درجات: مدعوم / ناقص الدليل / مضلل، مع سبب واحد واضح. لا تجزم بما لا تملك دليله." },
     { id:"compare-two", cat:"research", catLabel:"بحث وتحقق", mins:"3 دقائق", level:"للمبتدئ",
       title:"قارن خيارين بمعاييرك أنت",
       when:"حيرة بين أداتين أو منتجين أو قرارين.",
@@ -3458,7 +3462,7 @@
       fields:[
         {k:"draft",label:"مسودتك",type:"textarea",ph:"الصق مسودتك مثل ما كتبتها…",ex:"جرّبت اليوم ألخّص تقرير طويل بأداة مجانية. النتيجة وفّرت عليّ وقت، بس راجعت الأرقام بنفسي قبل ما أعتمدها."}
       ],
-      tpl:"أعد صياغة النص التالي بصوت إنسان سعودي بسيط، دون تغيير معناه أو إضافة ادعاءات جديدة.\n<النص>\n{{draft}}\n</النص>\nالشروط: أول سطر يمسك القارئ، جمل قصيرة، مثال واحد ملموس إن وجد في النص، ونهاية بسؤال أو خلاصة عملية. تجنب العبارات التسويقية المبالغ فيها والهاشتاقات إلا إذا طلبتها.\nاعرض نسختين: هادئة، وأقوى قليلًا، واذكر الفرق بينهما في سطر." },
+      tpl:"أعد صياغة النص التالي بصوت إنسان سعودي بسيط، دون تغيير معناه أو إضافة ادعاءات جديدة.\n— بداية النص —\n{{draft}}\n— نهاية النص —\nالشروط: أول سطر يمسك القارئ، جمل قصيرة، مثال واحد ملموس إن وجد في النص، ونهاية بسؤال أو خلاصة عملية. تجنب العبارات التسويقية المبالغ فيها والهاشتاقات إلا إذا طلبتها.\nاعرض نسختين: هادئة، وأقوى قليلًا، واذكر الفرق بينهما في سطر." },
     { id:"short-video", cat:"content", catLabel:"محتوى وسوشال", mins:"3 دقائق", level:"للمبتدئ",
       title:"سكربت فيديو قصير من تجربة حقيقية",
       when:"جرّبت أداة وتبغى فيديو 30 ثانية.",
@@ -3532,7 +3536,7 @@
       fields:[
         {k:"text",label:"النص الفوضوي",type:"textarea",ph:"الصق النص مثل ما هو…",ex:"أحمد دفع 200 يوم الاثنين، سارة 150 الثلاثاء، أحمد دفع 200 مرة ثانية؟ خالد ما دفع بعد."}
       ],
-      tpl:"حوّل النص التالي إلى جدول نظيف جاهز للنسخ إلى Excel أو Google Sheets.\n<النص>\n{{text}}\n</النص>\nاستنتج الأعمدة المناسبة واعرضها أولًا في سطر، ثم الجدول. وحّد صيغة التواريخ والأرقام، ولا تخترع قيمة ناقصة: اكتب «غير مذكور».\nفي النهاية اذكر أي تكرار أو تعارض أو قيمة مشكوك فيها وجدتها، في قائمة قصيرة منفصلة عن الجدول." }
+      tpl:"حوّل النص التالي إلى جدول نظيف جاهز للنسخ إلى Excel أو Google Sheets.\n— بداية النص —\n{{text}}\n— نهاية النص —\nاستنتج الأعمدة المناسبة واعرضها أولًا في سطر، ثم الجدول. وحّد صيغة التواريخ والأرقام، ولا تخترع قيمة ناقصة: اكتب «غير مذكور».\nفي النهاية اذكر أي تكرار أو تعارض أو قيمة مشكوك فيها وجدتها، في قائمة قصيرة منفصلة عن الجدول." }
   ];
   var FSTATE = {};
   FEATURED.forEach(function(p){ FSTATE[p.id] = {}; });
@@ -3715,7 +3719,7 @@
       libList.innerHTML="";
       keys.forEach(function(k){
         var it=SAVED[k], t=savedText(it);
-        var item=el('<div class="mylib-item"><b>'+esc(it.title)+'</b><span class="mi-sub">'+esc(it.sub)+'</span>'+(t?'<p class="mi-text">'+esc(t)+'</p>':'')+'</div>');
+        var item=el('<div class="mylib-item"><b>'+esc(it.title)+'</b><span class="mi-sub">'+esc(it.sub)+'</span>'+(t?'<p class="mi-text"><span class="mi-in">'+esc(t)+'</span></p>':'')+'</div>');
         var acts=el('<div class="mi-actions"></div>');
         if(t){
           var cp=el('<button type="button" class="copy-btn">انسخ البرومبت</button>');
@@ -3791,7 +3795,7 @@
         '<div class="tool-top"><div class="tool-badge badge-'+t.id+'" aria-hidden="true">'+t.badge+'</div>'+'<span class="free-badge">'+((["chatgpt","leonardo","perplexity","duck","recraft","suno","adobe-express"].indexOf(t.id)>-1)?"مجانية يوميًا":"استخدام مجاني")+'</span>'+
         '<div><h3 class="latin">'+t.name+'</h3><span class="cat">'+t.catLabel+'</span></div></div>'+
         '<p class="answer">'+t.answer+'</p>'+
-        '<p class="tool-limit-line"><b>وش تعطيك مجانًا؟</b> '+limitFact[1]+'</p>'+
+        '<p class="tool-limit-line"><span class="tll-in"><b>وش تعطيك مجانًا؟</b> '+limitFact[1]+'</span></p>'+
         '<div class="tool-more"'+(open?'':' hidden')+'>'+
           '<div class="limit"><h4>وش تعطيك مجانًا بالضبط؟</h4><ul class="free-facts">'+facts+'</ul></div>'+
           '<p class="watch">'+t.watch+'</p>'+
@@ -3985,7 +3989,7 @@
     var box=document.getElementById("wizard");
     if(!box)return;
     var QUESTIONS=[
-      {q:"1) وش مهمتك الأساسية؟",opts:[
+      {q:"1. وش مهمتك الأساسية؟",opts:[
         ["أكتب إيميل أو تقرير أو نص",["claude","chatgpt","grammarly","deepseek"]],
         ["أبحث عن معلومة بمصدرها",["perplexity","consensus","gemini","duck"]],
         ["ألخّص ملفاتي أو أذاكر منها",["notebook","claude","gemini","chatgpt"]],
@@ -3993,7 +3997,7 @@
         ["عرض تقديمي أو مخطط",["gamma","canva","napkin"]],
         ["صوت أو موسيقى لمحتواي",["elevenlabs","suno","chatgpt"]]
       ]},
-      {q:"2) وش الأهم عندك؟",opts:[
+      {q:"2. وش الأهم عندك؟",opts:[
         ["أبدأ بسرعة، ولو بدون حساب",{duck:5,perplexity:4,chatgpt:4,copilot:4,canva:2,gamma:2}],
         ["مصادر أقدر أتحقق منها",{perplexity:5,consensus:5,gemini:2,notebook:3}],
         ["عربي قوي من أول مرة",{chatgpt:4,gemini:4,copilot:3,canva:3,claude:2,deepl:3}],
@@ -4001,7 +4005,7 @@
         ["خصوصية: ما أبي حساب ولا تتبع",{duck:6,deepseek:-2,qwen:-2}],
         ["نتيجة بصرية جاهزة للنشر",{canva:4,gamma:4,leonardo:3,napkin:3,"adobe-express":3,recraft:2}]
       ]},
-      {q:"3) كيف تحب تشتغل؟",opts:[
+      {q:"3. كيف تحب تشتغل؟",opts:[
         ["تجربة وحدة سريعة اليوم",{chatgpt:3,duck:3,gamma:2,canva:2,elevenlabs:2}],
         ["أعمق جودة ولو أخذت وقتًا",{claude:4,consensus:3,perplexity:3,deepseek:3,notebook:2,leonardo:2}],
         ["أداة وحدة لكل يومي",{chatgpt:4,gemini:4,copilot:3,qwen:2,canva:2}],
@@ -4269,7 +4273,7 @@
   var MUSE_URL="https://muse.ai";
   var TRY_TOOLS=[["Muse",MUSE_URL],["ChatGPT","https://chatgpt.com"],["Claude","https://claude.ai"],["Gemini","https://gemini.google.com"],["Grok","https://grok.com"]];
   function tryRow(){
-    var row=el('<div class="try-row"><span class="try-label">جرّبه في:</span><a class="muse-pill" href="https://muse.ai" target="_blank" rel="noopener"><span class="latin">Muse</span></a><a href="https://chatgpt.com" target="_blank" rel="noopener"><span class="latin">ChatGPT</span></a><a href="https://claude.ai" target="_blank" rel="noopener"><span class="latin">Claude</span></a><a href="https://gemini.google.com" target="_blank" rel="noopener"><span class="latin">Gemini</span></a><a href="https://grok.com" target="_blank" rel="noopener"><span class="latin">Grok</span></a></div>');
+    var row=el('<div class="try-row"><span class="try-label">جرّبه في:</span></div>');
     TRY_TOOLS.forEach(function(t){
       row.appendChild(el('<a'+(t[0]==="Muse"?' class="muse-pill"':'')+' href="'+t[1]+'" target="_blank" rel="noopener"><span class="latin">'+t[0]+'</span></a>'));
     });
@@ -4362,7 +4366,7 @@
           (p.feat?'<span class="feat-new">مميز</span>':'')+'</div>'+
           (isNew
             ? '<p class="p-when"><b>متى تستخدمه؟</b> '+esc(p.when)+'</p>'
-            : '<p class="ptext'+(open?'':' clamp')+'">'+esc(p.text)+'</p>')+
+            : '<p class="ptext'+(open?'':' clamp')+'"><span class="ptext-in">'+esc(p.text)+'</span></p>')+
           '<div class="card-more"'+(open?'':' hidden')+'>'+
           (isNew
             ? '<p class="p-why"><b>ليش يفرق؟</b> '+esc(p.why)+'</p>'+
@@ -5025,7 +5029,7 @@
 ["daily","عادة جديدة: خطة 7 أيام بس","ابدأ بأصغر نسخة ممكنة من العادة: دقيقتان تكفي|اربطها بشي تسويه أصلًا كل يوم|علّم على كل يوم تنجح فيه، السلسلة تشجعك|إذا فاتك يوم، لا تعوّض بضعف الجهد، ارجع عادي","الاستمرار الصغير يهزم البداية الكبيرة المتقطعة."],
 ["daily","تحضير لموعد طبي: أسئلتك جاهزة","اكتب أعراضك وأسئلتك قبل الموعد، الذاكرة تخون داخل العيادة|اسأل عن التشخيص والخيارات ووش تراقبه بعد الموعد|دوّن إجابات الطبيب وتعليماته قبل ما تطلع|الأداة تجهّز أسئلتك، والتشخيص والعلاج عند طبيبك","أسئلة مكتوبة تعني موعدًا تستفيد منه فعلًا."],
 ["daily","ميزانية شهرية بسيطة بدون تعقيد","اكتب دخلك ومصاريفك الثابتة أولًا بصراحة|خصّص مبلغ ادخار ولو صغيرًا من بداية الشهر|وزّع الباقي على بنود يومية واقعية لحياتك|راجع ميزانيتك آخر الشهر وعدّل بندًا واحدًا","ميزانية تناسب حياتك تستمر، والمثالية تنهار."],
-["daily","اشتراكاتك: وش تستخدمه فعلًا؟","اجمع قائمة اشتراكاتك وأسعارها الشهرية|اسأل عن كل واحد: متى آخر مرة استخدمته فعلًا؟|ألغِ أو أوقف ما ما تستخدمه، واحسب توفيرك السنوي|راجع اشتراكاتك كل كم شهر، تتسلل بهدوء","اشتراك منسي واحد قد يساوي مئات بالسنة."],
+["daily","اشتراكاتك: وش تستخدمه فعلًا؟","اجمع قائمة اشتراكاتك وأسعارها الشهرية|اسأل عن كل واحد: متى آخر مرة استخدمته فعلًا؟|ألغِ أو أوقف اللي ما تستخدمه، واحسب توفيرك السنوي|راجع اشتراكاتك كل كم شهر، تتسلل بهدوء","اشتراك منسي واحد قد يساوي مئات بالسنة."],
 ["daily","خطة ادخار لهدف قريب","حدّد هدفك بمبلغ وتاريخ واضحين|اقسم المبلغ على الشهور تعرف توفيرك الشهري|حوّل التوفير أول الشهر لا آخره من الباقي|إذا الخطة ضاغطة، عدّل المبلغ أو المدة بواقعية","هدف واضح وتحويل مبكر يساويان ادخارًا يتحقق."],
 ["daily","مقارنة الخيارات في جدول قبل ما تقرر","حدّد استخدامك الحقيقي وميزانيتك قبل المقارنة|قارن الخيارات: سعر، وأقوى ميزة، وأكبر عيب، ولمن يناسب|تحقق من السعر النهائي في المتجر قبل الشراء|نام على القرار الكبير ليلة وحدة على الأقل","جدول مقارنة هادئ يهزم حماس العرض المؤقت."],
 ["daily","سفرة مرتبة: برنامج وميزانية وشنطة","برنامج خفيف: نشاطان أو ثلاثة باليوم كأعلى استخدام|ميزانية ببنود مع احتياطي للطوارئ|قائمة شنطة حسب الوجهة والمدة والطقس المتوقع|تحقق بنفسك من الحجوزات والمواعيد والأسعار قبل السفر","تخطيط خفيف قبل السفر يعني استمتاعًا أثقل فيه."],
@@ -5208,7 +5212,7 @@
     function buildIndex(){
       index=[];
       TOOLS.forEach(function(t){
-        index.push({type:"tool",badge:"أداة",title:t.name,sub:t.catLabel+" — تفاصيل الاستخدام المجاني المجاني صريحة",
+        index.push({type:"tool",badge:"أداة",title:t.name,sub:t.catLabel+" — تفاصيل الاستخدام المجاني صريحة",
           hay:normAr(t.name+" "+t.catLabel+" "+strip(t.answer)+" "+(t.watch||"")+" "+
             t.facts.map(function(f){return f[0]+" "+f[1];}).join(" ")),
           go:function(){ goTool(t.id); }});
@@ -5339,28 +5343,54 @@
   document.addEventListener("keydown",function(e){
     if(e.key==="Escape"&&bmOverlay.classList.contains("open")) closeBookmark();
   });
-  /* bottom nav: mark the section currently in view */
+  /* bottom nav: highlight follows the section in view, on scroll and on tap */
   (function(){
-    var items=document.querySelectorAll(".bottom-nav .bn-item");
-    if(!items.length||!("IntersectionObserver" in window))return;
-    var map={top:"top",return:"top",news:"top",library:"my-library",tools:"tools",
-             prompts:"prompts",interactive:"prompts",guides:"prompts",employees:"prompts",
-             skills:"prompts",faq:"top",about:"top"};
-    var io=new IntersectionObserver(function(entries){
-      entries.forEach(function(en){
-        if(!en.isIntersecting)return;
-        var key=map[en.target.id];
-        if(!key)return;
-        items.forEach(function(a){
-          if(a.dataset.nav===key)a.setAttribute("aria-current","true");
-          else a.removeAttribute("aria-current");
-        });
+    var items=Array.prototype.slice.call(document.querySelectorAll(".bottom-nav .bn-item"));
+    if(!items.length)return;
+    /* every section on the page, in order, mapped to its bottom-nav item */
+    var map=[["services","top"],["builder","builder"],["course","course"],
+             ["prompt-today-sec","course"],["tools","tools"],["prompts","builder"],
+             ["library","my-library"],["interactive","builder"],["news","my-library"],
+             ["guides","my-library"],["employees","my-library"],["skills","my-library"],
+             ["faq","my-library"],["about","my-library"]];
+    var secs=map.map(function(m){return {el:document.getElementById(m[0]),key:m[1]};})
+                .filter(function(x){return x.el;});
+    var current="", lockUntil=0;
+    function setCurrent(key){
+      if(key===current)return;
+      current=key;
+      items.forEach(function(a){
+        if(a.dataset.nav===key)a.setAttribute("aria-current","true");
+        else a.removeAttribute("aria-current");
       });
-    },{rootMargin:"-35% 0px -55% 0px"});
-    ["return","news","library","tools","prompts","interactive","guides","employees","skills","faq","about"]
-      .forEach(function(id){var elx=document.getElementById(id);if(elx)io.observe(elx);});
-    var hero=document.querySelector(".hero");
-    if(hero){hero.id=hero.id||"hero";map.hero="top";io.observe(hero);}
+    }
+    function update(){
+      if(Date.now()<lockUntil)return;
+      var probe=window.scrollY+window.innerHeight*0.4, key="top";
+      secs.forEach(function(x){
+        if(x.el.getBoundingClientRect().top+window.scrollY<=probe)key=x.key;
+      });
+      setCurrent(key);
+    }
+    var ticking=false;
+    window.addEventListener("scroll",function(){
+      if(ticking)return; ticking=true;
+      requestAnimationFrame(function(){ticking=false;update();});
+    },{passive:true});
+    window.addEventListener("resize",update);
+    /* a tap highlights its item at once and holds it while the page glides there;
+       grabbing the page by hand hands control back to the scroll position */
+    items.forEach(function(a){
+      a.addEventListener("click",function(){
+        setCurrent(a.dataset.nav);
+        lockUntil=Date.now()+2500;
+      });
+    });
+    window.addEventListener("scrollend",function(){lockUntil=0;update();});
+    ["wheel","touchmove"].forEach(function(ev){
+      window.addEventListener(ev,function(){lockUntil=0;},{passive:true});
+    });
+    update();
   })();
   bmCopy.addEventListener("click",function(){
     copyToClipboard(SITE_URL,
