@@ -361,6 +361,8 @@
     color:#fff;font-weight:700;border-radius:999px;padding:11px 24px;font-size:.98rem;min-height:48px;
   }
   .copy-btn:hover{background:var(--sky-deep)}
+  .prompt-actions .copy-btn{flex:1 1 170px}
+  .copy-btn:disabled{opacity:.55;cursor:not-allowed}
   .copy-btn.done{background:var(--ok);border-color:var(--ok);color:#fff}
   .share-btn{
     background:#fff;border:1.5px solid var(--navy);color:var(--navy);
@@ -409,6 +411,19 @@
   .mylib p{margin:0;color:var(--muted);font-size:.93rem}
   .mylib .mylib-btn{margin-inline-start:auto;background:#fff;border:1.5px solid var(--navy);color:var(--navy);font-weight:800;border-radius:999px;padding:11px 22px;min-height:48px}
   .mylib .mylib-btn:hover{background:var(--cream)}
+  .mylib .mylib-actions{margin-inline-start:auto;display:flex;gap:10px;flex-wrap:wrap}
+  .mylib .mylib-actions .mylib-btn{margin-inline-start:0}
+  .mylib .mylib-limit{flex-basis:100%}
+  .mylib-list{flex-basis:100%;display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+  .mylib-list:empty{display:none}
+  .mylib-item{background:#fff;border:1px solid var(--sky-line);border-radius:16px;padding:14px 16px;display:flex;flex-direction:column;gap:8px;min-width:0}
+  .mylib-item b{color:var(--navy);line-height:1.45}
+  .mylib-item .mi-sub{font-size:.83rem;color:var(--faint)}
+  .mylib-item .mi-text{margin:0;background:var(--cream);border:1px solid var(--cream-line);border-radius:10px;padding:10px 12px;font-size:.9rem;color:var(--ink);white-space:pre-line;word-break:break-word;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+  .mylib-item .mi-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:auto}
+  .mylib-item .mi-actions .copy-btn{flex:1;padding:10px 18px;min-height:46px}
+  .mi-btn{background:#fff;border:1.5px solid var(--sky-line);color:var(--navy);font-weight:800;border-radius:999px;padding:10px 16px;min-height:46px}
+  .skills-warn .save-btn{margin-inline-start:10px}
   .feat-head{max-width:52em;margin:0 0 18px}
   .feat-head h3{margin:0 0 6px;font-size:1.55rem;font-weight:900}
   .feat-head p{margin:0;color:var(--muted)}
@@ -454,7 +469,9 @@
     .f-fields{grid-template-columns:1fr}
     .ch-step{flex-wrap:wrap}
     .ch-step .ch-name{flex-basis:calc(100% - 44px)}
-    .mylib .mylib-btn{margin-inline-start:0;width:100%}
+    .mylib .mylib-actions{margin-inline-start:0;width:100%;flex-direction:column}
+    .mylib .mylib-actions>*{flex:1}
+    .mylib-list{grid-template-columns:1fr}
     .prompt-actions .share-btn{flex:1}
   }
 
@@ -756,7 +773,8 @@
     .cta-row .btn{flex:1 1 0;justify-content:center;padding:12px 10px;font-size:.95rem;text-align:center}
     .guide .g-toggle{padding:16px 14px}
     .guide .g-share{margin-inline-end:12px;padding:8px 14px}
-    .prompt-actions .copy-btn{flex:1}
+    .prompt-actions .copy-btn{flex:1 1 100%}
+    .prompt-actions .save-btn{flex:1}
     .free-facts li{grid-template-columns:1fr;gap:1px}
     .compare{padding:20px 16px}
     .compare table,.compare tbody,.compare tr,.compare th,.compare td{display:block;width:100%}
@@ -842,12 +860,15 @@
   .saved-panel[hidden]{display:none}
   .saved-panel h2{margin:0 0 4px;font-size:1.2rem;font-weight:900}
   .saved-panel .sv-note{margin:0 0 12px;color:var(--muted);font-size:.9rem}
-  .sv-item{display:flex;align-items:center;gap:10px;padding:10px;border:1px solid var(--line);border-radius:14px;margin-bottom:9px}
-  .sv-item .sv-text{flex:1;min-width:0}
+  .sv-item{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:10px;border:1px solid var(--line);border-radius:14px;margin-bottom:9px}
+  .sv-item .sv-text{flex:1 1 100%;min-width:0}
   .sv-item b{display:block;color:var(--navy);line-height:1.45}
   .sv-item span{font-size:.83rem;color:var(--faint)}
   .sv-item a,.sv-item button{flex:none;font-weight:800;font-size:.9rem}
   .sv-remove{background:var(--sky-tint);border:1px solid var(--sky-line);color:var(--navy);border-radius:99px;padding:7px 14px;min-height:40px}
+  .sv-copy{background:var(--sky);border:1.5px solid var(--sky);color:#fff;font-weight:800;border-radius:99px;padding:7px 18px;min-height:40px}
+  .sv-copy.done{background:var(--ok);border-color:var(--ok)}
+  .sv-all{width:100%;margin-top:6px}
   .save-btn{background:#fff;border:1.5px solid var(--sky-line);color:var(--navy);font-weight:800;border-radius:999px;padding:11px 20px;font-size:.95rem;min-height:48px;display:inline-flex;align-items:center;gap:7px}
   .save-btn svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:2}
   .save-btn[aria-pressed="true"]{background:var(--cream);border-color:var(--gold);color:#7A5B10}
@@ -951,8 +972,9 @@
       </button>
       <div class="saved-panel" id="savedPanel" role="dialog" aria-label="محفوظاتي" hidden>
         <h2>محفوظاتي</h2>
-        <p class="sv-note">الأدوات والبرومبتات اللي حفظتها في هذي الزيارة، عشان ترجع لها بسرعة بدون ما تدور من جديد.</p>
+        <p class="sv-note">الأدوات والبرومبتات اللي حفظتها، عشان ترجع لها بسرعة بدون ما تدور من جديد. الحفظ هنا لهذي الزيارة فقط وينمسح إذا أغلقت الصفحة — عشان تبقى عندك، انسخ مكتبتك كلها والصقها في ملاحظاتك.</p>
         <div id="savedList"></div>
+        <button type="button" class="copy-btn sv-all" id="copyAllSavedBtn" disabled>انسخ مكتبتي كلها</button>
       </div>
     </div>
     <div class="search-menu" id="searchMenu">
@@ -1196,10 +1218,14 @@
       </div>
       <div class="mylib" id="my-library">
         <h3>مكتبتي</h3>
-        <p id="myLibCount">مكتبتك فاضية للحين — احفظ برومبتًا وارجع له بسرعة</p>
+        <p id="myLibCount">مكتبتك فاضية للحين — اضغط «احفظ» على أي برومبت وبيتجمع هنا</p>
         <p id="myLibLast">آخر ما تنسخه بيظهر هنا عشان تكمل سلسلته</p>
-        <p>تنبيه صغير: لا تدخل بيانات سرية في الحقول — كلمات مرور أو أرقام هوية أو بيانات بنكية ما تنكتب لأي أداة.</p>
-        <button type="button" class="mylib-btn" id="openSavedBtn">افتح محفوظاتي</button>
+        <div class="mylib-actions">
+          <button type="button" class="copy-btn" id="copyAllLibBtn" disabled>انسخ مكتبتي كلها</button>
+          <button type="button" class="mylib-btn" id="openSavedBtn">افتح محفوظاتي</button>
+        </div>
+        <p class="mylib-limit">الحفظ هنا لهذي الزيارة فقط: إذا أغلقت الصفحة انمسحت مكتبتك من الموقع. عشان تبقى عندك دائمًا، اضغط «انسخ مكتبتي كلها» والصقها في ملاحظات جوالك — بتوصل كنص مرتب جاهز للحفظ عندك. وتنبيه صغير: لا تدخل بيانات سرية في الحقول — كلمات مرور أو أرقام هوية أو بيانات بنكية ما تنكتب لأي أداة.</p>
+        <div class="mylib-list" id="myLibList"></div>
       </div>
       <div class="feat-head">
         <h3>جديد هذا الأسبوع: 18 برومبتًا تفاعليًا <span class="ai">عبّ الحقول وانسخ</span></h3>
@@ -2320,30 +2346,79 @@
   function esc(s){ return s.replace(/&/g,"&amp;").replace(/</g,"&lt;"); }
 
 
-  /* ---- saved items (this visit) ---- */
+  /* ---- saved items (this visit only; copy-all keeps them with the visitor) ---- */
   var SAVED={};
   function savedCount(){return Object.keys(SAVED).length;}
+  function savedText(it){ return it.getText?it.getText():(it.text||""); }
+  function libraryText(){
+    var keys=Object.keys(SAVED);
+    var parts=keys.map(function(k,i){
+      var it=SAVED[k], t=savedText(it);
+      return (i+1)+") "+it.title+"\n"+(t||it.sub);
+    });
+    return "مكتبتي من بوابة Ai\n\n"+parts.join("\n\n---\n\n");
+  }
+  function copyLibrary(btn){
+    if(!savedCount()){showToast("مكتبتك فاضية — احفظ برومبتًا أولًا");return;}
+    copyToClipboard(libraryText(),function(){
+      btnDone(btn,"انسخ مكتبتي كلها","اننسخت مكتبتك كلها — الصقها في ملاحظاتك عشان تبقى عندك بعد إغلاق الصفحة");
+    },function(){btn.textContent="جرّب النسخ مرة ثانية";});
+  }
+  function copySavedItem(it,btn,label){
+    copyToClipboard(savedText(it),function(){
+      btnDone(btn,label,"اننسخ «"+it.title+"» — الصقه في أداتك");
+    },function(){btn.textContent="جرّب النسخ مرة ثانية";});
+  }
   function renderSaved(){
     var list=document.getElementById("savedList");
     var badge=document.getElementById("savedCount");
-    if(!list)return;
+    var libList=document.getElementById("myLibList");
     var keys=Object.keys(SAVED);
-    badge.textContent=keys.length;
-    badge.classList.toggle("show",keys.length>0);
-    if(!keys.length){
-      list.innerHTML='<p class="sv-note">ما حفظت شي بعد. اضغط «احفظ» على أي أداة أو برومبت وبيظهر هنا.</p>';
-      return;
-    }
-    list.innerHTML="";
-    keys.forEach(function(k){
-      var it=SAVED[k];
-      var row=el('<div class="sv-item"><div class="sv-text"><b>'+esc(it.title)+'</b><span>'+esc(it.sub)+'</span></div></div>');
-      var go=el('<button type="button" class="sv-remove">افتح</button>');
-      go.addEventListener("click",function(){closeSaved();it.go();});
-      var rm=el('<button type="button" class="sv-remove">احذف</button>');
-      rm.addEventListener("click",function(){delete SAVED[k];renderSaved();refreshSaveBtns();});
-      row.appendChild(go);row.appendChild(rm);list.appendChild(row);
+    if(badge){badge.textContent=keys.length;badge.classList.toggle("show",keys.length>0);}
+    ["copyAllSavedBtn","copyAllLibBtn"].forEach(function(id){
+      var b=document.getElementById(id); if(b)b.disabled=!keys.length;
     });
+    if(list){
+      if(!keys.length){
+        list.innerHTML='<p class="sv-note">ما حفظت شي بعد. اضغط «احفظ» على أي أداة أو برومبت وبيظهر هنا.</p>';
+      }else{
+        list.innerHTML="";
+        keys.forEach(function(k){
+          var it=SAVED[k];
+          var row=el('<div class="sv-item"><div class="sv-text"><b>'+esc(it.title)+'</b><span>'+esc(it.sub)+'</span></div></div>');
+          if(savedText(it)){
+            var cp=el('<button type="button" class="sv-copy">انسخ</button>');
+            cp.addEventListener("click",function(){copySavedItem(it,cp,"انسخ");});
+            row.appendChild(cp);
+          }
+          var go=el('<button type="button" class="sv-remove">افتح</button>');
+          go.addEventListener("click",function(){closeSaved();it.go();});
+          var rm=el('<button type="button" class="sv-remove">احذف</button>');
+          rm.addEventListener("click",function(){delete SAVED[k];renderSaved();refreshSaveBtns();showToast("انحذف من مكتبتك");});
+          row.appendChild(go);row.appendChild(rm);list.appendChild(row);
+        });
+      }
+    }
+    if(libList){
+      libList.innerHTML="";
+      keys.forEach(function(k){
+        var it=SAVED[k], t=savedText(it);
+        var item=el('<div class="mylib-item"><b>'+esc(it.title)+'</b><span class="mi-sub">'+esc(it.sub)+'</span>'+(t?'<p class="mi-text">'+esc(t)+'</p>':'')+'</div>');
+        var acts=el('<div class="mi-actions"></div>');
+        if(t){
+          var cp=el('<button type="button" class="copy-btn">انسخ البرومبت</button>');
+          cp.addEventListener("click",function(){copySavedItem(it,cp,"انسخ البرومبت");});
+          acts.appendChild(cp);
+        }
+        var go=el('<button type="button" class="mi-btn">افتح</button>');
+        go.addEventListener("click",function(){it.go();});
+        var rm=el('<button type="button" class="mi-btn">احذف</button>');
+        rm.addEventListener("click",function(){delete SAVED[k];renderSaved();refreshSaveBtns();showToast("انحذف من مكتبتك");});
+        acts.appendChild(go);acts.appendChild(rm);
+        item.appendChild(acts);libList.appendChild(item);
+      });
+    }
+    if(typeof updateMyLib==="function")updateMyLib();
   }
   function refreshSaveBtns(){
     document.querySelectorAll("[data-save-key]").forEach(function(b){
@@ -2352,11 +2427,11 @@
       b.querySelector("span").textContent=on?"محفوظ":"احفظ";
     });
   }
-  function saveBtn(key,title,sub,go){
+  function saveBtn(key,title,sub,go,getText){
     var b=el('<button type="button" class="save-btn" data-save-key="'+key+'" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3.5h12V21l-6-4.2L6 21z"/></svg><span>احفظ</span></button>');
     b.addEventListener("click",function(){
-      if(SAVED[key]){delete SAVED[key];showToast("انحذف من محفوظاتك");}
-      else{SAVED[key]={title:title,sub:sub,go:go};showToast("انحفظ — تلقاه في زر المحفوظات فوق");}
+      if(SAVED[key]){delete SAVED[key];showToast("انحذف من مكتبتك");}
+      else{SAVED[key]={title:title,sub:sub,go:go,getText:getText};showToast("انحفظ في مكتبتي — تقدر تنسخه أو تنسخ مكتبتك كلها بزر واحد");}
       renderSaved();refreshSaveBtns();
     });
     return b;
@@ -2383,6 +2458,10 @@
     document.addEventListener("keydown",function(e){
       if(e.key==="Escape"&&!panel.hidden){closeSaved();btn.focus();}
     });
+    ["copyAllSavedBtn","copyAllLibBtn"].forEach(function(id){
+      var b=document.getElementById(id);
+      if(b)b.addEventListener("click",function(){copyLibrary(b);});
+    });
     renderSaved();
   })();
 
@@ -2406,7 +2485,7 @@
         '<span class="free-tag">خطة مجانية بدون بطاقة</span>'+
         '<span class="updated">آخر تحديث للحدود: 28 ديسمبر 2026</span></div>'+
       '</article>');
-    card.querySelector(".tool-foot").appendChild(saveBtn("tool-"+t.id,t.name,t.catLabel+" — أداة مجانية",function(){goTool(t.id);}));
+    card.querySelector(".tool-foot").appendChild(saveBtn("tool-"+t.id,t.name,t.catLabel+" — أداة مجانية",function(){goTool(t.id);},function(){return t.name+" — "+t.catLabel+"\n"+t.url;}));
     toolsGrid.appendChild(card);
   });
 
@@ -2685,12 +2764,12 @@
     }
   }
   function btnDone(btn,label,msg){
-    btn.textContent="تم النسخ ✓"; btn.classList.add("done"); showToast(msg);
+    btn.textContent="اننسخ ✓"; btn.classList.add("done"); showToast(msg);
     setTimeout(function(){btn.textContent=label;btn.classList.remove("done");},2600);
   }
   function copyText(text,btn){
     copyToClipboard(text,
-      function(){ btnDone(btn,"انسخ البرومبت","تم نسخ البرومبت — الصقه في أي أداة فوق وبدّل اللي بين [الأقواس]"); },
+      function(){ btnDone(btn,"انسخ البرومبت","اننسخ البرومبت — الصقه في أي أداة فوق وبدّل اللي بين [الأقواس]"); },
       function(){ btn.textContent="انسخه يدويًا من النص أعلاه"; });
   }
   function shareText(title,text,btn){
@@ -2699,7 +2778,7 @@
       return;
     }
     copyToClipboard(text,
-      function(){ btnDone(btn,"شارك","تم النسخ — الصقه وشاركه وين ما تبغى"); },
+      function(){ btnDone(btn,"شارك","اننسخ — الصقه وشاركه وين ما تبغى"); },
       function(){ btn.textContent="انسخه يدويًا"; });
   }
   function normAr(s){
@@ -2760,8 +2839,8 @@
         renderPrompts();
         var card=promptsGrid.children[pIdx];
         if(card){card.classList.add("search-hit");card.scrollIntoView({block:"start"});setTimeout(function(){card.classList.remove("search-hit");},2600);}
-      });
-      actions.appendChild(btn); actions.appendChild(tryLink); actions.appendChild(sv); actions.appendChild(sh);
+      },function(){return p.text;});
+      actions.appendChild(btn); actions.appendChild(sv); actions.appendChild(tryLink); actions.appendChild(sh);
       card.appendChild(actions);
       promptsGrid.appendChild(card);
     });
@@ -2809,7 +2888,7 @@
   function updateMyLib(){
     var c=document.getElementById("myLibCount");
     var l=document.getElementById("myLibLast");
-    if(c)c.textContent=savedCount()?("عندك "+savedCount()+" محفوظ في مكتبتك"):"مكتبتك فاضية للحين — احفظ برومبتًا وارجع له بسرعة";
+    if(c)c.textContent=savedCount()?("عندك "+savedCount()+" محفوظ في مكتبتك — انسخ أي واحد، أو مكتبتك كلها بزر واحد"):"مكتبتك فاضية للحين — اضغط «احفظ» على أي برومبت وبيتجمع هنا";
     if(l)l.textContent=lastCopiedTitle?("آخر ما نسخت: "+lastCopiedTitle):"آخر ما تنسخه بيظهر هنا عشان تكمل سلسلته";
   }
   function openFeatured(id){
@@ -2850,6 +2929,7 @@
         preview.textContent=t;
         var missing=p.fields.filter(function(f){return !(FSTATE[p.id][f.k]||"").trim();}).length;
         words.textContent=featWords(t)+" كلمة تقريبًا"+(missing?(" · باقي "+missing+" حقل يظهر بين [أقواس] لين تعبّيه"):" · كل الحقول معبّأة، جاهز للنسخ");
+        if(SAVED["feat-"+p.id])renderSaved();
       }
       p.fields.forEach(function(f){
         var wrap=el('<div class="f-field'+(f.type==="textarea"?' f-wide':'')+'"></div>');
@@ -2881,7 +2961,7 @@
       copyBtn.addEventListener("click",function(){
         copyToClipboard(featText(p),function(){
           lastCopiedTitle=p.title; updateMyLib();
-          btnDone(copyBtn,"انسخ البرومبت","تم نسخ «"+p.title+"» بحقولك — الصقه في أداتك وكمّل بالخطوة التالية تحت البطاقة");
+          btnDone(copyBtn,"انسخ البرومبت","اننسخ «"+p.title+"» بحقولك — الصقه في أداتك وكمّل بالخطوة التالية تحت البطاقة");
         },function(){copyBtn.textContent="انسخه يدويًا من المعاينة أعلاه";});
       });
       var exBtn=el('<button type="button" class="share-btn">عبّ مثالًا جاهزًا</button>');
@@ -2903,15 +2983,15 @@
         refresh();
       });
       var tryLink=el('<a class="try-btn" href="https://chatgpt.com" target="_blank" rel="noopener">جرّبه في <span class="latin">ChatGPT</span> ←</a>');
-      var sv=saveBtn("feat-"+p.id,p.title,p.catLabel+" — برومبت تفاعلي",function(){openFeatured(p.id);});
+      var sv=saveBtn("feat-"+p.id,p.title,p.catLabel+" — برومبت تفاعلي",function(){openFeatured(p.id);},function(){return featText(p);});
       var sh=el('<button type="button" class="share-btn">شارك</button>');
       sh.addEventListener("click",function(){
         shareText("برومبت تفاعلي من بوابة Ai: "+p.title,
           "برومبت تفاعلي من بوابة Ai — "+p.title+"\n"+p.when+"\nعبّ الحقول وانسخه من هنا:\nhttps://aigatesa.com/#prompt-"+p.id+
           "\n\nالذكاء الاصطناعي بلغة بسيطة — تابع @AIGateSA على X", sh);
       });
-      actions.appendChild(copyBtn); actions.appendChild(exBtn); actions.appendChild(tryLink);
-      actions.appendChild(sv); actions.appendChild(sh); actions.appendChild(clearBtn);
+      actions.appendChild(copyBtn); actions.appendChild(sv); actions.appendChild(exBtn); actions.appendChild(tryLink);
+      actions.appendChild(sh); actions.appendChild(clearBtn);
       card.appendChild(actions);
       var nextBox=el(
         '<div class="f-next"><p><b>الخطوة التالية بعد النتيجة:</b> '+esc(p.next)+'</p></div>');
@@ -2919,7 +2999,7 @@
       nextBtn.addEventListener("click",function(){
         copyToClipboard(p.next,function(){
           lastCopiedTitle=p.title+" — الخطوة التالية"; updateMyLib();
-          btnDone(nextBtn,"انسخ الخطوة التالية","تم نسخ الخطوة التالية — الصقها في نفس المحادثة بعد النتيجة");
+          btnDone(nextBtn,"انسخ الخطوة التالية","اننسخت الخطوة التالية — الصقها في نفس المحادثة بعد النتيجة");
         },function(){nextBtn.textContent="انسخها يدويًا من النص أعلاه";});
       });
       nextBox.appendChild(nextBtn);
@@ -2947,7 +3027,7 @@
       });
       chainCopy.addEventListener("click",function(){
         copyToClipboard(chainValue,function(){
-          btnDone(chainCopy,"انسخ سلسلة المتابعة","تم نسخ سلسلة المتابعة — الصقها في نفس المحادثة");
+          btnDone(chainCopy,"انسخ سلسلة المتابعة","اننسخت سلسلة المتابعة — الصقها في نفس المحادثة");
         },function(){chainCopy.textContent="انسخها يدويًا من النص أعلاه";});
       });
       chain.appendChild(chainCopy);
@@ -3015,7 +3095,7 @@
       btn.addEventListener("click",function(){
         copyToClipboard(item.text,function(){
           lastCopiedTitle=item.title; updateMyLib();
-          btnDone(btn,"انسخ برومبت اليوم","تم نسخ برومبت اليوم — الصقه في أداتك وبدّل اللي بين [الأقواس]");
+          btnDone(btn,"انسخ برومبت اليوم","اننسخ برومبت اليوم — الصقه في أداتك وبدّل اللي بين [الأقواس]");
         },function(){btn.textContent="جرّب النسخ مرة ثانية";});
       });
     }
@@ -3075,13 +3155,18 @@
   featFromHash();
 
   /* ---- employees ---- */
-  document.querySelectorAll(".emp").forEach(function(card){
+  document.querySelectorAll(".emp").forEach(function(card,i){
     var hook=card.querySelector("h3").textContent;
     var text=card.querySelector(".ptext").textContent.trim();
     var copyBtn=card.querySelector(".emp-copy");
+    var empActions=card.querySelector(".prompt-actions");
+    var empSave=saveBtn("emp-"+i,hook,"للموظفين — برومبت جاهز",function(){
+      card.scrollIntoView({behavior:window.matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth",block:"start"});
+    },function(){return text;});
+    empActions.insertBefore(empSave,empActions.children[1]);
     copyBtn.addEventListener("click",function(){
       copyToClipboard(text,
-        function(){ btnDone(copyBtn,"انسخ البرومبت","تم نسخ البرومبت — الصقه في ChatGPT وبدّل اللي بين [الأقواس] بمعلوماتك"); },
+        function(){ btnDone(copyBtn,"انسخ البرومبت","اننسخ البرومبت — الصقه في ChatGPT وبدّل اللي بين [الأقواس] بمعلوماتك"); },
         function(){ copyBtn.textContent="انسخه يدويًا من النص أعلاه"; });
     });
     var shareBtn=card.querySelector(".emp-share");
@@ -3100,9 +3185,12 @@
     if(!btn||!text)return;
     btn.addEventListener("click",function(){
       copyToClipboard(text.textContent.trim(),
-        function(){ btnDone(btn,"انسخ طلب الفحص","تم نسخ طلب الفحص — الصقه لوكيلك مع اسم السكيل ورابط مصدره الرسمي"); },
+        function(){ btnDone(btn,"انسخ طلب الفحص","اننسخ طلب الفحص — الصقه لوكيلك مع اسم السكيل ورابط مصدره الرسمي"); },
         function(){ btn.textContent="انسخه يدويًا من النص أعلاه"; });
     });
+    btn.parentNode.appendChild(saveBtn("skill-check","طلب فحص السكيل قبل التثبيت","Skills — برومبت جاهز",function(){
+      btn.scrollIntoView({block:"center"});
+    },function(){return text.textContent.trim();}));
   })();
 
   /* ---- guides library: 8 originals verbatim + 142 new ---- */
