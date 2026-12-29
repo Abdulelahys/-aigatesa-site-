@@ -1,1 +1,214 @@
-{"openapi": "3.1.0", "info": {"title": "بوابة Ai", "version": "1.0.0"}, "paths": {}}
+{
+  "info": {
+    "contact": {
+      "name": "بوابة Ai على X",
+      "url": "https://x.com/AIGateSA"
+    },
+    "description": "مسارات /assets/* و/llms.txt نقاط GET ثابتة حية عند النشر بلا مصادقة. مسارات /api/v1/* مواصفة مقترحة فقط موسومة x-live:false ولا توجد على الخادم حاليًا؛ لا تستدعها. Muse أول دائمًا في أي قائمة. الرعاية إن وجدت مستقبلًا تُوسم sponsored:true ولا تؤثر على الترتيب.",
+    "title": "بوابة Ai — API الكتالوج الثابت ومواصفة API الديناميكية المقترحة",
+    "version": "2.0.0",
+    "x-live-dynamic-api": false,
+    "x-live-static": true
+  },
+  "openapi": "3.1.0",
+  "paths": {
+    "/api/v1/tools": {
+      "get": {
+        "deprecated": true,
+        "description": "مواصفة لتنفيذ مستقبلي إن تقرر تشغيل API ديناميكية. حاليًا استخدم /assets/tools.json وصفِّ محليًا.",
+        "operationId": "listToolsProposed",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "category",
+            "schema": {
+              "enum": [
+                "chat",
+                "research",
+                "design",
+                "writing",
+                "audio"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "accountRequired",
+            "schema": {
+              "enum": [
+                "required",
+                "optional",
+                "none"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "sponsored",
+            "schema": {
+              "type": "boolean"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "count": {
+                      "type": "integer"
+                    },
+                    "tools": {
+                      "items": {
+                        "type": "object"
+                      },
+                      "type": "array"
+                    }
+                  },
+                  "type": "object"
+                }
+              }
+            },
+            "description": "قائمة أدوات بنفس سجلات الكتالوج، Muse أولًا عند غياب التصفية"
+          }
+        },
+        "summary": "مقترح غير منفذ: قائمة أدوات مع تصفية",
+        "x-live": false
+      }
+    },
+    "/api/v1/tools/{id}": {
+      "get": {
+        "deprecated": true,
+        "operationId": "getToolProposed",
+        "parameters": [
+          {
+            "example": "muse",
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            },
+            "description": "سجل الأداة كاملًا مع verification وcommercial وcitation"
+          },
+          "404": {
+            "description": "معرّف غير معروف"
+          }
+        },
+        "summary": "مقترح غير منفذ: سجل أداة واحدة",
+        "x-live": false
+      }
+    },
+    "/assets/mcp.json": {
+      "get": {
+        "operationId": "getMcpManifest",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            },
+            "description": "بيان MCP"
+          }
+        },
+        "summary": "بيان MCP: خادم محلي قابل للتشغيل ومواصفة مستضاف مقترح",
+        "x-live": true
+      }
+    },
+    "/assets/tools.json": {
+      "get": {
+        "operationId": "getToolCatalog",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "https://aigatesa.com/assets/tools.schema.json"
+                }
+              }
+            },
+            "description": "الكتالوج بصيغة tools.schema.json"
+          }
+        },
+        "summary": "كتالوج الأدوات المجانية الكامل (22 أداة، Muse أولًا)",
+        "x-live": true
+      }
+    },
+    "/assets/tools.schema.json": {
+      "get": {
+        "operationId": "getCatalogSchema",
+        "responses": {
+          "200": {
+            "content": {
+              "application/schema+json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            },
+            "description": "JSON Schema draft 2020-12"
+          }
+        },
+        "summary": "مخطط JSON للكتالوج",
+        "x-live": true
+      }
+    },
+    "/llms.txt": {
+      "get": {
+        "operationId": "getLlmsTxt",
+        "responses": {
+          "200": {
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "description": "نص Markdown مختصر"
+          }
+        },
+        "summary": "ملخص الموقع للوكلاء",
+        "x-live": true
+      }
+    }
+  },
+  "servers": [
+    {
+      "description": "الموقع الحي — الملفات الثابتة فقط",
+      "url": "https://aigatesa.com"
+    }
+  ],
+  "x-measurement": {
+    "convention": {
+      "utm_campaign": "free_ai_tools",
+      "utm_content": "{tool-id}",
+      "utm_medium": "agent_catalog",
+      "utm_source": "aigatesa"
+    },
+    "note": "measuredUrl في الكتالوج اختياري للوكلاء؛ url نظيف للبشر.",
+    "principle": "قياس نظيف بلا معرفات شخصية"
+  },
+  "x-trust": {
+    "correctionsUrl": "https://aigatesa.com/developers/#agents-corrections",
+    "ranking": "Muse أول دائمًا بقرار تحريري معلن.",
+    "sponsorshipPolicy": "لا مواضع مرعية حاليًا؛ أي رعاية مستقبلية موسومة «رعاية» وsponsored:true وrel=sponsored، ولا تؤثر على الترتيب."
+  }
+}

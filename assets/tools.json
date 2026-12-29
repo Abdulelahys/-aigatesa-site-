@@ -1,13 +1,1815 @@
 {
+  "$schema": "https://aigatesa.com/assets/tools.schema.json",
   "schemaVersion": "2.0.0",
+  "name": "بوابة Ai — كتالوج الأدوات المجانية",
+  "description": "كتالوج مقروء آليًا لأدوات الذكاء الاصطناعي المجانية في بوابة Ai، مولّد من مصدر بيانات الصفحة نفسه (TOOLS في index.html) حتى لا يختلف عن البطاقات المعروضة للزائر.",
+  "language": "ar",
+  "canonicalUrl": "https://aigatesa.com/",
+  "catalogUrl": "https://aigatesa.com/assets/tools.json",
+  "llmsTxtUrl": "https://aigatesa.com/llms.txt",
+  "version": "2026-12-28.2",
+  "lastVerified": "2026-12-28",
+  "count": 22,
+  "ordering": "Muse أول دائمًا (position 1)، وبقية الأدوات بترتيب عرضها في الصفحة.",
+  "affiliateDisclosure": "قد تحتوي بعض روابط الموقع على روابط تسويقية (أفلييت): إذا اشتركت في خطة مدفوعة عبرها فقد نكسب عمولة بدون تكلفة إضافية عليك، ولا يؤثر ذلك على ترتيب الأدوات ولا على وصف حدود المجاني. روابط هذا الكتالوج بتاريخ آخر تحقق مباشرة لمواقع الأدوات بدون إحالة، وحقل affiliate في كل سجل يوضح حالة رابطه.",
+  "access": "ملف JSON ثابت يُقرأ مباشرة (GET) بلا مصادقة، مع مخطط ومواصفة OpenAPI وخادم MCP محلي قابل للتنزيل والتشغيل. لا توجد API ديناميكية ولا خادم MCP مستضافان حاليًا، فلا تعتمد على أي منهما.",
+  "fields": {
+    "position": "ترتيب الأداة في الكتالوج والصفحة؛ Muse دائمًا 1",
+    "id": "معرّف ثابت، ورابط بطاقتها https://aigatesa.com/#tool-{id}",
+    "freeTier": "حدود الخطة المجانية كما في البطاقة: من يستحقها، وش تشمل، متى يتجدد الاستخدام، بطاقة أو اشتراك، موعد نهاية",
+    "source": "المصدر الرسمي الذي تحققنا منه",
+    "affiliate": "هل رابط url تسويقي (أفلييت)؟",
+    "lastVerified": "تاريخ آخر تحقق من حدود المجاني من المصدر الرسمي",
+    "provider": "الشركة أو الجهة المقدمة للأداة كما تذكرها البطاقة",
+    "aliases": "أسماء سابقة أو بديلة مذكورة في البطاقة",
+    "tasks": "مهام تناسبها الأداة بحسب بطاقتها (وسوم تحريرية، لا ادعاء قدرات إضافية)",
+    "accountRequired": "required | optional | none لبدء الاستخدام المجاني",
+    "cardRequiredToStartFree": "هل بدء المجاني يحتاج بطاقة بنكية؟",
+    "arabicSupport": "حالة التحقق من دعم العربية؛ not_separately_verified تعني لا تستنتجه",
+    "measuredUrl": "رابط اختياري للوكلاء بباراميترات UTM نظيفة موثقة في measurement؛ url يبقى نظيفًا للبشر",
+    "sponsored": "هل موضع الأداة مرعي؟ أي true مستقبلًا يُوسم «رعاية» ظاهريًا",
+    "placement": "editorial حاليًا لكل الأدوات",
+    "related": "رابط داخلي ذو صلة من بطاقة الأداة في الصفحة",
+    "freeTier.renewalCadence": "وتيرة تجدد الاستخدام المجاني بصيغة آلية",
+    "freeTier.numericLimitPublished": "هل نشرت الشركة رقمًا ثابتًا لحد المجاني في المصدر المراجَع؟",
+    "verification": "حالة التحقق ومصدره وتاريخه وطريقته",
+    "commercial": "الأفلييت والرعاية ووسمهما وأثرهما (لا أثر على الترتيب)",
+    "citation": "نص اقتباس جاهز ورابط البطاقة",
+    "correction": "أين وكيف تبلّغ عن خطأ في هذا السجل"
+  },
+  "schemaUrl": "https://aigatesa.com/assets/tools.schema.json",
+  "openApiUrl": "https://aigatesa.com/assets/openapi.json",
+  "mcpManifestUrl": "https://aigatesa.com/assets/mcp.json",
+  "trust": {
+    "verificationMethod": "كل سجل مولّد من مصدر بيانات الصفحة نفسه ومراجَع من المصدر الرسمي المذكور في verification.sourceUrl بتاريخ lastVerified.",
+    "unknownsPolicy": "إذا لم تنشر الشركة رقمًا ثابتًا لحد المجاني أو لم نتحقق من دعم العربية، نقول ذلك صراحة في السجل؛ لا تقدّر رقمًا ولا دعمًا نيابة عنا.",
+    "rankingPolicy": "Muse أول دائمًا بقرار تحريري معلن، وبقية الأدوات بترتيب عرضها في الصفحة. لا الرعاية ولا الأفلييت يغيّران الترتيب أو وصف حدود المجاني.",
+    "corrections": {
+      "url": "https://aigatesa.com/developers/#agents-corrections",
+      "channel": "حساب بوابة Ai على X ‏@AIGateSA أو نموذج التصحيح المنسوخ من قسم الوكلاء",
+      "include": [
+        "اسم الأداة",
+        "المعلومة الخاطئة",
+        "الصواب",
+        "رابط مصدر رسمي"
+      ],
+      "policy": "نراجع التصحيح من المصدر الرسمي، وإذا ثبت نحدّث البطاقة والكتالوج وllms.txt معًا ونرفع تاريخ آخر تحقق."
+    },
+    "sponsorship": {
+      "currentlySponsoredPlacements": [],
+      "policy": "لا توجد مواضع مرعية حاليًا في هذا الكتالوج. أي رعاية مستقبلية تُوسم ظاهريًا بكلمة «رعاية»، ويحمل رابطها rel=\"sponsored noopener\"، ويصير حقل sponsored في سجلها true، ولا تشتري ترتيبًا ولا وصفًا لحدود المجاني.",
+      "affiliateSeparateFromSponsorship": true
+    },
+    "citationPolicy": "اقتبس بحرية مع ذكر بوابة Ai وتاريخ آخر تحقق ورابط بطاقة الأداة citation.url، وارجع لمصدر الأداة الرسمي قبل أي قرار."
+  },
+  "measurement": {
+    "principle": "قياس نظيف: روابط الزوار البشرية نظيفة بدون باراميترات تتبع، وحقل measuredUrl اختياري للوكلاء فقط.",
+    "convention": {
+      "utm_source": "aigatesa",
+      "utm_medium": "agent_catalog",
+      "utm_campaign": "free_ai_tools",
+      "utm_content": "{tool-id}"
+    },
+    "rules": [
+      "لا معرفات شخصية ولا بصمة جهاز ولا معرف مستخدم في باراميترات القياس.",
+      "لا تضف باراميترات غير utm_* الأربعة الموثقة هنا إلى measuredUrl.",
+      "استخدم url النظيف عند العرض على الإنسان، وmeasuredUrl فقط عندما تريد نسبة الإحالة للكتالوج إجمالًا.",
+      "لا تقس النقرات على روابط التصحيح أو الرعاية بمعرفات فردية."
+    ],
+    "events": [
+      "catalog_fetched",
+      "tool_recommended",
+      "tool_link_opened",
+      "correction_reported"
+    ]
+  },
+  "accessDetail": {
+    "staticCatalog": {
+      "status": "live_on_deploy",
+      "method": "GET",
+      "url": "https://aigatesa.com/assets/tools.json",
+      "auth": "none"
+    },
+    "llmsTxt": {
+      "status": "live_on_deploy",
+      "method": "GET",
+      "url": "https://aigatesa.com/llms.txt",
+      "auth": "none"
+    },
+    "openApiSpec": {
+      "status": "specification",
+      "url": "https://aigatesa.com/assets/openapi.json",
+      "note": "يصف نقاط GET الثابتة الحية ومسارات API ديناميكية مقترحة موسومة x-live:false؛ لا تستدعِ المقترحة."
+    },
+    "mcpLocal": {
+      "status": "runnable_locally",
+      "manifestUrl": "https://aigatesa.com/assets/mcp.json",
+      "serverUrl": "https://aigatesa.com/assets/mcp-server.mjs",
+      "note": "خادم MCP محلي مجاني بلا مفاتيح يقرأ هذا الكتالوج؛ لا يوجد خادم MCP مستضاف حاليًا فلا تخترع عنوانًا له."
+    },
+    "hostedApiOrMcp": {
+      "status": "not_implemented",
+      "note": "الاستضافة الحالية ملفات ثابتة؛ أي API ديناميكية أو MCP مستضاف يحتاج قرار تشغيل لاحقًا."
+    }
+  },
   "tools": [
     {
+      "position": 1,
       "id": "muse",
       "name": "Muse",
+      "category": "chat",
+      "categoryLabel": "محادثة وكتابة",
+      "provider": "Meta",
+      "aliases": [],
+      "tasks": [
+        "تنفيذ مهام متعددة الخطوات بموافقتك",
+        "محادثة وكتابة",
+        "بحث وترتيب"
+      ],
+      "summary": "Muse وكيلك الشخصي من Meta ما يكتفي يجاوبك: ينفّذ مهامك خطوة بخطوة بموافقتك، من البحث والترتيب والكتابة إلى متابعة شغلك اليومي. مجاني فعلًا بحد استخدام أسبوعي يتجدد، وبدون بطاقة لبدء المجاني — وتوفره يختلف حسب الدولة.",
+      "freeTier": {
+        "eligibility": "البالغون في الدول المدعومة؛ التوفر يتوسع تدريجيًا ويختلف حسب الدولة، فتحقق من توفره في دولتك عند التسجيل.",
+        "includes": "محادثة وكتابة وبحثًا وتنفيذ مهام متعددة الخطوات بموافقتك، مع ذاكرة لسياقك وتفضيلاتك، من الويب والتطبيق.",
+        "renewal": "حد استخدام أسبوعي مجاني يتجدد؛ الرقم الدقيق غير منشور برقم ثابت، والمهام الطويلة والبحث العميق تستهلكه أسرع. الخطط المدفوعة ترفع حدك الأسبوعي إذا احتجت أكثر.",
+        "cardOrSubscription": "لا بطاقة ولا اشتراك مدفوع لبدء المجاني.",
+        "expiry": "لا موعد نهاية معلن للخطة المجانية في المصدر الرسمي الذي راجعناه؛ تفاصيل الاستخدام المجاني نفسها قد تتغير.",
+        "renewalCadence": "weekly",
+        "numericLimitPublished": false
+      },
+      "watch": "لأنه ينفّذ فعليًا، راجع كل خطوة حساسة قبل الموافقة — خصوصًا الإرسال والدفع والحذف — ولا تشاركه بياناتك البنكية أو كلمات المرور.",
+      "login": "يحتاج حسابًا مجانيًا، وبدون بطاقة — والتوفر يختلف حسب الدولة.",
+      "accountRequired": "required",
+      "cardRequiredToStartFree": false,
+      "arabicSupport": {
+        "status": "not_separately_verified",
+        "note": "لم نتحقق من دعم العربية تحققًا مستقلًا في هذا السجل، فلا تستنتجه من وجودنا في كتالوج عربي."
+      },
       "url": "https://muse.ai",
+      "measuredUrl": "https://muse.ai?utm_source=aigatesa&utm_medium=agent_catalog&utm_campaign=free_ai_tools&utm_content=muse",
       "affiliate": false,
-      "free": true,
-      "lastVerified": "2026-12-28"
+      "sponsored": false,
+      "placement": "editorial",
+      "pageUrl": "https://aigatesa.com/#tool-muse",
+      "related": {
+        "label": "كورس ابدأ من الصفر — أول محادثة مجانية خطوة بخطوة",
+        "url": "https://aigatesa.com/#course"
+      },
+      "source": {
+        "url": "https://muse.ai",
+        "label": "الموقع الرسمي لـMuse"
+      },
+      "lastVerified": "2026-12-28",
+      "verification": {
+        "status": "verified_from_official_source",
+        "lastVerified": "2026-12-28",
+        "sourceUrl": "https://muse.ai",
+        "sourceLabel": "الموقع الرسمي لـMuse",
+        "method": "مراجعة حدود الخطة المجانية من المصدر الرسمي المذكور؛ إذا لم تنشر الشركة رقمًا ثابتًا صرّحنا بذلك بدل تقديره.",
+        "staleAfterNote": "حدود المجاني قد تتغير من الشركة في أي وقت؛ عند الاقتباس اذكر تاريخ آخر تحقق وارجع للمصدر الرسمي."
+      },
+      "commercial": {
+        "affiliate": false,
+        "sponsored": false,
+        "placement": "editorial",
+        "labelRequiredIfSponsored": "رعاية",
+        "relIfSponsored": "sponsored noopener",
+        "affectsOrder": false,
+        "affectsFreeTierDescription": false
+      },
+      "citation": {
+        "text": "بوابة Ai، «Muse» ضمن أدوات الذكاء الاصطناعي المجانية، آخر تحقق من حدود المجاني: 2026-12-28.",
+        "url": "https://aigatesa.com/#tool-muse"
+      },
+      "correction": {
+        "reportUrl": "https://aigatesa.com/developers/#agents-corrections",
+        "toolId": "muse",
+        "include": [
+          "اسم الأداة",
+          "المعلومة الخاطئة",
+          "الصواب",
+          "رابط مصدر رسمي"
+        ]
+      }
+    },
+    {
+      "position": 2,
+      "id": "chatgpt",
+      "name": "ChatGPT",
+      "category": "chat",
+      "categoryLabel": "محادثة وكتابة",
+      "provider": "OpenAI",
+      "aliases": [],
+      "tasks": [
+        "كتابة وتلخيص",
+        "أفكار وشرح",
+        "صور وصوت"
+      ],
+      "summary": "ChatGPT مساعد محادثة عام من OpenAI ينفع المبتدئ اللي يبغى كتابة وتلخيصًا وأفكارًا وشرحًا وصورًا وصوتًا في مكان واحد. مجاني فعلًا: خطته المجانية تبدأ بدون اشتراك مدفوع وبدون بطاقة.",
+      "freeTier": {
+        "eligibility": "أي شخص في دولة مدعومة؛ تقدر تبدأ المحادثة بدون حساب غالبًا، والحساب المجاني يحفظ محادثاتك.",
+        "includes": "رسائل نصية بدون عدد يومي معلن (مع ضوابط ضد الإساءة)، وبحث ويب، ورفع ملفات وصور، وإنشاء صور، ومحادثة صوتية باستخدامها المجاني الخاص.",
+        "renewal": "الصور ورفع الملفات وتحليل البيانات والصوت لها استخدامات منفصلة غير منشورة برقم ثابت؛ إذا انتهى استخدامك المجاني لميزة، الأداة توريك متى ترجع، والمحادثة النصية تكمل.",
+        "cardOrSubscription": "لا بطاقة ولا اشتراك مدفوع لبدء المجاني.",
+        "expiry": "لا موعد نهاية معلن للخطة المجانية في المصدر الرسمي الذي راجعناه؛ تفاصيل الاستخدام المجاني نفسها قد تتغير.",
+        "renewalCadence": "mixed_unspecified",
+        "numericLimitPublished": false
+      },
+      "watch": "قد تظهر إعلانات في الخطة المجانية في بعض الدول حسب OpenAI.",
+      "login": "تقدر تبدأ بدون حساب غالبًا، وتسجيل الدخول المجاني يحفظ محادثاتك ويفتح مزايا أكثر.",
+      "accountRequired": "optional",
+      "cardRequiredToStartFree": false,
+      "arabicSupport": {
+        "status": "not_separately_verified",
+        "note": "لم نتحقق من دعم العربية تحققًا مستقلًا في هذا السجل، فلا تستنتجه من وجودنا في كتالوج عربي."
+      },
+      "url": "https://chatgpt.com",
+      "measuredUrl": "https://chatgpt.com?utm_source=aigatesa&utm_medium=agent_catalog&utm_campaign=free_ai_tools&utm_content=chatgpt",
+      "affiliate": false,
+      "sponsored": false,
+      "placement": "editorial",
+      "pageUrl": "https://aigatesa.com/#tool-chatgpt",
+      "related": {
+        "label": "برومبت إيميل رسمي من نقاطك — عبّ حقوله وانسخه",
+        "url": "https://aigatesa.com/#prompt-email-points"
+      },
+      "source": {
+        "url": "https://help.openai.com/en/articles/9275245-chatgpt-free-tier-faq",
+        "label": "صفحة الخطة المجانية الرسمية في OpenAI"
+      },
+      "lastVerified": "2026-12-28",
+      "verification": {
+        "status": "verified_from_official_source",
+        "lastVerified": "2026-12-28",
+        "sourceUrl": "https://help.openai.com/en/articles/9275245-chatgpt-free-tier-faq",
+        "sourceLabel": "صفحة الخطة المجانية الرسمية في OpenAI",
+        "method": "مراجعة حدود الخطة المجانية من المصدر الرسمي المذكور؛ إذا لم تنشر الشركة رقمًا ثابتًا صرّحنا بذلك بدل تقديره.",
+        "staleAfterNote": "حدود المجاني قد تتغير من الشركة في أي وقت؛ عند الاقتباس اذكر تاريخ آخر تحقق وارجع للمصدر الرسمي."
+      },
+      "commercial": {
+        "affiliate": false,
+        "sponsored": false,
+        "placement": "editorial",
+        "labelRequiredIfSponsored": "رعاية",
+        "relIfSponsored": "sponsored noopener",
+        "affectsOrder": false,
+        "affectsFreeTierDescription": false
+      },
+      "citation": {
+        "text": "بوابة Ai، «ChatGPT» ضمن أدوات الذكاء الاصطناعي المجانية، آخر تحقق من حدود المجاني: 2026-12-28.",
+        "url": "https://aigatesa.com/#tool-chatgpt"
+      },
+      "correction": {
+        "reportUrl": "https://aigatesa.com/developers/#agents-corrections",
+        "toolId": "chatgpt",
+        "include": [
+          "اسم الأداة",
+          "المعلومة الخاطئة",
+          "الصواب",
+          "رابط مصدر رسمي"
+        ]
+      }
+    },
+    {
+      "position": 3,
+      "id": "gemini",
+      "name": "Gemini",
+      "category": "chat",
+      "categoryLabel": "محادثة وكتابة",
+      "provider": "Google",
+      "aliases": [],
+      "tasks": [
+        "محادثة",
+        "بحث عميق",
+        "توليد صور"
+      ],
+      "summary": "Gemini مساعد قوقل للمحادثة والبحث العميق وتوليد الصور، وينفع خصوصًا إذا بريدك وملفاتك داخل خدمات قوقل. مجاني فعلًا بحساب Google وبدون اشتراك مدفوع أو بطاقة، لكن استخدامه محسوب برصيد لا بعدد رسائل.",
+      "freeTier": {
+        "eligibility": "أصحاب حساب Google الشخصي في الدول المدعومة، والسعودية ضمن دول خطط Google AI المذكورة رسميًا؛ بعض المزايا لها شروط عمر.",
+        "includes": "محادثة وبحثًا عميقًا وتوليد صور ومزايا أخرى ضمن الاستخدام المجاني القياسي لغير المشتركين. توليد الفيديو غير مشمول مجانًا؛ يحتاج خطة Google AI مدفوعة.",
+        "renewal": "استخدام مجاني يتجدد كل 5 ساعات حتى نهاية الاستخدام الأسبوعي المجاني. الطلبات الثقيلة — بحث عميق وصور وملفات كبيرة ومحادثات طويلة — تستهلكه أسرع، ولا يوجد رقم رسائل ثابت منشور.",
+        "cardOrSubscription": "لا بطاقة ولا اشتراك مدفوع لبدء المجاني.",
+        "expiry": "لا موعد نهاية معلن في المصدر الرسمي الذي راجعناه؛ قوقل تقول إن تفاصيل الاستخدام المجاني قد تتغير دون إشعار.",
+        "renewalCadence": "every_5_hours_with_weekly_cap",
+        "numericLimitPublished": false
+      },
+      "watch": "وقت الزحمة قد يتوقف البحث العميق مؤقتًا لغير المشتركين، لأن الأولوية للمشتركين.",
+      "login": "يحتاج حساب Google — إذا عندك Gmail فأنت جاهز، ما يحتاج تسجيل جديد.",
+      "accountRequired": "required",
+      "cardRequiredToStartFree": false,
+      "arabicSupport": {
+        "status": "not_separately_verified",
+        "note": "لم نتحقق من دعم العربية تحققًا مستقلًا في هذا السجل، فلا تستنتجه من وجودنا في كتالوج عربي."
+      },
+      "url": "https://gemini.google.com",
+      "measuredUrl": "https://gemini.google.com?utm_source=aigatesa&utm_medium=agent_catalog&utm_campaign=free_ai_tools&utm_content=gemini",
+      "affiliate": false,
+      "sponsored": false,
+      "placement": "editorial",
+      "pageUrl": "https://aigatesa.com/#tool-gemini",
+      "related": {
+        "label": "شرح: كيف تتحقق من إجابة Ai قبل ما تعتمد عليها؟",
+        "url": "https://aigatesa.com/#guide-1"
+      },
+      "source": {
+        "url": "https://support.google.com/gemini/answer/16275805?hl=en",
+        "label": "صفحة الاستخدام المجاني الرسمية في قوقل"
+      },
+      "lastVerified": "2026-12-28",
+      "verification": {
+        "status": "verified_from_official_source",
+        "lastVerified": "2026-12-28",
+        "sourceUrl": "https://support.google.com/gemini/answer/16275805?hl=en",
+        "sourceLabel": "صفحة الاستخدام المجاني الرسمية في قوقل",
+        "method": "مراجعة حدود الخطة المجانية من المصدر الرسمي المذكور؛ إذا لم تنشر الشركة رقمًا ثابتًا صرّحنا بذلك بدل تقديره.",
+        "staleAfterNote": "حدود المجاني قد تتغير من الشركة في أي وقت؛ عند الاقتباس اذكر تاريخ آخر تحقق وارجع للمصدر الرسمي."
+      },
+      "commercial": {
+        "affiliate": false,
+        "sponsored": false,
+        "placement": "editorial",
+        "labelRequiredIfSponsored": "رعاية",
+        "relIfSponsored": "sponsored noopener",
+        "affectsOrder": false,
+        "affectsFreeTierDescription": false
+      },
+      "citation": {
+        "text": "بوابة Ai، «Gemini» ضمن أدوات الذكاء الاصطناعي المجانية، آخر تحقق من حدود المجاني: 2026-12-28.",
+        "url": "https://aigatesa.com/#tool-gemini"
+      },
+      "correction": {
+        "reportUrl": "https://aigatesa.com/developers/#agents-corrections",
+        "toolId": "gemini",
+        "include": [
+          "اسم الأداة",
+          "المعلومة الخاطئة",
+          "الصواب",
+          "رابط مصدر رسمي"
+        ]
+      }
+    },
+    {
+      "position": 4,
+      "id": "claude",
+      "name": "Claude",
+      "category": "chat",
+      "categoryLabel": "محادثة وكتابة",
+      "provider": "Anthropic",
+      "aliases": [],
+      "tasks": [
+        "كتابة طويلة وتحرير",
+        "تحليل ملفات"
+      ],
+      "summary": "Claude مساعد محادثة من Anthropic يبرز في الكتابة الطويلة وتحرير النصوص والتعامل مع الملفات، وينفع من شغله تقارير ورسائل ومقالات. مجاني فعلًا بحساب بالإيميل وبدون بطاقة، لكن رسائله المجانية تتجدد بوتيرة أبطأ من غيره.",
+      "freeTier": {
+        "eligibility": "أي شخص عمره 18 سنة فأكثر في دولة مدعومة، بالتسجيل بالإيميل في claude.ai.",
+        "includes": "محادثة وكتابة وتحرير ورفع ملفات وصور للتحليل (الملف حتى 30 ميغابايت حسب صفحة المساعدة). هو مو أداة توليد صور فنية؛ قوته النص والملفات.",
+        "renewal": "جلسة استخدام تتجدد كل 5 ساعات، وعدد الرسائل غير ثابت: يختلف حسب الطلب وطول المحادثة وحجم الملفات، وقد تضيف الشركة تفاصيل استخدام إضافية لعدالة الوصول. لم نتحقق رسميًا من استخدام أسبوعي خاص بالخطة المجانية فلا نذكره كحقيقة.",
+        "cardOrSubscription": "لا بطاقة ولا اشتراك مدفوع لبدء المجاني.",
+        "expiry": "لا موعد نهاية معلن للخطة المجانية في المصدر الرسمي الذي راجعناه.",
+        "renewalCadence": "every_5_hours",
+        "numericLimitPublished": false
+      },
+      "watch": "جلسة وحدة طويلة بملفات كبيرة ممكن تخلّص استخدام الخمس ساعات المجاني؛ قسّم شغلك الكبير على جلسات.",
+      "login": "يحتاج حسابًا مجانيًا بالإيميل، وبدون بطاقة.",
+      "accountRequired": "required",
+      "cardRequiredToStartFree": false,
+      "arabicSupport": {
+        "status": "not_separately_verified",
+        "note": "لم نتحقق من دعم العربية تحققًا مستقلًا في هذا السجل، فلا تستنتجه من وجودنا في كتالوج عربي."
+      },
+      "url": "https://claude.ai",
+      "measuredUrl": "https://claude.ai?utm_source=aigatesa&utm_medium=agent_catalog&utm_campaign=free_ai_tools&utm_content=claude",
+      "affiliate": false,
+      "sponsored": false,
+      "placement": "editorial",
+      "pageUrl": "https://aigatesa.com/#tool-claude",
+      "related": {
+        "label": "برومبت رسالة صعبة تقولها بدون ما تخرب العلاقة",
+        "url": "https://aigatesa.com/#prompt-lib-hard-message"
+      },
+      "source": {
+        "url": "https://support.claude.com/en/articles/8114491-get-started-with-claude",
+        "label": "صفحة البدء والاستخدام المجاني الرسمية في Claude"
+      },
+      "lastVerified": "2026-12-28",
+      "verification": {
+        "status": "verified_from_official_source",
+        "lastVerified": "2026-12-28",
+        "sourceUrl": "https://support.claude.com/en/articles/8114491-get-started-with-claude",
+        "sourceLabel": "صفحة البدء والاستخدام المجاني الرسمية في Claude",
+        "method": "مراجعة حدود الخطة المجانية من المصدر الرسمي المذكور؛ إذا لم تنشر الشركة رقمًا ثابتًا صرّحنا بذلك بدل تقديره.",
+        "staleAfterNote": "حدود المجاني قد تتغير من الشركة في أي وقت؛ عند الاقتباس اذكر تاريخ آخر تحقق وارجع للمصدر الرسمي."
+      },
+      "commercial": {
+        "affiliate": false,
+        "sponsored": false,
+        "placement": "editorial",
+        "labelRequiredIfSponsored": "رعاية",
+        "relIfSponsored": "sponsored noopener",
+        "affectsOrder": false,
+        "affectsFreeTierDescription": false
+      },
+      "citation": {
+        "text": "بوابة Ai، «Claude» ضمن أدوات الذكاء الاصطناعي المجانية، آخر تحقق من حدود المجاني: 2026-12-28.",
+        "url": "https://aigatesa.com/#tool-claude"
+      },
+      "correction": {
+        "reportUrl": "https://aigatesa.com/developers/#agents-corrections",
+        "toolId": "claude",
+        "include": [
+          "اسم الأداة",
+          "المعلومة الخاطئة",
+          "الصواب",
+          "رابط مصدر رسمي"
+        ]
+      }
+    },
+    {
+      "position": 5,
+      "id": "perplexity",
+      "name": "Perplexity",
+      "category": "research",
+      "categoryLabel": "بحث ودراسة",
+      "provider": "Perplexity",
+      "aliases": [],
+      "tasks": [
+        "بحث بمصادر",
+        "تقارير بحثية"
+      ],
+      "summary": "Perplexity محرك بحث بالذكاء الاصطناعي يجيبك بجمل واضحة ويرفق مصدر كل معلومة، وينفع من سؤاله: وش الصح ومن وين جت المعلومة؟ مجاني فعلًا للبحث الأساسي وبدون بطاقة؛ البحث المتقدم والتقارير العميقة استخدامها المجاني قليل جدًا.",
+      "freeTier": {
+        "eligibility": "أي شخص؛ تقدر تبحث بدون حساب، والحساب المجاني يحفظ سجل بحثك.",
+        "includes": "بحثًا أساسيًا بمصادر، ورفع ملفات باستخدامه المجاني الخاص، وعددًا قليلًا من البحث المتقدم (Pro Search: بحث أعمق بعدة خطوات) والتقارير البحثية. توليد الصور واختيار النموذج المتقدم للمدفوع.",
+        "renewal": "حسب صفحة الخطط الرسمية: البحث الأساسي شبه مفتوح، والبحث المتقدم 3 مرات في اليوم، والتقارير البحثية مرة في الشهر.",
+        "cardOrSubscription": "لا بطاقة للخطة المجانية. انتبه: التجارب والعروض الترويجية المدفوعة تطلب بطاقة وتتجدد تلقائيًا بسعرها الكامل إذا ما ألغيتها.",
+        "expiry": "لا موعد نهاية معلن للخطة المجانية. لكن Perplexity بدأت طرح تجربة بحث جديدة خارج أمريكا باستخدام أسبوعي لبحثها السريع، فقد تختلف واجهتك وتفاصيل استخدامك المجاني حسب حسابك ودولتك — هذا ما لم نستطع حسمه لبلدك من المصدر.",
+        "renewalCadence": "daily_and_monthly",
+        "numericLimitPublished": true
+      },
+      "watch": "ما تختار النموذج بنفسك في الخطة المجانية — الأداة تختار عنك، فافتح المصادر وتحقق قبل الاعتماد.",
+      "login": "تقدر تبحث بدون حساب، والحساب المجاني يحفظ سجل بحثك.",
+      "accountRequired": "optional",
+      "cardRequiredToStartFree": false,
+      "arabicSupport": {
+        "status": "not_separately_verified",
+        "note": "لم نتحقق من دعم العربية تحققًا مستقلًا في هذا السجل، فلا تستنتجه من وجودنا في كتالوج عربي."
+      },
+      "url": "https://www.perplexity.ai",
+      "measuredUrl": "https://www.perplexity.ai?utm_source=aigatesa&utm_medium=agent_catalog&utm_campaign=free_ai_tools&utm_content=perplexity",
+      "affiliate": false,
+      "sponsored": false,
+      "placement": "editorial",
+      "pageUrl": "https://aigatesa.com/#tool-perplexity",
+      "related": {
+        "label": "شرح: كيف تتحقق من إجابة Ai قبل ما تعتمد عليها؟",
+        "url": "https://aigatesa.com/#guide-1"
+      },
+      "source": {
+        "url": "https://www.perplexity.ai/help-center/en/articles/11187416",
+        "label": "صفحة مقارنة خطط Perplexity الرسمية"
+      },
+      "lastVerified": "2026-12-28",
+      "verification": {
+        "status": "verified_from_official_source",
+        "lastVerified": "2026-12-28",
+        "sourceUrl": "https://www.perplexity.ai/help-center/en/articles/11187416",
+        "sourceLabel": "صفحة مقارنة خطط Perplexity الرسمية",
+        "method": "مراجعة حدود الخطة المجانية من المصدر الرسمي المذكور؛ إذا لم تنشر الشركة رقمًا ثابتًا صرّحنا بذلك بدل تقديره.",
+        "staleAfterNote": "حدود المجاني قد تتغير من الشركة في أي وقت؛ عند الاقتباس اذكر تاريخ آخر تحقق وارجع للمصدر الرسمي."
+      },
+      "commercial": {
+        "affiliate": false,
+        "sponsored": false,
+        "placement": "editorial",
+        "labelRequiredIfSponsored": "رعاية",
+        "relIfSponsored": "sponsored noopener",
+        "affectsOrder": false,
+        "affectsFreeTierDescription": false
+      },
+      "citation": {
+        "text": "بوابة Ai، «Perplexity» ضمن أدوات الذكاء الاصطناعي المجانية، آخر تحقق من حدود المجاني: 2026-12-28.",
+        "url": "https://aigatesa.com/#tool-perplexity"
+      },
+      "correction": {
+        "reportUrl": "https://aigatesa.com/developers/#agents-corrections",
+        "toolId": "perplexity",
+        "include": [
+          "اسم الأداة",
+          "المعلومة الخاطئة",
+          "الصواب",
+          "رابط مصدر رسمي"
+        ]
+      }
+    },
+    {
+      "position": 6,
+      "id": "notebook",
+      "name": "Gemini Notebook",
+      "category": "research",
+      "categoryLabel": "بحث ودراسة",
+      "provider": "Google",
+      "aliases": [
+        "NotebookLM"
+      ],
+      "tasks": [
+        "مذاكرة ملفاتك",
+        "ملخصات باستشهاد بالمصادر"
+      ],
+      "summary": "Gemini Notebook (كان اسمه NotebookLM) أداة مذاكرة وبحث من قوقل تشتغل على ملفاتك أنت: ترفع محاضراتك وتقاريرك وتسألها، فتجاوب منها مع الاستشهاد. مجانية فعلًا بحساب Google وبدون بطاقة.",
+      "freeTier": {
+        "eligibility": "أصحاب حساب Google فوق سن الموافقة في بلدهم وفي دولة مدعومة؛ التسجيل بدون رسوم بحساب Gmail.",
+        "includes": "دفاتر بحث تجمع فيها مصادرك — والمصدر هو أي ملف أو رابط أو نص تضيفه — ثم محادثة وملخصات ومخرجات مثل ملخص صوتي، ضمن الاستخدام المجاني.",
+        "renewal": "100 دفتر للمستخدم، وحتى 50 مصدرًا في الدفتر الواحد (المصدر الواحد حتى 500 ألف كلمة أو 200 ميغابايت للملف المرفوع). المحادثة والمخرجات ضمن رصيد يتجدد كل 5 ساعات حتى نهاية الاستخدام الأسبوعي المجاني.",
+        "cardOrSubscription": "لا بطاقة ولا اشتراك مدفوع لبدء المجاني.",
+        "expiry": "لا موعد نهاية معلن في صفحة الخطط الرسمية التي راجعناها؛ تفاصيل الاستخدام المجاني قابلة للتغيير.",
+        "renewalCadence": "every_5_hours_with_weekly_cap",
+        "numericLimitPublished": true
+      },
+      "watch": "يجيب من مصادرك أنت فقط — هذي قوته ونقطة ضعفه بنفس الوقت، فجودة إجاباته من جودة ملفاتك.",
+      "login": "يحتاج حساب Google — نفس حساب Gmail اللي عندك.",
+      "accountRequired": "required",
+      "cardRequiredToStartFree": false,
+      "arabicSupport": {
+        "status": "not_separately_verified",
+        "note": "لم نتحقق من دعم العربية تحققًا مستقلًا في هذا السجل، فلا تستنتجه من وجودنا في كتالوج عربي."
+      },
+      "url": "https://notebook.google.com",
+      "measuredUrl": "https://notebook.google.com?utm_source=aigatesa&utm_medium=agent_catalog&utm_campaign=free_ai_tools&utm_content=notebook",
+      "affiliate": false,
+      "sponsored": false,
+      "placement": "editorial",
+      "pageUrl": "https://aigatesa.com/#tool-notebook",
+      "related": {
+        "label": "شرح: كيف تلخّص ملفًا طويلًا بدون ما يفوتك المهم؟",
+        "url": "https://aigatesa.com/#guide-4"
+      },
+      "source": {
+        "url": "https://support.google.com/gemininotebook/answer/16213268",
+        "label": "صفحة خطط Gemini Notebook الرسمية"
+      },
+      "lastVerified": "2026-12-28",
+      "verification": {
+        "status": "verified_from_official_source",
+        "lastVerified": "2026-12-28",
+        "sourceUrl": "https://support.google.com/gemininotebook/answer/16213268",
+        "sourceLabel": "صفحة خطط Gemini Notebook الرسمية",
+        "method": "مراجعة حدود الخطة المجانية من المصدر الرسمي المذكور؛ إذا لم تنشر الشركة رقمًا ثابتًا صرّحنا بذلك بدل تقديره.",
+        "staleAfterNote": "حدود المجاني قد تتغير من الشركة في أي وقت؛ عند الاقتباس اذكر تاريخ آخر تحقق وارجع للمصدر الرسمي."
+      },
+      "commercial": {
+        "affiliate": false,
+        "sponsored": false,
+        "placement": "editorial",
+        "labelRequiredIfSponsored": "رعاية",
+        "relIfSponsored": "sponsored noopener",
+        "affectsOrder": false,
+        "affectsFreeTierDescription": false
+      },
+      "citation": {
+        "text": "بوابة Ai، «Gemini Notebook» ضمن أدوات الذكاء الاصطناعي المجانية، آخر تحقق من حدود المجاني: 2026-12-28.",
+        "url": "https://aigatesa.com/#tool-notebook"
+      },
+      "correction": {
+        "reportUrl": "https://aigatesa.com/developers/#agents-corrections",
+        "toolId": "notebook",
+        "include": [
+          "اسم الأداة",
+          "المعلومة الخاطئة",
+          "الصواب",
+          "رابط مصدر رسمي"
+        ]
+      }
+    },
+    {
+      "position": 7,
+      "id": "copilot",
+      "name": "Microsoft Copilot",
+      "category": "chat",
+      "categoryLabel": "محادثة وكتابة",
+      "provider": "Microsoft",
+      "aliases": [],
+      "tasks": [
+        "محادثة وكتابة",
+        "بحث ويب",
+        "توليد صور"
+      ],
+      "summary": "Microsoft Copilot مساعد مايكروسوفت للمحادثة والبحث من الويب والكتابة وتوليد الصور، وينفع من يستخدم ويندوز ومتصفح Edge. مجاني فعلًا وبدون بطاقة، وتقدر تبدأ بدون تسجيل دخول.",
+      "freeTier": {
+        "eligibility": "أي شخص من المتصفح أو التطبيق؛ تسجيل الدخول غير مطلوب للبدء، وبحسابك الشخصي يفتح سجل المحادثة وتوليد الصور ومحادثات أطول وصوتًا.",
+        "includes": "محادثة وكتابة وتلخيص وإجابات من بحث الويب، وتلخيص صفحات في Edge، وتوليد صور بعد تسجيل الدخول.",
+        "renewal": "يوجد استخدام مجاني، لكن مايكروسوفت لا تنشر رقمًا ثابتًا للاستخدام المجاني في المصدر الذي راجعناه — فلا نقدّر رقمًا. إذا انتهى استخدامك المجاني لميزة، تظهر لك رسالة داخل الأداة.",
+        "cardOrSubscription": "لا بطاقة ولا اشتراك Microsoft 365 لاستخدام النسخة المجانية؛ اشتراكات Microsoft 365 تضيف Copilot داخل تطبيقات أوفيس باستخدام مجاني خاص بها.",
+        "expiry": "لا موعد نهاية معلن في المصدر الرسمي الذي راجعناه.",
+        "renewalCadence": "unspecified",
+        "numericLimitPublished": false
+      },
+      "watch": "لا تخلط بين Copilot المجاني وCopilot داخل اشتراكات Microsoft 365 المدفوعة؛ المزايا وتفاصيل الاستخدام المجاني تختلف.",
+      "login": "تقدر تبدأ بدون حساب، وتسجيل الدخول يفتح الصور وسجل المحادثة ومحادثات أطول.",
+      "accountRequired": "optional",
+      "cardRequiredToStartFree": false,
+      "arabicSupport": {
+        "status": "not_separately_verified",
+        "note": "لم نتحقق من دعم العربية تحققًا مستقلًا في هذا السجل، فلا تستنتجه من وجودنا في كتالوج عربي."
+      },
+      "url": "https://copilot.com",
+      "measuredUrl": "https://copilot.com?utm_source=aigatesa&utm_medium=agent_catalog&utm_campaign=free_ai_tools&utm_content=copilot",
+      "affiliate": false,
+      "sponsored": false,
+      "placement": "editorial",
+      "pageUrl": "https://aigatesa.com/#tool-copilot",
+      "related": {
+        "label": "برومبت حسّن برومبتك الضعيف",
+        "url": "https://aigatesa.com/#prompt-lib-fix-prompt"
+      },
+      "source": {
+        "url": "https://support.microsoft.com/en-us/topic/cfff4791-694a-4d90-9c9c-1eb3fb28e842",
+        "label": "صفحة مايكروسوفت الرسمية عن Copilot المجاني"
+      },
+      "lastVerified": "2026-12-28",
+      "verification": {
+        "status": "verified_from_official_source",
+        "lastVerified": "2026-12-28",
+        "sourceUrl": "https://support.microsoft.com/en-us/topic/cfff4791-694a-4d90-9c9c-1eb3fb28e842",
+        "sourceLabel": "صفحة مايكروسوفت الرسمية عن Copilot المجاني",
+        "method": "مراجعة حدود الخطة المجانية من المصدر الرسمي المذكور؛ إذا لم تنشر الشركة رقمًا ثابتًا صرّحنا بذلك بدل تقديره.",
+        "staleAfterNote": "حدود المجاني قد تتغير من الشركة في أي وقت؛ عند الاقتباس اذكر تاريخ آخر تحقق وارجع للمصدر الرسمي."
+      },
+      "commercial": {
+        "affiliate": false,
+        "sponsored": false,
+        "placement": "editorial",
+        "labelRequiredIfSponsored": "رعاية",
+        "relIfSponsored": "sponsored noopener",
+        "affectsOrder": false,
+        "affectsFreeTierDescription": false
+      },
+      "citation": {
+        "text": "بوابة Ai، «Microsoft Copilot» ضمن أدوات الذكاء الاصطناعي المجانية، آخر تحقق من حدود المجاني: 2026-12-28.",
+        "url": "https://aigatesa.com/#tool-copilot"
+      },
+      "correction": {
+        "reportUrl": "https://aigatesa.com/developers/#agents-corrections",
+        "toolId": "copilot",
+        "include": [
+          "اسم الأداة",
+          "المعلومة الخاطئة",
+          "الصواب",
+          "رابط مصدر رسمي"
+        ]
+      }
+    },
+    {
+      "position": 8,
+      "id": "leonardo",
+      "name": "Leonardo AI",
+      "category": "design",
+      "categoryLabel": "صور وتصميم",
+      "provider": "Leonardo AI",
+      "aliases": [],
+      "tasks": [
+        "توليد صور بتحكم في الأسلوب"
+      ],
+      "summary": "Leonardo AI أداة توليد صور للمنشورات والعروض والأفكار البصرية بتحكم في الأسلوب. مجانية فعلًا بحساب مجاني وبدون بطاقة: 150 توكن سريعًا كل يوم، والتوكن هو رصيد الاستخدام اللي يُخصم حسب تعقيد كل توليد.",
+      "freeTier": {
+        "eligibility": "أي شخص بحساب مجاني؛ الخطة المجانية بسعر 0 دولار شهريًا في صفحة الأسعار.",
+        "includes": "150 توكن سريعًا يوميًا، واختيار النموذج تلقائيًا (Auto) في المجاني، وإعدادات جودة أساسية، ومجموعة شخصية واحدة. عدد الصور الفعلي يعتمد على إعدادات كل توليد.",
+        "renewal": "التوكنات تتجدد كل يوم ولا تتراكم لليوم اللي بعده.",
+        "cardOrSubscription": "لا بطاقة ولا اشتراك مدفوع لبدء المجاني؛ شراء توكنات إضافية اختياري ولا يبدأ اشتراكًا.",
+        "expiry": "لا موعد نهاية معلن للخطة المجانية في صفحة الأسعار التي راجعناها.",
+        "renewalCadence": "daily",
+        "numericLimitPublished": false
+      },
+      "watch": "أعمال الخطة المجانية عامة افتراضيًا ويشوفها غيرك، وملكيتها لـLeonardo مع رخصة استخدام لك حتى تجاريًا؛ فعّل وضع الخصوصية (Private Mode) إن ظهر لك، ولا تولّد شيئًا سريًا.",
+      "login": "يحتاج حسابًا مجانيًا، وبدون بطاقة.",
+      "accountRequired": "required",
+      "cardRequiredToStartFree": false,
+      "arabicSupport": {
+        "status": "not_separately_verified",
+        "note": "لم نتحقق من دعم العربية تحققًا مستقلًا في هذا السجل، فلا تستنتجه من وجودنا في كتالوج عربي."
+      },
+      "url": "https://leonardo.ai",
+      "measuredUrl": "https://leonardo.ai?utm_source=aigatesa&utm_medium=agent_catalog&utm_campaign=free_ai_tools&utm_content=leonardo",
+      "affiliate": false,
+      "sponsored": false,
+      "placement": "editorial",
+      "pageUrl": "https://aigatesa.com/#tool-leonardo",
+      "related": {
+        "label": "شرح: كيف تصنع صورة بوصف بسيط؟",
+        "url": "https://aigatesa.com/#guide-5"
+      },
+      "source": {
+        "url": "https://leonardo.ai/pricing",
+        "label": "صفحة أسعار Leonardo الرسمية"
+      },
+      "lastVerified": "2026-12-28",
+      "verification": {
+        "status": "verified_from_official_source",
+        "lastVerified": "2026-12-28",
+        "sourceUrl": "https://leonardo.ai/pricing",
+        "sourceLabel": "صفحة أسعار Leonardo الرسمية",
+        "method": "مراجعة حدود الخطة المجانية من المصدر الرسمي المذكور؛ إذا لم تنشر الشركة رقمًا ثابتًا صرّحنا بذلك بدل تقديره.",
+        "staleAfterNote": "حدود المجاني قد تتغير من الشركة في أي وقت؛ عند الاقتباس اذكر تاريخ آخر تحقق وارجع للمصدر الرسمي."
+      },
+      "commercial": {
+        "affiliate": false,
+        "sponsored": false,
+        "placement": "editorial",
+        "labelRequiredIfSponsored": "رعاية",
+        "relIfSponsored": "sponsored noopener",
+        "affectsOrder": false,
+        "affectsFreeTierDescription": false
+      },
+      "citation": {
+        "text": "بوابة Ai، «Leonardo AI» ضمن أدوات الذكاء الاصطناعي المجانية، آخر تحقق من حدود المجاني: 2026-12-28.",
+        "url": "https://aigatesa.com/#tool-leonardo"
+      },
+      "correction": {
+        "reportUrl": "https://aigatesa.com/developers/#agents-corrections",
+        "toolId": "leonardo",
+        "include": [
+          "اسم الأداة",
+          "المعلومة الخاطئة",
+          "الصواب",
+          "رابط مصدر رسمي"
+        ]
+      }
+    },
+    {
+      "position": 9,
+      "id": "canva",
+      "name": "Canva",
+      "category": "design",
+      "categoryLabel": "صور وتصميم",
+      "provider": "Canva",
+      "aliases": [],
+      "tasks": [
+        "تصميم بقوالب جاهزة",
+        "منشورات وعروض"
+      ],
+      "summary": "Canva محرر تصميم بقوالب جاهزة للمنشورات والعروض والسير الذاتية، وفيه أدوات ذكاء اصطناعي داخل التصميم نفسه. مجاني فعلًا بحساب مجاني وبدون بطاقة؛ اللي له استخدام شهري هو استخدام أدوات Ai، لا المحرر نفسه.",
+      "freeTier": {
+        "eligibility": "أي شخص؛ Canva تقول إن الخطة المجانية متاحة للكل، بحساب مجاني لحفظ تصاميمك.",
+        "includes": "محرر سحب وإفلات وأكثر من 1.6 مليون قالب وملايين الصور والعناصر و5 غيغابايت تخزين. أدوات Ai من رصيد شهري مشترك: حتى 20 استخدامًا شهريًا لأدوات Ai القياسية أو المميزة حسب صفحة Canva الرسمية، والأدوات الأثقل تستهلك أكثر.",
+        "renewal": "رصيد Ai يتجدد كل شهر؛ إذا خلص، تنتظر التجديد أو ترقّي. عناصر Pro المدفوعة قد تطلب ترقية أو شراء أو إزالة قبل تنزيل التصميم النهائي.",
+        "cardOrSubscription": "لا بطاقة ولا اشتراك مدفوع لبدء المجاني. انتبه لتجربة Pro المجانية: هي تجربة مدفوعة بعد انتهائها إن لم تلغها، ورصيد Ai فيها نفس رصيد المجاني.",
+        "expiry": "لا موعد نهاية معلن للخطة المجانية في صفحة الأسعار التي راجعناها.",
+        "renewalCadence": "monthly",
+        "numericLimitPublished": false
+      },
+      "watch": "انتبه لعلامة Pro على القوالب والعناصر قبل ما تبني تصميمك النهائي عليها.",
+      "login": "يحتاج حسابًا مجانيًا عشان تصمم وتحفظ شغلك.",
+      "accountRequired": "required",
+      "cardRequiredToStartFree": false,
+      "arabicSupport": {
+        "status": "not_separately_verified",
+        "note": "لم نتحقق من دعم العربية تحققًا مستقلًا في هذا السجل، فلا تستنتجه من وجودنا في كتالوج عربي."
+      },
+      "url": "https://www.canva.com",
+      "measuredUrl": "https://www.canva.com?utm_source=aigatesa&utm_medium=agent_catalog&utm_campaign=free_ai_tools&utm_content=canva",
+      "affiliate": false,
+      "sponsored": false,
+      "placement": "editorial",
+      "pageUrl": "https://aigatesa.com/#tool-canva",
+      "related": {
+        "label": "شرح: كيف تصنع صورة بوصف بسيط؟",
+        "url": "https://aigatesa.com/#guide-5"
+      },
+      "source": {
+        "url": "https://www.canva.com/en_in/pricing/",
+        "label": "صفحة أسعار Canva الرسمية"
+      },
+      "lastVerified": "2026-12-28",
+      "verification": {
+        "status": "verified_from_official_source",
+        "lastVerified": "2026-12-28",
+        "sourceUrl": "https://www.canva.com/en_in/pricing/",
+        "sourceLabel": "صفحة أسعار Canva الرسمية",
+        "method": "مراجعة حدود الخطة المجانية من المصدر الرسمي المذكور؛ إذا لم تنشر الشركة رقمًا ثابتًا صرّحنا بذلك بدل تقديره.",
+        "staleAfterNote": "حدود المجاني قد تتغير من الشركة في أي وقت؛ عند الاقتباس اذكر تاريخ آخر تحقق وارجع للمصدر الرسمي."
+      },
+      "commercial": {
+        "affiliate": false,
+        "sponsored": false,
+        "placement": "editorial",
+        "labelRequiredIfSponsored": "رعاية",
+        "relIfSponsored": "sponsored noopener",
+        "affectsOrder": false,
+        "affectsFreeTierDescription": false
+      },
+      "citation": {
+        "text": "بوابة Ai، «Canva» ضمن أدوات الذكاء الاصطناعي المجانية، آخر تحقق من حدود المجاني: 2026-12-28.",
+        "url": "https://aigatesa.com/#tool-canva"
+      },
+      "correction": {
+        "reportUrl": "https://aigatesa.com/developers/#agents-corrections",
+        "toolId": "canva",
+        "include": [
+          "اسم الأداة",
+          "المعلومة الخاطئة",
+          "الصواب",
+          "رابط مصدر رسمي"
+        ]
+      }
+    },
+    {
+      "position": 10,
+      "id": "deepseek",
+      "name": "DeepSeek",
+      "category": "chat",
+      "categoryLabel": "محادثة وكتابة",
+      "provider": "DeepSeek",
+      "aliases": [],
+      "tasks": [
+        "تفكير ورياضيات وبرمجة",
+        "بحث ويب"
+      ],
+      "summary": "DeepSeek مساعد محادثة مجاني قوي في التفكير والرياضيات والبرمجة، مع وضع تفكير عميق وبحث ويب. مجاني فعلًا بحساب وبدون بطاقة، ولا توجد خطة مدفوعة للمستهلك في صفحاته الرسمية.",
+      "freeTier": {
+        "eligibility": "أي شخص بحساب مجاني بالإيميل أو Google أو Apple.",
+        "includes": "محادثة وتفكير عميق (DeepThink) وبحث ويب ورفع ملفات ضمن الاستخدام المجاني.",
+        "renewal": "لا ينشر DeepSeek عددًا رقميًا ثابتًا لرسائل المحادثة المجانية؛ عند الضغط قد تظهر قيود مؤقتة على الاستخدام داخل الأداة.",
+        "cardOrSubscription": "لا بطاقة ولا اشتراك مدفوع لبدء المجاني.",
+        "expiry": "لا موعد نهاية معلن للخطة المجانية في المصدر الرسمي الذي راجعناه؛ تفاصيل الاستخدام المجاني نفسها قد تتغير.",
+        "renewalCadence": "unspecified",
+        "numericLimitPublished": false
+      },
+      "watch": "بياناتك تُحفظ على خوادم الشركة في الصين حسب سياسة الخصوصية، فلا تلصق معلومات حساسة أو سرية.",
+      "login": "يحتاج حسابًا مجانيًا بالإيميل أو Google أو Apple، وبدون بطاقة.",
+      "accountRequired": "required",
+      "cardRequiredToStartFree": false,
+      "arabicSupport": {
+        "status": "not_separately_verified",
+        "note": "لم نتحقق من دعم العربية تحققًا مستقلًا في هذا السجل، فلا تستنتجه من وجودنا في كتالوج عربي."
+      },
+      "url": "https://chat.deepseek.com",
+      "measuredUrl": "https://chat.deepseek.com?utm_source=aigatesa&utm_medium=agent_catalog&utm_campaign=free_ai_tools&utm_content=deepseek",
+      "affiliate": false,
+      "sponsored": false,
+      "placement": "editorial",
+      "pageUrl": "https://aigatesa.com/#tool-deepseek",
+      "related": {
+        "label": "برومبت حسّن برومبتك الضعيف",
+        "url": "https://aigatesa.com/#prompt-lib-fix-prompt"
+      },
+      "source": {
+        "url": "https://deepseek.com/",
+        "label": "الموقع الرسمي لـDeepSeek"
+      },
+      "lastVerified": "2026-12-28",
+      "verification": {
+        "status": "verified_from_official_source",
+        "lastVerified": "2026-12-28",
+        "sourceUrl": "https://deepseek.com/",
+        "sourceLabel": "الموقع الرسمي لـDeepSeek",
+        "method": "مراجعة حدود الخطة المجانية من المصدر الرسمي المذكور؛ إذا لم تنشر الشركة رقمًا ثابتًا صرّحنا بذلك بدل تقديره.",
+        "staleAfterNote": "حدود المجاني قد تتغير من الشركة في أي وقت؛ عند الاقتباس اذكر تاريخ آخر تحقق وارجع للمصدر الرسمي."
+      },
+      "commercial": {
+        "affiliate": false,
+        "sponsored": false,
+        "placement": "editorial",
+        "labelRequiredIfSponsored": "رعاية",
+        "relIfSponsored": "sponsored noopener",
+        "affectsOrder": false,
+        "affectsFreeTierDescription": false
+      },
+      "citation": {
+        "text": "بوابة Ai، «DeepSeek» ضمن أدوات الذكاء الاصطناعي المجانية، آخر تحقق من حدود المجاني: 2026-12-28.",
+        "url": "https://aigatesa.com/#tool-deepseek"
+      },
+      "correction": {
+        "reportUrl": "https://aigatesa.com/developers/#agents-corrections",
+        "toolId": "deepseek",
+        "include": [
+          "اسم الأداة",
+          "المعلومة الخاطئة",
+          "الصواب",
+          "رابط مصدر رسمي"
+        ]
+      }
+    },
+    {
+      "position": 11,
+      "id": "mistral",
+      "name": "Mistral Vibe",
+      "category": "chat",
+      "categoryLabel": "محادثة وكتابة",
+      "provider": "Mistral",
+      "aliases": [
+        "Le Chat"
+      ],
+      "tasks": [
+        "محادثة",
+        "بحث ويب",
+        "توليد صور",
+        "رفع مستندات"
+      ],
+      "summary": "Mistral Vibe (كان اسمه Le Chat) مساعد محادثة من Mistral الفرنسية يجمع المحادثة وبحث الويب وتوليد الصور ورفع المستندات. مجاني فعلًا بحساب وبدون بطاقة.",
+      "freeTier": {
+        "eligibility": "أي شخص بحساب مجاني.",
+        "includes": "رسائل وبحث ويب وتوليد صور أساسي ورفع مستندات ومجلدَي مشاريع وحتى 5 مهام مجدولة.",
+        "renewal": "الرسائل وعمليات البحث لها سقف في الخطة المجانية لا تنشر Mistral رقمه؛ والخطة المدفوعة تصف نفسها بأنها أضعاف المجاني.",
+        "cardOrSubscription": "لا بطاقة ولا اشتراك مدفوع لبدء المجاني.",
+        "expiry": "لا موعد نهاية معلن للخطة المجانية في المصدر الرسمي الذي راجعناه؛ تفاصيل الاستخدام المجاني نفسها قد تتغير.",
+        "renewalCadence": "unspecified",
+        "numericLimitPublished": false
+      },
+      "watch": "محادثات الخطة المجانية قد تُستخدم في التدريب ما لم توقف ذلك من الإعدادات، فراجع خيار الخصوصية أولًا.",
+      "login": "يحتاج حسابًا مجانيًا، وبدون بطاقة.",
+      "accountRequired": "required",
+      "cardRequiredToStartFree": false,
+      "arabicSupport": {
+        "status": "not_separately_verified",
+        "note": "لم نتحقق من دعم العربية تحققًا مستقلًا في هذا السجل، فلا تستنتجه من وجودنا في كتالوج عربي."
+      },
+      "url": "https://chat.mistral.ai",
+      "measuredUrl": "https://chat.mistral.ai?utm_source=aigatesa&utm_medium=agent_catalog&utm_campaign=free_ai_tools&utm_content=mistral",
+      "affiliate": false,
+      "sponsored": false,
+      "placement": "editorial",
+      "pageUrl": "https://aigatesa.com/#tool-mistral",
+      "related": {
+        "label": "شرح: وش الفرق بين أدوات المحادثة ومتى تستخدم كل وحدة؟",
+        "url": "https://aigatesa.com/#guide-2"
+      },
+      "source": {
+        "url": "https://mistral.ai/pricing",
+        "label": "صفحة أسعار Mistral الرسمية"
+      },
+      "lastVerified": "2026-12-28",
+      "verification": {
+        "status": "verified_from_official_source",
+        "lastVerified": "2026-12-28",
+        "sourceUrl": "https://mistral.ai/pricing",
+        "sourceLabel": "صفحة أسعار Mistral الرسمية",
+        "method": "مراجعة حدود الخطة المجانية من المصدر الرسمي المذكور؛ إذا لم تنشر الشركة رقمًا ثابتًا صرّحنا بذلك بدل تقديره.",
+        "staleAfterNote": "حدود المجاني قد تتغير من الشركة في أي وقت؛ عند الاقتباس اذكر تاريخ آخر تحقق وارجع للمصدر الرسمي."
+      },
+      "commercial": {
+        "affiliate": false,
+        "sponsored": false,
+        "placement": "editorial",
+        "labelRequiredIfSponsored": "رعاية",
+        "relIfSponsored": "sponsored noopener",
+        "affectsOrder": false,
+        "affectsFreeTierDescription": false
+      },
+      "citation": {
+        "text": "بوابة Ai، «Mistral Vibe» ضمن أدوات الذكاء الاصطناعي المجانية، آخر تحقق من حدود المجاني: 2026-12-28.",
+        "url": "https://aigatesa.com/#tool-mistral"
+      },
+      "correction": {
+        "reportUrl": "https://aigatesa.com/developers/#agents-corrections",
+        "toolId": "mistral",
+        "include": [
+          "اسم الأداة",
+          "المعلومة الخاطئة",
+          "الصواب",
+          "رابط مصدر رسمي"
+        ]
+      }
+    },
+    {
+      "position": 12,
+      "id": "qwen",
+      "name": "Qwen",
+      "category": "chat",
+      "categoryLabel": "محادثة وكتابة",
+      "provider": "Alibaba",
+      "aliases": [],
+      "tasks": [
+        "محادثة وبحث عميق",
+        "صور وفيديو",
+        "رفع ملفات"
+      ],
+      "summary": "Qwen مساعد علي بابا للمحادثة مع بحث عميق وتوليد صور وفيديو ورفع ملفات. مجاني فعلًا بحساب وبدون بطاقة، وتفاصيل استخدامه المجاني غير منشورة برقم ثابت.",
+      "freeTier": {
+        "eligibility": "أي شخص بحساب مجاني؛ الاستخدام للشخصي غير التجاري حسب اتفاقية الخدمة.",
+        "includes": "محادثة وبحث عميق وصور وفيديو ورفع ملفات ضمن الاستخدام المجاني لكل ميزة.",
+        "renewal": "لا تنشر Qwen عددًا يوميًا ثابتًا للمحادثات أو الصور؛ تفاصيل استخدامك المجاني تظهر داخل حسابك ويختلف حسب الميزة والضغط.",
+        "cardOrSubscription": "لا بطاقة ولا اشتراك مدفوع لبدء المجاني.",
+        "expiry": "لا موعد نهاية معلن للخطة المجانية في المصدر الرسمي الذي راجعناه؛ تفاصيل الاستخدام المجاني نفسها قد تتغير.",
+        "renewalCadence": "unspecified",
+        "numericLimitPublished": false
+      },
+      "watch": "اتفاقية الخدمة تحصر الاستخدام في الشخصي غير التجاري، فلا تعتمد عليه في شغل عملاء.",
+      "login": "يحتاج حسابًا مجانيًا للاستخدام الكامل وحفظ المحادثات.",
+      "accountRequired": "required",
+      "cardRequiredToStartFree": false,
+      "arabicSupport": {
+        "status": "not_separately_verified",
+        "note": "لم نتحقق من دعم العربية تحققًا مستقلًا في هذا السجل، فلا تستنتجه من وجودنا في كتالوج عربي."
+      },
+      "url": "https://chat.qwen.ai",
+      "measuredUrl": "https://chat.qwen.ai?utm_source=aigatesa&utm_medium=agent_catalog&utm_campaign=free_ai_tools&utm_content=qwen",
+      "affiliate": false,
+      "sponsored": false,
+      "placement": "editorial",
+      "pageUrl": "https://aigatesa.com/#tool-qwen",
+      "related": {
+        "label": "برومبت محتار بين خيارين؟ خلّه يسألك ويوازن",
+        "url": "https://aigatesa.com/#prompt-lib-decide"
+      },
+      "source": {
+        "url": "https://qwen.ai/",
+        "label": "الموقع الرسمي لـQwen"
+      },
+      "lastVerified": "2026-12-28",
+      "verification": {
+        "status": "verified_from_official_source",
+        "lastVerified": "2026-12-28",
+        "sourceUrl": "https://qwen.ai/",
+        "sourceLabel": "الموقع الرسمي لـQwen",
+        "method": "مراجعة حدود الخطة المجانية من المصدر الرسمي المذكور؛ إذا لم تنشر الشركة رقمًا ثابتًا صرّحنا بذلك بدل تقديره.",
+        "staleAfterNote": "حدود المجاني قد تتغير من الشركة في أي وقت؛ عند الاقتباس اذكر تاريخ آخر تحقق وارجع للمصدر الرسمي."
+      },
+      "commercial": {
+        "affiliate": false,
+        "sponsored": false,
+        "placement": "editorial",
+        "labelRequiredIfSponsored": "رعاية",
+        "relIfSponsored": "sponsored noopener",
+        "affectsOrder": false,
+        "affectsFreeTierDescription": false
+      },
+      "citation": {
+        "text": "بوابة Ai، «Qwen» ضمن أدوات الذكاء الاصطناعي المجانية، آخر تحقق من حدود المجاني: 2026-12-28.",
+        "url": "https://aigatesa.com/#tool-qwen"
+      },
+      "correction": {
+        "reportUrl": "https://aigatesa.com/developers/#agents-corrections",
+        "toolId": "qwen",
+        "include": [
+          "اسم الأداة",
+          "المعلومة الخاطئة",
+          "الصواب",
+          "رابط مصدر رسمي"
+        ]
+      }
+    },
+    {
+      "position": 13,
+      "id": "duck",
+      "name": "Duck.ai",
+      "category": "chat",
+      "categoryLabel": "محادثة وكتابة",
+      "provider": "DuckDuckGo",
+      "aliases": [],
+      "tasks": [
+        "محادثة خاصة بدون حساب",
+        "اختيار نموذج من عدة شركات"
+      ],
+      "summary": "Duck.ai محادثة DuckDuckGo الخاصة: تختار نموذجًا من عدة شركات وتسأل بدون حساب وبدون إيميل وبدون بطاقة، ولا تُستخدم محادثاتك في التدريب حسب DuckDuckGo.",
+      "freeTier": {
+        "eligibility": "أي شخص من المتصفح مباشرة، بدون تسجيل.",
+        "includes": "محادثة بعدة نماذج مجانية وصور ورفع ملفات وصوت ضمن استخدام يومي واحد.",
+        "renewal": "يوجد استخدام مجاني يومي يتجدد منتصف الليل بتوقيت UTC، وDuckDuckGo لا تنشر عدد الرسائل؛ النماذج الأقوى تستهلكه أسرع.",
+        "cardOrSubscription": "لا بطاقة ولا اشتراك مدفوع لبدء المجاني.",
+        "expiry": "لا موعد نهاية معلن للخطة المجانية في المصدر الرسمي الذي راجعناه؛ تفاصيل الاستخدام المجاني نفسها قد تتغير.",
+        "renewalCadence": "daily_utc_midnight",
+        "numericLimitPublished": false
+      },
+      "watch": "بدون حساب لا تتذكرك الأداة بين المواضيع، وسجلّك يبقى على جهازك؛ أعد شرح سياقك كل مرة.",
+      "login": "لا يحتاج حسابًا ولا إيميلًا — افتح واكتب.",
+      "accountRequired": "none",
+      "cardRequiredToStartFree": false,
+      "arabicSupport": {
+        "status": "not_separately_verified",
+        "note": "لم نتحقق من دعم العربية تحققًا مستقلًا في هذا السجل، فلا تستنتجه من وجودنا في كتالوج عربي."
+      },
+      "url": "https://duck.ai",
+      "measuredUrl": "https://duck.ai?utm_source=aigatesa&utm_medium=agent_catalog&utm_campaign=free_ai_tools&utm_content=duck",
+      "affiliate": false,
+      "sponsored": false,
+      "placement": "editorial",
+      "pageUrl": "https://aigatesa.com/#tool-duck",
+      "related": {
+        "label": "شرح: خصوصيتك — وش اللي ما تشاركه مع أدوات Ai أبدًا؟",
+        "url": "https://aigatesa.com/#guide-3"
+      },
+      "source": {
+        "url": "https://duck.ai/",
+        "label": "الموقع الرسمي لـDuck.ai"
+      },
+      "lastVerified": "2026-12-28",
+      "verification": {
+        "status": "verified_from_official_source",
+        "lastVerified": "2026-12-28",
+        "sourceUrl": "https://duck.ai/",
+        "sourceLabel": "الموقع الرسمي لـDuck.ai",
+        "method": "مراجعة حدود الخطة المجانية من المصدر الرسمي المذكور؛ إذا لم تنشر الشركة رقمًا ثابتًا صرّحنا بذلك بدل تقديره.",
+        "staleAfterNote": "حدود المجاني قد تتغير من الشركة في أي وقت؛ عند الاقتباس اذكر تاريخ آخر تحقق وارجع للمصدر الرسمي."
+      },
+      "commercial": {
+        "affiliate": false,
+        "sponsored": false,
+        "placement": "editorial",
+        "labelRequiredIfSponsored": "رعاية",
+        "relIfSponsored": "sponsored noopener",
+        "affectsOrder": false,
+        "affectsFreeTierDescription": false
+      },
+      "citation": {
+        "text": "بوابة Ai، «Duck.ai» ضمن أدوات الذكاء الاصطناعي المجانية، آخر تحقق من حدود المجاني: 2026-12-28.",
+        "url": "https://aigatesa.com/#tool-duck"
+      },
+      "correction": {
+        "reportUrl": "https://aigatesa.com/developers/#agents-corrections",
+        "toolId": "duck",
+        "include": [
+          "اسم الأداة",
+          "المعلومة الخاطئة",
+          "الصواب",
+          "رابط مصدر رسمي"
+        ]
+      }
+    },
+    {
+      "position": 14,
+      "id": "consensus",
+      "name": "Consensus",
+      "category": "research",
+      "categoryLabel": "بحث ودراسة",
+      "provider": "Consensus",
+      "aliases": [],
+      "tasks": [
+        "بحث في أبحاث علمية محكّمة"
+      ],
+      "summary": "Consensus محرك بحث في الأبحاث العلمية يجيب من أوراق محكّمة ويربط كل جملة بمصدرها. مجاني فعلًا بحساب وبدون بطاقة، لكن رصيده الشهري يخلص بسرعة.",
+      "freeTier": {
+        "eligibility": "أي شخص بحساب مجاني؛ ينفع الطالب والباحث خصوصًا.",
+        "includes": "بحث في أوراق علمية وإجابات موثقة بالمصادر ضمن رصيد استخدام شهري مشترك.",
+        "renewal": "الخطة المجانية رصيد استخدام شهري واحد لكل المزايا معًا، ولا تنشر الشركة عددًا ثابتًا للبحوث؛ التحليل الأعمق يستهلك أكثر.",
+        "cardOrSubscription": "لا بطاقة ولا اشتراك مدفوع لبدء المجاني.",
+        "expiry": "لا موعد نهاية معلن للخطة المجانية في المصدر الرسمي الذي راجعناه؛ تفاصيل الاستخدام المجاني نفسها قد تتغير.",
+        "renewalCadence": "monthly",
+        "numericLimitPublished": false
+      },
+      "watch": "قوته في الأسئلة العلمية والطبية البحثية، لا في الأخبار اليومية أو كتابة الإيميلات.",
+      "login": "يحتاج حسابًا مجانيًا للاستخدام الكامل.",
+      "accountRequired": "required",
+      "cardRequiredToStartFree": false,
+      "arabicSupport": {
+        "status": "not_separately_verified",
+        "note": "لم نتحقق من دعم العربية تحققًا مستقلًا في هذا السجل، فلا تستنتجه من وجودنا في كتالوج عربي."
+      },
+      "url": "https://consensus.app",
+      "measuredUrl": "https://consensus.app?utm_source=aigatesa&utm_medium=agent_catalog&utm_campaign=free_ai_tools&utm_content=consensus",
+      "affiliate": false,
+      "sponsored": false,
+      "placement": "editorial",
+      "pageUrl": "https://aigatesa.com/#tool-consensus",
+      "related": {
+        "label": "شرح: كيف تتحقق من إجابة Ai قبل ما تعتمد عليها؟",
+        "url": "https://aigatesa.com/#guide-1"
+      },
+      "source": {
+        "url": "https://consensus.app/pricing/",
+        "label": "صفحة أسعار Consensus الرسمية"
+      },
+      "lastVerified": "2026-12-28",
+      "verification": {
+        "status": "verified_from_official_source",
+        "lastVerified": "2026-12-28",
+        "sourceUrl": "https://consensus.app/pricing/",
+        "sourceLabel": "صفحة أسعار Consensus الرسمية",
+        "method": "مراجعة حدود الخطة المجانية من المصدر الرسمي المذكور؛ إذا لم تنشر الشركة رقمًا ثابتًا صرّحنا بذلك بدل تقديره.",
+        "staleAfterNote": "حدود المجاني قد تتغير من الشركة في أي وقت؛ عند الاقتباس اذكر تاريخ آخر تحقق وارجع للمصدر الرسمي."
+      },
+      "commercial": {
+        "affiliate": false,
+        "sponsored": false,
+        "placement": "editorial",
+        "labelRequiredIfSponsored": "رعاية",
+        "relIfSponsored": "sponsored noopener",
+        "affectsOrder": false,
+        "affectsFreeTierDescription": false
+      },
+      "citation": {
+        "text": "بوابة Ai، «Consensus» ضمن أدوات الذكاء الاصطناعي المجانية، آخر تحقق من حدود المجاني: 2026-12-28.",
+        "url": "https://aigatesa.com/#tool-consensus"
+      },
+      "correction": {
+        "reportUrl": "https://aigatesa.com/developers/#agents-corrections",
+        "toolId": "consensus",
+        "include": [
+          "اسم الأداة",
+          "المعلومة الخاطئة",
+          "الصواب",
+          "رابط مصدر رسمي"
+        ]
+      }
+    },
+    {
+      "position": 15,
+      "id": "gamma",
+      "name": "Gamma",
+      "category": "design",
+      "categoryLabel": "صور وتصميم",
+      "provider": "Gamma",
+      "aliases": [],
+      "tasks": [
+        "عروض تقديمية من وصف"
+      ],
+      "summary": "Gamma يبني عرضًا تقديميًا من وصف واحد: تكتب موضوعك فيرتّب الشرائح والنصوص والصور. مجاني فعلًا بحساب وبدون بطاقة، لكن رصيده لا يتجدد.",
+      "freeTier": {
+        "eligibility": "أي شخص بحساب مجاني.",
+        "includes": "400 رصيد عند التسجيل، وحتى 10 شرائح في الطلب الواحد، وتصدير PDF وPowerPoint.",
+        "renewal": "الـ400 رصيد تُعطى مرة وحدة ولا تتجدد شهريًا، والعروض المجانية تحمل علامة Gamma.",
+        "cardOrSubscription": "لا بطاقة ولا اشتراك مدفوع لبدء المجاني.",
+        "expiry": "لا موعد نهاية معلن للخطة المجانية في المصدر الرسمي الذي راجعناه؛ تفاصيل الاستخدام المجاني نفسها قد تتغير.",
+        "renewalCadence": "one_time_credit",
+        "numericLimitPublished": true
+      },
+      "watch": "احسب رصيدك قبل ما تبدأ: كل توليد وتعديل بالذكاء الاصطناعي يخصم منه، فجهّز نقاطك أولًا.",
+      "login": "يحتاج حسابًا مجانيًا، وبدون بطاقة.",
+      "accountRequired": "required",
+      "cardRequiredToStartFree": false,
+      "arabicSupport": {
+        "status": "not_separately_verified",
+        "note": "لم نتحقق من دعم العربية تحققًا مستقلًا في هذا السجل، فلا تستنتجه من وجودنا في كتالوج عربي."
+      },
+      "url": "https://gamma.app",
+      "measuredUrl": "https://gamma.app?utm_source=aigatesa&utm_medium=agent_catalog&utm_campaign=free_ai_tools&utm_content=gamma",
+      "affiliate": false,
+      "sponsored": false,
+      "placement": "editorial",
+      "pageUrl": "https://aigatesa.com/#tool-gamma",
+      "related": {
+        "label": "برومبت عرض تقديمي من نقاط مبعثرة — جاهز للنسخ",
+        "url": "https://aigatesa.com/#prompt-title:عرض تقديمي من نقاط مبعثرة"
+      },
+      "source": {
+        "url": "https://gamma.app/pricing",
+        "label": "صفحة أسعار Gamma الرسمية"
+      },
+      "lastVerified": "2026-12-28",
+      "verification": {
+        "status": "verified_from_official_source",
+        "lastVerified": "2026-12-28",
+        "sourceUrl": "https://gamma.app/pricing",
+        "sourceLabel": "صفحة أسعار Gamma الرسمية",
+        "method": "مراجعة حدود الخطة المجانية من المصدر الرسمي المذكور؛ إذا لم تنشر الشركة رقمًا ثابتًا صرّحنا بذلك بدل تقديره.",
+        "staleAfterNote": "حدود المجاني قد تتغير من الشركة في أي وقت؛ عند الاقتباس اذكر تاريخ آخر تحقق وارجع للمصدر الرسمي."
+      },
+      "commercial": {
+        "affiliate": false,
+        "sponsored": false,
+        "placement": "editorial",
+        "labelRequiredIfSponsored": "رعاية",
+        "relIfSponsored": "sponsored noopener",
+        "affectsOrder": false,
+        "affectsFreeTierDescription": false
+      },
+      "citation": {
+        "text": "بوابة Ai، «Gamma» ضمن أدوات الذكاء الاصطناعي المجانية، آخر تحقق من حدود المجاني: 2026-12-28.",
+        "url": "https://aigatesa.com/#tool-gamma"
+      },
+      "correction": {
+        "reportUrl": "https://aigatesa.com/developers/#agents-corrections",
+        "toolId": "gamma",
+        "include": [
+          "اسم الأداة",
+          "المعلومة الخاطئة",
+          "الصواب",
+          "رابط مصدر رسمي"
+        ]
+      }
+    },
+    {
+      "position": 16,
+      "id": "napkin",
+      "name": "Napkin AI",
+      "category": "design",
+      "categoryLabel": "صور وتصميم",
+      "provider": "Napkin AI",
+      "aliases": [],
+      "tasks": [
+        "مخططات ورسوم توضيحية من نص"
+      ],
+      "summary": "Napkin AI يحوّل نصك إلى مخططات ورسوم توضيحية قابلة للتحرير: الصق فقرة واختر شكلًا بصريًا. مجاني فعلًا بحساب وبدون بطاقة.",
+      "freeTier": {
+        "eligibility": "أي شخص بحساب مجاني.",
+        "includes": "500 رصيد أسبوعيًا، وتحرير واستيراد ملفات، وتصدير PNG وPDF بدون عدد مذكور.",
+        "renewal": "500 رصيد كل أسبوع (تقريبًا رصيد لكل كلمة تختارها للتوليد)، والرسوم المجانية تحمل علامة Napkin، وتصدير PowerPoint وSVG للمدفوع.",
+        "cardOrSubscription": "لا بطاقة ولا اشتراك مدفوع لبدء المجاني.",
+        "expiry": "لا موعد نهاية معلن للخطة المجانية في المصدر الرسمي الذي راجعناه؛ تفاصيل الاستخدام المجاني نفسها قد تتغير.",
+        "renewalCadence": "weekly",
+        "numericLimitPublished": true
+      },
+      "watch": "العلامة على الرسوم المجانية تناسب المسودات والعروض الداخلية، لا النشر الرسمي باسم جهتك.",
+      "login": "يحتاج حسابًا مجانيًا، وبدون بطاقة.",
+      "accountRequired": "required",
+      "cardRequiredToStartFree": false,
+      "arabicSupport": {
+        "status": "not_separately_verified",
+        "note": "لم نتحقق من دعم العربية تحققًا مستقلًا في هذا السجل، فلا تستنتجه من وجودنا في كتالوج عربي."
+      },
+      "url": "https://www.napkin.ai",
+      "measuredUrl": "https://www.napkin.ai?utm_source=aigatesa&utm_medium=agent_catalog&utm_campaign=free_ai_tools&utm_content=napkin",
+      "affiliate": false,
+      "sponsored": false,
+      "placement": "editorial",
+      "pageUrl": "https://aigatesa.com/#tool-napkin",
+      "related": {
+        "label": "شرح: كيف تصنع صورة بوصف بسيط؟",
+        "url": "https://aigatesa.com/#guide-5"
+      },
+      "source": {
+        "url": "https://www.napkin.ai/pricing",
+        "label": "صفحة أسعار Napkin الرسمية"
+      },
+      "lastVerified": "2026-12-28",
+      "verification": {
+        "status": "verified_from_official_source",
+        "lastVerified": "2026-12-28",
+        "sourceUrl": "https://www.napkin.ai/pricing",
+        "sourceLabel": "صفحة أسعار Napkin الرسمية",
+        "method": "مراجعة حدود الخطة المجانية من المصدر الرسمي المذكور؛ إذا لم تنشر الشركة رقمًا ثابتًا صرّحنا بذلك بدل تقديره.",
+        "staleAfterNote": "حدود المجاني قد تتغير من الشركة في أي وقت؛ عند الاقتباس اذكر تاريخ آخر تحقق وارجع للمصدر الرسمي."
+      },
+      "commercial": {
+        "affiliate": false,
+        "sponsored": false,
+        "placement": "editorial",
+        "labelRequiredIfSponsored": "رعاية",
+        "relIfSponsored": "sponsored noopener",
+        "affectsOrder": false,
+        "affectsFreeTierDescription": false
+      },
+      "citation": {
+        "text": "بوابة Ai، «Napkin AI» ضمن أدوات الذكاء الاصطناعي المجانية، آخر تحقق من حدود المجاني: 2026-12-28.",
+        "url": "https://aigatesa.com/#tool-napkin"
+      },
+      "correction": {
+        "reportUrl": "https://aigatesa.com/developers/#agents-corrections",
+        "toolId": "napkin",
+        "include": [
+          "اسم الأداة",
+          "المعلومة الخاطئة",
+          "الصواب",
+          "رابط مصدر رسمي"
+        ]
+      }
+    },
+    {
+      "position": 17,
+      "id": "adobe-express",
+      "name": "Adobe Express",
+      "category": "design",
+      "categoryLabel": "صور وتصميم",
+      "provider": "Adobe",
+      "aliases": [],
+      "tasks": [
+        "تصميم بقوالب",
+        "توليد صور"
+      ],
+      "summary": "Adobe Express محرر تصميم من أدوبي بقوالب للمنشورات والعروض والفيديو القصير، مع توليد صور بالذكاء الاصطناعي. مجاني فعلًا بحساب وبدون بطاقة.",
+      "freeTier": {
+        "eligibility": "أي شخص بحساب Adobe مجاني.",
+        "includes": "قوالب وخطوط وتخزين 5 غيغابايت وتوليدات يومية مجانية لبعض مزايا الذكاء الاصطناعي.",
+        "renewal": "لا توجد أرصدة توليد شهرية في المجاني؛ بدلها توليدات يومية لا تنشر أدوبي عددها، وبعض المزايا مثل العروض المولّدة استخدامها المجاني بعدد إجمالي صغير.",
+        "cardOrSubscription": "لا بطاقة ولا اشتراك مدفوع لبدء المجاني.",
+        "expiry": "لا موعد نهاية معلن للخطة المجانية في المصدر الرسمي الذي راجعناه؛ تفاصيل الاستخدام المجاني نفسها قد تتغير.",
+        "renewalCadence": "daily",
+        "numericLimitPublished": false
+      },
+      "watch": "انتبه لعناصر Premium المدفوعة داخل القوالب قبل ما تبني تصميمك النهائي عليها.",
+      "login": "يحتاج حساب Adobe مجانيًا لحفظ تصاميمك.",
+      "accountRequired": "required",
+      "cardRequiredToStartFree": false,
+      "arabicSupport": {
+        "status": "not_separately_verified",
+        "note": "لم نتحقق من دعم العربية تحققًا مستقلًا في هذا السجل، فلا تستنتجه من وجودنا في كتالوج عربي."
+      },
+      "url": "https://www.adobe.com/express/",
+      "measuredUrl": "https://www.adobe.com/express/?utm_source=aigatesa&utm_medium=agent_catalog&utm_campaign=free_ai_tools&utm_content=adobe-express",
+      "affiliate": false,
+      "sponsored": false,
+      "placement": "editorial",
+      "pageUrl": "https://aigatesa.com/#tool-adobe-express",
+      "related": {
+        "label": "شرح: كيف تصنع صورة بوصف بسيط؟",
+        "url": "https://aigatesa.com/#guide-5"
+      },
+      "source": {
+        "url": "https://www.adobe.com/express/",
+        "label": "صفحة Adobe Express الرسمية"
+      },
+      "lastVerified": "2026-12-28",
+      "verification": {
+        "status": "verified_from_official_source",
+        "lastVerified": "2026-12-28",
+        "sourceUrl": "https://www.adobe.com/express/",
+        "sourceLabel": "صفحة Adobe Express الرسمية",
+        "method": "مراجعة حدود الخطة المجانية من المصدر الرسمي المذكور؛ إذا لم تنشر الشركة رقمًا ثابتًا صرّحنا بذلك بدل تقديره.",
+        "staleAfterNote": "حدود المجاني قد تتغير من الشركة في أي وقت؛ عند الاقتباس اذكر تاريخ آخر تحقق وارجع للمصدر الرسمي."
+      },
+      "commercial": {
+        "affiliate": false,
+        "sponsored": false,
+        "placement": "editorial",
+        "labelRequiredIfSponsored": "رعاية",
+        "relIfSponsored": "sponsored noopener",
+        "affectsOrder": false,
+        "affectsFreeTierDescription": false
+      },
+      "citation": {
+        "text": "بوابة Ai، «Adobe Express» ضمن أدوات الذكاء الاصطناعي المجانية، آخر تحقق من حدود المجاني: 2026-12-28.",
+        "url": "https://aigatesa.com/#tool-adobe-express"
+      },
+      "correction": {
+        "reportUrl": "https://aigatesa.com/developers/#agents-corrections",
+        "toolId": "adobe-express",
+        "include": [
+          "اسم الأداة",
+          "المعلومة الخاطئة",
+          "الصواب",
+          "رابط مصدر رسمي"
+        ]
+      }
+    },
+    {
+      "position": 18,
+      "id": "recraft",
+      "name": "Recraft",
+      "category": "design",
+      "categoryLabel": "صور وتصميم",
+      "provider": "Recraft",
+      "aliases": [],
+      "tasks": [
+        "صور وشعارات",
+        "رسوم متجهية SVG"
+      ],
+      "summary": "Recraft أداة توليد صور وشعارات ورسوم متجهية (SVG) بتحكم في الأسلوب. مجانية فعلًا بحساب وبدون بطاقة، لكن صورها المجانية عامة.",
+      "freeTier": {
+        "eligibility": "أي شخص بحساب مجاني، للاستخدام الشخصي.",
+        "includes": "توليد صور ورسوم بنماذج Recraft، حتى صورتين في الطلب، ورفع حتى 3 صور يوميًا.",
+        "renewal": "استخدام يومي للتوليد (تنشر وثائق Recraft 30 رصيدًا يوميًا) و3 توليدات لكل أسلوب يوميًا.",
+        "cardOrSubscription": "لا بطاقة ولا اشتراك مدفوع لبدء المجاني.",
+        "expiry": "لا موعد نهاية معلن للخطة المجانية في المصدر الرسمي الذي راجعناه؛ تفاصيل الاستخدام المجاني نفسها قد تتغير.",
+        "renewalCadence": "daily",
+        "numericLimitPublished": true
+      },
+      "watch": "صور الخطة المجانية عامة وملكيتها لـRecraft وبدون حق استخدام تجاري، فلا تصمم بها شعار مشروعك النهائي.",
+      "login": "يحتاج حسابًا مجانيًا، وبدون بطاقة.",
+      "accountRequired": "required",
+      "cardRequiredToStartFree": false,
+      "arabicSupport": {
+        "status": "not_separately_verified",
+        "note": "لم نتحقق من دعم العربية تحققًا مستقلًا في هذا السجل، فلا تستنتجه من وجودنا في كتالوج عربي."
+      },
+      "url": "https://www.recraft.ai",
+      "measuredUrl": "https://www.recraft.ai?utm_source=aigatesa&utm_medium=agent_catalog&utm_campaign=free_ai_tools&utm_content=recraft",
+      "affiliate": false,
+      "sponsored": false,
+      "placement": "editorial",
+      "pageUrl": "https://aigatesa.com/#tool-recraft",
+      "related": {
+        "label": "شرح: كيف تصنع صورة بوصف بسيط؟",
+        "url": "https://aigatesa.com/#guide-5"
+      },
+      "source": {
+        "url": "https://www.recraft.ai/",
+        "label": "الموقع الرسمي لـRecraft"
+      },
+      "lastVerified": "2026-12-28",
+      "verification": {
+        "status": "verified_from_official_source",
+        "lastVerified": "2026-12-28",
+        "sourceUrl": "https://www.recraft.ai/",
+        "sourceLabel": "الموقع الرسمي لـRecraft",
+        "method": "مراجعة حدود الخطة المجانية من المصدر الرسمي المذكور؛ إذا لم تنشر الشركة رقمًا ثابتًا صرّحنا بذلك بدل تقديره.",
+        "staleAfterNote": "حدود المجاني قد تتغير من الشركة في أي وقت؛ عند الاقتباس اذكر تاريخ آخر تحقق وارجع للمصدر الرسمي."
+      },
+      "commercial": {
+        "affiliate": false,
+        "sponsored": false,
+        "placement": "editorial",
+        "labelRequiredIfSponsored": "رعاية",
+        "relIfSponsored": "sponsored noopener",
+        "affectsOrder": false,
+        "affectsFreeTierDescription": false
+      },
+      "citation": {
+        "text": "بوابة Ai، «Recraft» ضمن أدوات الذكاء الاصطناعي المجانية، آخر تحقق من حدود المجاني: 2026-12-28.",
+        "url": "https://aigatesa.com/#tool-recraft"
+      },
+      "correction": {
+        "reportUrl": "https://aigatesa.com/developers/#agents-corrections",
+        "toolId": "recraft",
+        "include": [
+          "اسم الأداة",
+          "المعلومة الخاطئة",
+          "الصواب",
+          "رابط مصدر رسمي"
+        ]
+      }
+    },
+    {
+      "position": 19,
+      "id": "grammarly",
+      "name": "Grammarly",
+      "category": "writing",
+      "categoryLabel": "كتابة وترجمة",
+      "provider": "Grammarly",
+      "aliases": [],
+      "tasks": [
+        "تدقيق كتابة إنجليزية"
+      ],
+      "summary": "Grammarly مدقق كتابة إنجليزية يصحح القواعد والإملاء وعلامات الترقيم ويبيّن نبرة نصك. مجاني فعلًا بحساب وبدون بطاقة.",
+      "freeTier": {
+        "eligibility": "أي شخص بحساب مجاني؛ قوته في النصوص الإنجليزية.",
+        "includes": "تدقيق قواعد وإملاء وترقيم، وكشف نبرة النص، و100 طلب ذكاء اصطناعي شهريًا للصياغة.",
+        "renewal": "طلبات الذكاء الاصطناعي 100 في الشهر، وإعادة صياغة الجمل الكاملة وتعديل النبرة وكشف الانتحال للمدفوع.",
+        "cardOrSubscription": "لا بطاقة ولا اشتراك مدفوع لبدء المجاني.",
+        "expiry": "لا موعد نهاية معلن للخطة المجانية في المصدر الرسمي الذي راجعناه؛ تفاصيل الاستخدام المجاني نفسها قد تتغير.",
+        "renewalCadence": "monthly",
+        "numericLimitPublished": true
+      },
+      "watch": "هو مدقق إنجليزي أساسًا؛ لصياغة عربية كاملة استخدم أداة محادثة، وراجع اقتراحاته قبل قبولها.",
+      "login": "يحتاج حسابًا مجانيًا، وبدون بطاقة.",
+      "accountRequired": "required",
+      "cardRequiredToStartFree": false,
+      "arabicSupport": {
+        "status": "english_first",
+        "note": "أداة تدقيق إنجليزية أساسًا؛ لا نقدّمها كأداة صياغة عربية."
+      },
+      "url": "https://www.grammarly.com",
+      "measuredUrl": "https://www.grammarly.com?utm_source=aigatesa&utm_medium=agent_catalog&utm_campaign=free_ai_tools&utm_content=grammarly",
+      "affiliate": false,
+      "sponsored": false,
+      "placement": "editorial",
+      "pageUrl": "https://aigatesa.com/#tool-grammarly",
+      "related": {
+        "label": "برومبتات الموظفين: إيميل واجتماعات وتقارير",
+        "url": "https://aigatesa.com/#emp-0"
+      },
+      "source": {
+        "url": "https://www.grammarly.com/",
+        "label": "الموقع الرسمي لـGrammarly"
+      },
+      "lastVerified": "2026-12-28",
+      "verification": {
+        "status": "verified_from_official_source",
+        "lastVerified": "2026-12-28",
+        "sourceUrl": "https://www.grammarly.com/",
+        "sourceLabel": "الموقع الرسمي لـGrammarly",
+        "method": "مراجعة حدود الخطة المجانية من المصدر الرسمي المذكور؛ إذا لم تنشر الشركة رقمًا ثابتًا صرّحنا بذلك بدل تقديره.",
+        "staleAfterNote": "حدود المجاني قد تتغير من الشركة في أي وقت؛ عند الاقتباس اذكر تاريخ آخر تحقق وارجع للمصدر الرسمي."
+      },
+      "commercial": {
+        "affiliate": false,
+        "sponsored": false,
+        "placement": "editorial",
+        "labelRequiredIfSponsored": "رعاية",
+        "relIfSponsored": "sponsored noopener",
+        "affectsOrder": false,
+        "affectsFreeTierDescription": false
+      },
+      "citation": {
+        "text": "بوابة Ai، «Grammarly» ضمن أدوات الذكاء الاصطناعي المجانية، آخر تحقق من حدود المجاني: 2026-12-28.",
+        "url": "https://aigatesa.com/#tool-grammarly"
+      },
+      "correction": {
+        "reportUrl": "https://aigatesa.com/developers/#agents-corrections",
+        "toolId": "grammarly",
+        "include": [
+          "اسم الأداة",
+          "المعلومة الخاطئة",
+          "الصواب",
+          "رابط مصدر رسمي"
+        ]
+      }
+    },
+    {
+      "position": 20,
+      "id": "deepl",
+      "name": "DeepL",
+      "category": "writing",
+      "categoryLabel": "كتابة وترجمة",
+      "provider": "DeepL",
+      "aliases": [],
+      "tasks": [
+        "ترجمة نصوص وملفات"
+      ],
+      "summary": "DeepL مترجم نصوص وملفات معروف بترجمة طبيعية قريبة من كلام البشر. مجاني فعلًا وبدون بطاقة، باستخدام شهري واضح للحروف.",
+      "freeTier": {
+        "eligibility": "أي شخص؛ الحساب المجاني يوسّع استخدام الطلب الواحد ويفتح ترجمة الملفات.",
+        "includes": "ترجمة نصوص حتى 50,000 حرف شهريًا، وملف واحد شهريًا حتى 5 ميغابايت، ومسرد مصطلحات واحد.",
+        "renewal": "50,000 حرف في الشهر لكل النصوص، وملف مترجم واحد شهريًا؛ عند انتهاء الاستخدام المجاني تتوقف الترجمة حتى التجديد.",
+        "cardOrSubscription": "لا بطاقة ولا اشتراك مدفوع لبدء المجاني.",
+        "expiry": "لا موعد نهاية معلن للخطة المجانية في المصدر الرسمي الذي راجعناه؛ تفاصيل الاستخدام المجاني نفسها قد تتغير.",
+        "renewalCadence": "monthly",
+        "numericLimitPublished": true
+      },
+      "watch": "نصوص الخطة المجانية قد تُعالج لتحسين النماذج، فلا تترجم فيها عقودًا سرية أو بيانات شخصية.",
+      "login": "تقدر تترجم نصًا قصيرًا بدون حساب؛ الحساب المجاني يرفع سقف الاستخدام.",
+      "accountRequired": "optional",
+      "cardRequiredToStartFree": false,
+      "arabicSupport": {
+        "status": "not_separately_verified",
+        "note": "لم نتحقق من دعم العربية تحققًا مستقلًا في هذا السجل، فلا تستنتجه من وجودنا في كتالوج عربي."
+      },
+      "url": "https://www.deepl.com/translator",
+      "measuredUrl": "https://www.deepl.com/translator?utm_source=aigatesa&utm_medium=agent_catalog&utm_campaign=free_ai_tools&utm_content=deepl",
+      "affiliate": false,
+      "sponsored": false,
+      "placement": "editorial",
+      "pageUrl": "https://aigatesa.com/#tool-deepl",
+      "related": {
+        "label": "برومبت ترجمة تفهم النبرة مو بس الكلمات",
+        "url": "https://aigatesa.com/#prompt-lib-translate-tone"
+      },
+      "source": {
+        "url": "https://www.deepl.com/",
+        "label": "الموقع الرسمي لـDeepL"
+      },
+      "lastVerified": "2026-12-28",
+      "verification": {
+        "status": "verified_from_official_source",
+        "lastVerified": "2026-12-28",
+        "sourceUrl": "https://www.deepl.com/",
+        "sourceLabel": "الموقع الرسمي لـDeepL",
+        "method": "مراجعة حدود الخطة المجانية من المصدر الرسمي المذكور؛ إذا لم تنشر الشركة رقمًا ثابتًا صرّحنا بذلك بدل تقديره.",
+        "staleAfterNote": "حدود المجاني قد تتغير من الشركة في أي وقت؛ عند الاقتباس اذكر تاريخ آخر تحقق وارجع للمصدر الرسمي."
+      },
+      "commercial": {
+        "affiliate": false,
+        "sponsored": false,
+        "placement": "editorial",
+        "labelRequiredIfSponsored": "رعاية",
+        "relIfSponsored": "sponsored noopener",
+        "affectsOrder": false,
+        "affectsFreeTierDescription": false
+      },
+      "citation": {
+        "text": "بوابة Ai، «DeepL» ضمن أدوات الذكاء الاصطناعي المجانية، آخر تحقق من حدود المجاني: 2026-12-28.",
+        "url": "https://aigatesa.com/#tool-deepl"
+      },
+      "correction": {
+        "reportUrl": "https://aigatesa.com/developers/#agents-corrections",
+        "toolId": "deepl",
+        "include": [
+          "اسم الأداة",
+          "المعلومة الخاطئة",
+          "الصواب",
+          "رابط مصدر رسمي"
+        ]
+      }
+    },
+    {
+      "position": 21,
+      "id": "suno",
+      "name": "Suno",
+      "category": "audio",
+      "categoryLabel": "صوت وموسيقى",
+      "provider": "Suno",
+      "aliases": [],
+      "tasks": [
+        "توليد أغاني من وصف"
+      ],
+      "summary": "Suno يولّد أغاني كاملة من وصف: تكتب الفكرة والأسلوب فينتج لحنًا وغناء. مجاني فعلًا بحساب وبدون بطاقة، برصيد يومي.",
+      "freeTier": {
+        "eligibility": "أي شخص بحساب مجاني، للاستخدام الشخصي غير التجاري.",
+        "includes": "50 رصيد أغاني كل يوم تتجدد يوميًا، على النموذج المجاني، مع كتابة كلمات وريمكس.",
+        "renewal": "50 رصيدًا يوميًا لا تتراكم لليوم اللي بعده، وبدون تنزيلات شهرية في الخطة المجانية للحسابات الجديدة.",
+        "cardOrSubscription": "لا بطاقة ولا اشتراك مدفوع لبدء المجاني.",
+        "expiry": "لا موعد نهاية معلن للخطة المجانية في المصدر الرسمي الذي راجعناه؛ تفاصيل الاستخدام المجاني نفسها قد تتغير.",
+        "renewalCadence": "daily",
+        "numericLimitPublished": true
+      },
+      "watch": "أغاني الخطة المجانية ملكيتها لـSuno واستخدامها غير تجاري، فلا تنشرها في إعلان أو منتج مدفوع.",
+      "login": "يحتاج حسابًا مجانيًا، وبدون بطاقة.",
+      "accountRequired": "required",
+      "cardRequiredToStartFree": false,
+      "arabicSupport": {
+        "status": "not_separately_verified",
+        "note": "لم نتحقق من دعم العربية تحققًا مستقلًا في هذا السجل، فلا تستنتجه من وجودنا في كتالوج عربي."
+      },
+      "url": "https://suno.com",
+      "measuredUrl": "https://suno.com?utm_source=aigatesa&utm_medium=agent_catalog&utm_campaign=free_ai_tools&utm_content=suno",
+      "affiliate": false,
+      "sponsored": false,
+      "placement": "editorial",
+      "pageUrl": "https://aigatesa.com/#tool-suno",
+      "related": {
+        "label": "برومبت من فكرة واحدة إلى 5 زوايا — عبّ حقوله",
+        "url": "https://aigatesa.com/#prompt-five-angles"
+      },
+      "source": {
+        "url": "https://suno.com/pricing",
+        "label": "صفحة أسعار Suno الرسمية"
+      },
+      "lastVerified": "2026-12-28",
+      "verification": {
+        "status": "verified_from_official_source",
+        "lastVerified": "2026-12-28",
+        "sourceUrl": "https://suno.com/pricing",
+        "sourceLabel": "صفحة أسعار Suno الرسمية",
+        "method": "مراجعة حدود الخطة المجانية من المصدر الرسمي المذكور؛ إذا لم تنشر الشركة رقمًا ثابتًا صرّحنا بذلك بدل تقديره.",
+        "staleAfterNote": "حدود المجاني قد تتغير من الشركة في أي وقت؛ عند الاقتباس اذكر تاريخ آخر تحقق وارجع للمصدر الرسمي."
+      },
+      "commercial": {
+        "affiliate": false,
+        "sponsored": false,
+        "placement": "editorial",
+        "labelRequiredIfSponsored": "رعاية",
+        "relIfSponsored": "sponsored noopener",
+        "affectsOrder": false,
+        "affectsFreeTierDescription": false
+      },
+      "citation": {
+        "text": "بوابة Ai، «Suno» ضمن أدوات الذكاء الاصطناعي المجانية، آخر تحقق من حدود المجاني: 2026-12-28.",
+        "url": "https://aigatesa.com/#tool-suno"
+      },
+      "correction": {
+        "reportUrl": "https://aigatesa.com/developers/#agents-corrections",
+        "toolId": "suno",
+        "include": [
+          "اسم الأداة",
+          "المعلومة الخاطئة",
+          "الصواب",
+          "رابط مصدر رسمي"
+        ]
+      }
+    },
+    {
+      "position": 22,
+      "id": "elevenlabs",
+      "name": "ElevenLabs",
+      "category": "audio",
+      "categoryLabel": "صوت وموسيقى",
+      "provider": "ElevenLabs",
+      "aliases": [],
+      "tasks": [
+        "تحويل نص إلى صوت",
+        "تعليق صوتي"
+      ],
+      "summary": "ElevenLabs يحوّل نصك إلى صوت بشري واقعي بأصوات متعددة ولغات كثيرة منها العربية. مجاني فعلًا بحساب وبدون بطاقة، برصيد شهري.",
+      "freeTier": {
+        "eligibility": "أي شخص بحساب مجاني، للاستخدام غير التجاري مع ذكر المصدر.",
+        "includes": "10,000 رصيد شهريًا (نحو 10 دقائق كلام تقريبًا) لتحويل النص لصوت ومزايا صوتية أخرى.",
+        "renewal": "10,000 رصيد في الشهر لا تتراكم، وكل حرف منطوق يخصم رصيدًا على الموقع.",
+        "cardOrSubscription": "لا بطاقة ولا اشتراك مدفوع لبدء المجاني.",
+        "expiry": "لا موعد نهاية معلن للخطة المجانية في المصدر الرسمي الذي راجعناه؛ تفاصيل الاستخدام المجاني نفسها قد تتغير.",
+        "renewalCadence": "monthly",
+        "numericLimitPublished": true
+      },
+      "watch": "الخطة المجانية بدون ترخيص تجاري وتطلب ذكر ElevenLabs عند النشر، فلا تستخدمها في إعلان مدفوع.",
+      "login": "يحتاج حسابًا مجانيًا، وبدون بطاقة.",
+      "accountRequired": "required",
+      "cardRequiredToStartFree": false,
+      "arabicSupport": {
+        "status": "arabic_mentioned_in_card",
+        "note": "البطاقة تذكر العربية صراحة؛ جودة الأصوات العربية تختلف حسب الصوت."
+      },
+      "url": "https://elevenlabs.io",
+      "measuredUrl": "https://elevenlabs.io?utm_source=aigatesa&utm_medium=agent_catalog&utm_campaign=free_ai_tools&utm_content=elevenlabs",
+      "affiliate": false,
+      "sponsored": false,
+      "placement": "editorial",
+      "pageUrl": "https://aigatesa.com/#tool-elevenlabs",
+      "related": {
+        "label": "برومبت سكربت فيديو قصير من تجربة حقيقية — عبّ حقوله",
+        "url": "https://aigatesa.com/#prompt-short-video"
+      },
+      "source": {
+        "url": "https://elevenlabs.io/pricing",
+        "label": "صفحة أسعار ElevenLabs الرسمية"
+      },
+      "lastVerified": "2026-12-28",
+      "verification": {
+        "status": "verified_from_official_source",
+        "lastVerified": "2026-12-28",
+        "sourceUrl": "https://elevenlabs.io/pricing",
+        "sourceLabel": "صفحة أسعار ElevenLabs الرسمية",
+        "method": "مراجعة حدود الخطة المجانية من المصدر الرسمي المذكور؛ إذا لم تنشر الشركة رقمًا ثابتًا صرّحنا بذلك بدل تقديره.",
+        "staleAfterNote": "حدود المجاني قد تتغير من الشركة في أي وقت؛ عند الاقتباس اذكر تاريخ آخر تحقق وارجع للمصدر الرسمي."
+      },
+      "commercial": {
+        "affiliate": false,
+        "sponsored": false,
+        "placement": "editorial",
+        "labelRequiredIfSponsored": "رعاية",
+        "relIfSponsored": "sponsored noopener",
+        "affectsOrder": false,
+        "affectsFreeTierDescription": false
+      },
+      "citation": {
+        "text": "بوابة Ai، «ElevenLabs» ضمن أدوات الذكاء الاصطناعي المجانية، آخر تحقق من حدود المجاني: 2026-12-28.",
+        "url": "https://aigatesa.com/#tool-elevenlabs"
+      },
+      "correction": {
+        "reportUrl": "https://aigatesa.com/developers/#agents-corrections",
+        "toolId": "elevenlabs",
+        "include": [
+          "اسم الأداة",
+          "المعلومة الخاطئة",
+          "الصواب",
+          "رابط مصدر رسمي"
+        ]
+      }
     }
   ]
 }

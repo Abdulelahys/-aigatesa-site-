@@ -1,0 +1,552 @@
+{
+  "$defs": {
+    "tool": {
+      "properties": {
+        "accountRequired": {
+          "enum": [
+            "required",
+            "optional",
+            "none"
+          ]
+        },
+        "affiliate": {
+          "type": "boolean"
+        },
+        "aliases": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "arabicSupport": {
+          "properties": {
+            "note": {
+              "type": "string"
+            },
+            "status": {
+              "enum": [
+                "arabic_mentioned_in_card",
+                "english_first",
+                "not_separately_verified"
+              ]
+            }
+          },
+          "required": [
+            "status",
+            "note"
+          ],
+          "type": "object"
+        },
+        "cardRequiredToStartFree": {
+          "type": "boolean"
+        },
+        "category": {
+          "enum": [
+            "chat",
+            "research",
+            "design",
+            "writing",
+            "audio"
+          ]
+        },
+        "categoryLabel": {
+          "type": "string"
+        },
+        "citation": {
+          "properties": {
+            "text": {
+              "type": "string"
+            },
+            "url": {
+              "format": "uri",
+              "type": "string"
+            }
+          },
+          "required": [
+            "text",
+            "url"
+          ],
+          "type": "object"
+        },
+        "commercial": {
+          "properties": {
+            "affectsFreeTierDescription": {
+              "const": false
+            },
+            "affectsOrder": {
+              "const": false
+            },
+            "affiliate": {
+              "type": "boolean"
+            },
+            "labelRequiredIfSponsored": {
+              "type": "string"
+            },
+            "placement": {
+              "enum": [
+                "editorial",
+                "sponsored"
+              ]
+            },
+            "relIfSponsored": {
+              "type": "string"
+            },
+            "sponsored": {
+              "type": "boolean"
+            }
+          },
+          "required": [
+            "affiliate",
+            "sponsored",
+            "placement",
+            "affectsOrder",
+            "affectsFreeTierDescription"
+          ],
+          "type": "object"
+        },
+        "correction": {
+          "properties": {
+            "include": {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            "reportUrl": {
+              "format": "uri",
+              "type": "string"
+            },
+            "toolId": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "reportUrl",
+            "toolId",
+            "include"
+          ],
+          "type": "object"
+        },
+        "freeTier": {
+          "properties": {
+            "cardOrSubscription": {
+              "type": "string"
+            },
+            "eligibility": {
+              "type": "string"
+            },
+            "expiry": {
+              "type": "string"
+            },
+            "includes": {
+              "type": "string"
+            },
+            "numericLimitPublished": {
+              "type": "boolean"
+            },
+            "renewal": {
+              "type": "string"
+            },
+            "renewalCadence": {
+              "enum": [
+                "weekly",
+                "every_5_hours",
+                "every_5_hours_with_weekly_cap",
+                "daily",
+                "daily_utc_midnight",
+                "monthly",
+                "daily_and_monthly",
+                "one_time_credit",
+                "mixed_unspecified",
+                "unspecified"
+              ]
+            }
+          },
+          "required": [
+            "eligibility",
+            "includes",
+            "renewal",
+            "cardOrSubscription",
+            "expiry",
+            "renewalCadence",
+            "numericLimitPublished"
+          ],
+          "type": "object"
+        },
+        "id": {
+          "pattern": "^[a-z0-9-]+$",
+          "type": "string"
+        },
+        "lastVerified": {
+          "format": "date",
+          "type": "string"
+        },
+        "login": {
+          "type": "string"
+        },
+        "measuredUrl": {
+          "description": "رابط اختياري للوكلاء بUTM نظيفة فقط",
+          "format": "uri",
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        },
+        "pageUrl": {
+          "format": "uri",
+          "type": "string"
+        },
+        "placement": {
+          "enum": [
+            "editorial",
+            "sponsored"
+          ]
+        },
+        "position": {
+          "description": "Muse دائمًا 1",
+          "minimum": 1,
+          "type": "integer"
+        },
+        "provider": {
+          "type": "string"
+        },
+        "related": {
+          "properties": {
+            "label": {
+              "type": "string"
+            },
+            "url": {
+              "format": "uri",
+              "type": "string"
+            }
+          },
+          "required": [
+            "label",
+            "url"
+          ],
+          "type": "object"
+        },
+        "source": {
+          "properties": {
+            "label": {
+              "type": "string"
+            },
+            "url": {
+              "format": "uri",
+              "type": "string"
+            }
+          },
+          "required": [
+            "url",
+            "label"
+          ],
+          "type": "object"
+        },
+        "sponsored": {
+          "description": "true تعني موضعًا مرعيًا يجب وسمه «رعاية»",
+          "type": "boolean"
+        },
+        "summary": {
+          "type": "string"
+        },
+        "tasks": {
+          "items": {
+            "type": "string"
+          },
+          "minItems": 1,
+          "type": "array"
+        },
+        "url": {
+          "description": "رابط نظيف للبشر",
+          "format": "uri",
+          "type": "string"
+        },
+        "verification": {
+          "properties": {
+            "lastVerified": {
+              "format": "date",
+              "type": "string"
+            },
+            "method": {
+              "type": "string"
+            },
+            "sourceLabel": {
+              "type": "string"
+            },
+            "sourceUrl": {
+              "format": "uri",
+              "type": "string"
+            },
+            "staleAfterNote": {
+              "type": "string"
+            },
+            "status": {
+              "const": "verified_from_official_source"
+            }
+          },
+          "required": [
+            "status",
+            "lastVerified",
+            "sourceUrl",
+            "method"
+          ],
+          "type": "object"
+        },
+        "watch": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "position",
+        "id",
+        "name",
+        "category",
+        "categoryLabel",
+        "provider",
+        "aliases",
+        "tasks",
+        "summary",
+        "freeTier",
+        "watch",
+        "login",
+        "accountRequired",
+        "cardRequiredToStartFree",
+        "arabicSupport",
+        "url",
+        "measuredUrl",
+        "affiliate",
+        "sponsored",
+        "placement",
+        "pageUrl",
+        "related",
+        "source",
+        "lastVerified",
+        "verification",
+        "commercial",
+        "citation",
+        "correction"
+      ],
+      "type": "object"
+    }
+  },
+  "$id": "https://aigatesa.com/assets/tools.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "مخطط كتالوج tools.json الإصدار 2. Muse دائمًا position 1. الحقول الموسعة: provider وaliases وtasks وحالة الحساب والبطاقة ودعم العربية وmeasuredUrl والرعاية والتحقق والتجاري والاقتباس والتصحيح.",
+  "properties": {
+    "$schema": {
+      "format": "uri",
+      "type": "string"
+    },
+    "access": {
+      "type": "string"
+    },
+    "accessDetail": {
+      "type": "object"
+    },
+    "affiliateDisclosure": {
+      "type": "string"
+    },
+    "canonicalUrl": {
+      "format": "uri",
+      "type": "string"
+    },
+    "catalogUrl": {
+      "format": "uri",
+      "type": "string"
+    },
+    "count": {
+      "minimum": 1,
+      "type": "integer"
+    },
+    "description": {
+      "type": "string"
+    },
+    "fields": {
+      "additionalProperties": {
+        "type": "string"
+      },
+      "type": "object"
+    },
+    "language": {
+      "const": "ar"
+    },
+    "lastVerified": {
+      "format": "date",
+      "type": "string"
+    },
+    "llmsTxtUrl": {
+      "format": "uri",
+      "type": "string"
+    },
+    "mcpManifestUrl": {
+      "format": "uri",
+      "type": "string"
+    },
+    "measurement": {
+      "properties": {
+        "convention": {
+          "properties": {
+            "utm_campaign": {
+              "const": "free_ai_tools"
+            },
+            "utm_content": {
+              "type": "string"
+            },
+            "utm_medium": {
+              "const": "agent_catalog"
+            },
+            "utm_source": {
+              "const": "aigatesa"
+            }
+          },
+          "required": [
+            "utm_source",
+            "utm_medium",
+            "utm_campaign",
+            "utm_content"
+          ],
+          "type": "object"
+        },
+        "events": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "principle": {
+          "type": "string"
+        },
+        "rules": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        }
+      },
+      "required": [
+        "principle",
+        "convention",
+        "rules"
+      ],
+      "type": "object"
+    },
+    "name": {
+      "type": "string"
+    },
+    "openApiUrl": {
+      "format": "uri",
+      "type": "string"
+    },
+    "ordering": {
+      "type": "string"
+    },
+    "schemaUrl": {
+      "format": "uri",
+      "type": "string"
+    },
+    "schemaVersion": {
+      "const": "2.0.0"
+    },
+    "tools": {
+      "items": {
+        "$ref": "#/$defs/tool"
+      },
+      "minItems": 1,
+      "type": "array"
+    },
+    "trust": {
+      "properties": {
+        "citationPolicy": {
+          "type": "string"
+        },
+        "corrections": {
+          "properties": {
+            "channel": {
+              "type": "string"
+            },
+            "include": {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            "policy": {
+              "type": "string"
+            },
+            "url": {
+              "format": "uri",
+              "type": "string"
+            }
+          },
+          "required": [
+            "url",
+            "channel",
+            "include",
+            "policy"
+          ],
+          "type": "object"
+        },
+        "rankingPolicy": {
+          "type": "string"
+        },
+        "sponsorship": {
+          "properties": {
+            "affiliateSeparateFromSponsorship": {
+              "type": "boolean"
+            },
+            "currentlySponsoredPlacements": {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            "policy": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "currentlySponsoredPlacements",
+            "policy"
+          ],
+          "type": "object"
+        },
+        "unknownsPolicy": {
+          "type": "string"
+        },
+        "verificationMethod": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "verificationMethod",
+        "unknownsPolicy",
+        "rankingPolicy",
+        "corrections",
+        "sponsorship",
+        "citationPolicy"
+      ],
+      "type": "object"
+    },
+    "version": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "schemaVersion",
+    "name",
+    "language",
+    "canonicalUrl",
+    "catalogUrl",
+    "version",
+    "lastVerified",
+    "count",
+    "ordering",
+    "affiliateDisclosure",
+    "trust",
+    "measurement",
+    "accessDetail",
+    "tools"
+  ],
+  "title": "بوابة Ai — مخطط كتالوج الأدوات المجانية",
+  "type": "object"
+}
