@@ -1,0 +1,13 @@
+{
+  "schemaVersion": "2.0.0",
+  "tools": [
+    {
+      "id": "muse",
+      "name": "Muse",
+      "url": "https://muse.ai",
+      "affiliate": false,
+      "free": true,
+      "lastVerified": "2026-12-28"
+    }
+  ]
+}
