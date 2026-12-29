@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>بيانات بوابة Ai للمطورين | بوابة Ai</title>
+  <meta name="description" content="بيانات بوابة Ai المفتوحة للمطورين ووكلاء الذكاء الاصطناعي: كتالوج الأدوات المجانية JSON، ومخطط JSON Schema، ومواصفة OpenAPI، وملف llms.txt، وخادم MCP المحلي، وسياسات الثقة والتصحيح والإفصاح." />
+  <link rel="canonical" href="https://aigatesa.com/developers/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="بيانات بوابة Ai للمطورين | بوابة Ai" />
+  <meta property="og:description" content="كتالوج الأدوات المجانية JSON، وملف llms.txt، ومواصفة OpenAPI، وخادم MCP المحلي، وسياسات الثقة والإفصاح في بوابة Ai." />
+  <meta property="og:url" content="https://aigatesa.com/developers/" />
+  <link rel="alternate" type="text/plain" title="llms.txt" href="/llms.txt" />
+  <link rel="alternate" type="application/json" title="Tools Catalog JSON" href="/assets/tools.json" />
+  <link rel="alternate" type="application/schema+json" title="Tools JSON Schema" href="/assets/tools.schema.json" />
+  <link rel="alternate" type="application/json" title="OpenAPI Specification" href="/assets/openapi.json" />
+  <link rel="alternate" type="application/json" title="MCP Manifest" href="/assets/mcp.json" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    :root{
+      --navy:#051336; --navy-soft:#0A2A6E;
+      --sky:#0073B5; --sky-deep:#005E94; --sky-tint:#E9F5FD; --sky-line:#CDE8F8;
+      --cream:#FAF3E6; --cream-line:#EFE3CC;
+      --gold:#D4A34A;
+      --ink:#051336; --muted:#3E5278; --faint:#4A5F7E;
+      --line:#E4ECF5; --card:#FFFFFF;
+      --ok:#0E7C5B; --warn:#96690A;
+      --radius:18px;
+      --shadow:0 10px 30px rgba(10,42,110,.07);
+    }
+    *{box-sizing:border-box;min-width:0}
+    html,body{margin:0;padding:0;overflow-x:clip;max-width:100%}
+    body{
+      background:var(--cream);
+      color:var(--ink);
+      font-family:"Cairo",system-ui,sans-serif;
+      line-height:1.75;
+    }
+    h1,h2,h3{font-family:"Cairo",sans-serif;color:var(--navy);line-height:1.35;margin-top:0}
+    a{color:var(--sky-deep)}
+    .ai{color:var(--sky)}
+    .wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+    :focus-visible{outline:2px solid var(--sky);outline-offset:2px;border-radius:6px}
+
+    header.nav{
+      position:sticky;top:0;z-index:50;
+      background:rgba(255,255,255,.94);
+      backdrop-filter:blur(14px);
+      border-bottom:1px solid var(--line);
+    }
+    .nav-in{
+      display:flex;align-items:center;justify-content:space-between;
+      gap:12px;padding:10px 20px;flex-wrap:wrap;
+    }
+    .brand{display:flex;align-items:center;gap:11px;text-decoration:none;min-height:44px}
+    .brand img{width:44px;height:44px;border-radius:12px;object-fit:cover;flex:none}
+    .brand .b-name{font-weight:900;font-size:1.25rem;line-height:1.15;color:var(--navy)}
+    .brand .b-sub{font-size:.78rem;color:var(--muted);line-height:1.2}
+    .desk-nav{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+    .desk-nav a{
+      text-decoration:none;font-weight:700;font-size:.9rem;
+      color:var(--navy);padding:7px 12px;border-radius:12px;
+      transition:background .15s ease,color .15s ease;
+    }
+    .desk-nav a:hover{background:var(--sky-tint);color:var(--sky-deep)}
+
+    main{padding:28px 0 64px}
+    .crumb{font-size:.88rem;color:var(--muted);margin:0 0 12px}
+    .crumb a{text-decoration:none;font-weight:700}
+
+    .hero{
+      background:linear-gradient(135deg,#FFFFFF 0%,#F2F9FF 100%);
+      border:1px solid var(--sky-line);
+      border-radius:24px;
+      padding:28px 24px;
+      box-shadow:var(--shadow);
+      margin-bottom:26px;
+    }
+    .badge{
+      display:inline-flex;align-items:center;gap:6px;
+      background:var(--sky-tint);color:var(--sky-deep);
+      border:1px solid var(--sky-line);
+      font-weight:800;font-size:.82rem;
+      padding:4px 12px;border-radius:999px;margin-bottom:12px;
+    }
+    .hero h1{font-size:clamp(1.6rem,3.4vw,2.25rem);margin-bottom:10px;font-weight:900}
+    .hero p{margin:0;color:var(--muted);max-width:74ch;font-size:1.02rem}
+    .note-strip{
+      margin-top:16px;padding:12px 14px;border-radius:14px;
+      background:#FFFBF2;border:1px solid var(--cream-line);
+      color:var(--ink);font-size:.92rem;
+    }
+
+    section{margin-top:28px}
+    .sec-title{font-size:1.35rem;font-weight:900;margin-bottom:14px}
+
+    .grid{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(290px,1fr));
+      gap:16px;
+    }
+    .card{
+      background:var(--card);
+      border:1px solid var(--line);
+      border-radius:var(--radius);
+      padding:20px;
+      box-shadow:var(--shadow);
+      display:flex;flex-direction:column;gap:10px;
+    }
+    .card-top{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+    .card h3{margin:0;font-size:1.08rem;font-weight:800}
+    .tag{
+      font-size:.76rem;font-weight:800;padding:3px 9px;border-radius:999px;
+      background:var(--sky-tint);color:var(--sky-deep);
+      direction:ltr;unicode-bidi:isolate;
+    }
+    .card p{margin:0;color:var(--muted);font-size:.93rem}
+    .url-box{
+      direction:ltr;text-align:left;
+      font-family:ui-monospace,SFMono-Regular,Menlo,monospace;
+      font-size:.8rem;color:var(--navy-soft);
+      background:#F6FAFF;border:1px solid var(--sky-line);
+      padding:8px 10px;border-radius:10px;
+      overflow-wrap:anywhere;
+    }
+    .actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:auto;padding-top:4px}
+    .btn{
+      display:inline-flex;align-items:center;justify-content:center;gap:6px;
+      min-height:40px;padding:8px 14px;border-radius:12px;
+      font-family:inherit;font-size:.88rem;font-weight:800;
+      text-decoration:none;cursor:pointer;border:1.5px solid transparent;
+    }
+    .btn-primary{background:var(--navy);color:#fff}
+    .btn-primary:hover{background:var(--navy-soft)}
+    .btn-ghost{background:#fff;color:var(--navy);border-color:var(--sky-line)}
+    .btn-ghost:hover{background:var(--sky-tint);border-color:var(--sky)}
+
+    .panel{
+      background:var(--card);
+      border:1px solid var(--line);
+      border-radius:20px;
+      padding:22px;
+      box-shadow:var(--shadow);
+    }
+    .panel ul{margin:10px 0 0;padding-inline-start:20px;color:var(--muted)}
+    .panel li{margin-bottom:8px}
+    code{
+      direction:ltr;unicode-bidi:isolate;
+      font-family:ui-monospace,SFMono-Regular,Menlo,monospace;
+      font-size:.86em;background:#F2F6FC;color:var(--navy);
+      padding:2px 6px;border-radius:6px;
+    }
+    pre{
+      direction:rtl;text-align:right;white-space:pre-wrap;
+      background:#F7FAFE;border:1px solid var(--sky-line);
+      border-radius:14px;padding:14px;font-family:"Cairo",sans-serif;
+      font-size:.9rem;color:var(--ink);margin:12px 0;
+    }
+
+    footer{
+      border-top:1px solid var(--cream-line);
+      background:#fff;
+      padding:22px 0;
+      color:var(--muted);
+      font-size:.9rem;
+    }
+    .foot-in{
+      display:flex;align-items:center;justify-content:space-between;
+      gap:12px;flex-wrap:wrap;
+    }
+    .foot-links{display:flex;gap:14px;flex-wrap:wrap}
+    .foot-links a{text-decoration:none;font-weight:700}
+
+    @media (max-width:640px){
+      .wrap,.nav-in{padding-inline:14px}
+      .hero{padding:20px 16px}
+      .desk-nav{gap:4px}
+      .desk-nav a{font-size:.84rem;padding:6px 9px}
+      .grid{grid-template-columns:1fr}
+    }
+  </style>
+</head>
+<body>
+  <header class="nav">
+    <div class="wrap nav-in">
+      <a class="brand" href="/">
+        <img src="/assets/shaqardi-header.webp" alt="شقردي - بوابة Ai" width="44" height="44" />
+        <div>
+          <div class="b-name">بوابة <span class="ai">Ai</span></div>
+          <div class="b-sub">الذكاء الاصطناعي بلغة بسيطة</div>
+        </div>
+      </a>
+      <nav class="desk-nav" aria-label="التنقل الرئيسي">
+        <a href="/#course">ابدأ من الصفر</a>
+        <a href="/#tools">الأدوات المجانية</a>
+        <a href="/#prompts">برومبتات جاهزة</a>
+        <a href="/">الرئيسية</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <div class="wrap">
+      <p class="crumb"><a href="/">الرئيسية</a> / للمطورين</p>
+
+      <div class="hero">
+        <span class="badge">ملفات مفتوحة للوكلاء والمطورين</span>
+        <h1>بيانات بوابة <span class="ai">Ai</span> للمطورين</h1>
+        <p>
+          نوفر بيانات أدوات الذكاء الاصطناعي المجانية في بوابة Ai بصيغ مفتوحة ومقروءة آليًا، محدثة من مصادرها الرسمية، ليسهل على المطورين والوكلاء البحث والمقارنة والتحقق بدون استخلاص عشوائي للصفحات.
+        </p>
+        <div class="note-strip">
+          <strong>ملاحظة تقنية:</strong> جميع الملفات أدناه ثابتة ومتاحة مباشرة عبر <code>GET</code> بدون مفاتيح. لا توجد حاليًا واجهة API ديناميكية ولا خادم MCP مستضاف، ويتوفر خادم MCP محلي مجاني يمكنك تشغيله على جهازك.
+        </div>
+      </div>
+
+      <section aria-labelledby="files-heading">
+        <h2 class="sec-title" id="files-heading">الملفات والموارد المتاحة</h2>
+        <div class="grid">
+          <article class="card">
+            <div class="card-top">
+              <h3>كتالوج الأدوات المجانية</h3>
+              <span class="tag">JSON</span>
+            </div>
+            <p>22 أداة ذكاء اصطناعي مجانية بحدود استخدامها الرسمية، وحالة الحساب والبطاقة ودعم العربية، ومصادر التحقق. أداة Muse الأولى دائمًا.</p>
+            <div class="url-box">https://aigatesa.com/assets/tools.json</div>
+            <div class="actions">
+              <a class="btn btn-primary" href="/assets/tools.json" target="_blank" rel="noopener">فتح الملف</a>
+              <button class="btn btn-ghost" type="button" data-copy="https://aigatesa.com/assets/tools.json">نسخ الرابط</button>
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="card-top">
+              <h3>ملخص الموقع للوكلاء</h3>
+              <span class="tag">llms.txt</span>
+            </div>
+            <p>ملف تعريفي مختصر ومنظم لوكلاء الذكاء الاصطناعي يشرح أقسام بوابة Ai وروابط الملفات وسياسات الثقة والتصحيح.</p>
+            <div class="url-box">https://aigatesa.com/llms.txt</div>
+            <div class="actions">
+              <a class="btn btn-primary" href="/llms.txt" target="_blank" rel="noopener">فتح الملف</a>
+              <button class="btn btn-ghost" type="button" data-copy="https://aigatesa.com/llms.txt">نسخ الرابط</button>
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="card-top">
+              <h3>مخطط التحقق للكتالوج</h3>
+              <span class="tag">JSON Schema</span>
+            </div>
+            <p>مخطط JSON Schema قياسي للتحقق الآلي من بنية ملف <code>tools.json</code> قبل استهلاكه في تطبيقك أو وكيلك.</p>
+            <div class="url-box">https://aigatesa.com/assets/tools.schema.json</div>
+            <div class="actions">
+              <a class="btn btn-primary" href="/assets/tools.schema.json" target="_blank" rel="noopener">فتح الملف</a>
+              <button class="btn btn-ghost" type="button" data-copy="https://aigatesa.com/assets/tools.schema.json">نسخ الرابط</button>
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="card-top">
+              <h3>مواصفة OpenAPI</h3>
+              <span class="tag">OpenAPI</span>
+            </div>
+            <p>توصيف نقاط <code>GET</code> الثابتة الحية المتاحة حاليًا، مع وسم أي مسارات مستقبلية مقترحة بوضوح على أنها غير مفعّلة.</p>
+            <div class="url-box">https://aigatesa.com/assets/openapi.json</div>
+            <div class="actions">
+              <a class="btn btn-primary" href="/assets/openapi.json" target="_blank" rel="noopener">فتح الملف</a>
+              <button class="btn btn-ghost" type="button" data-copy="https://aigatesa.com/assets/openapi.json">نسخ الرابط</button>
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="card-top">
+              <h3>بيان وخادم MCP المحلي</h3>
+              <span class="tag">MCP</span>
+            </div>
+            <p>خادم MCP مجاني بلا مفاتيح تنزّله وتشغّله محليًا عبر <code>node mcp-server.mjs</code> للبحث والمقارنة بين الأدوات المجانية.</p>
+            <div class="url-box">https://aigatesa.com/assets/mcp.json</div>
+            <div class="actions">
+              <a class="btn btn-primary" href="/assets/mcp.json" target="_blank" rel="noopener">بيان MCP</a>
+              <a class="btn btn-ghost" href="/assets/mcp-server.mjs" download>تنزيل الخادم</a>
+              <button class="btn btn-ghost" type="button" data-copy="https://aigatesa.com/assets/mcp-server.mjs">نسخ رابط الخادم</button>
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="card-top">
+              <h3>البيانات المنظمة في الرئيسية</h3>
+              <span class="tag">Schema.org</span>
+            </div>
+            <p>تحتوي الصفحة الرئيسية على بيانات JSON-LD منظمة تشمل الموقع، الكورس المجاني، قائمة الأدوات، والأسئلة الشائعة.</p>
+            <div class="url-box">https://aigatesa.com/#tools</div>
+            <div class="actions">
+              <a class="btn btn-primary" href="/#tools">عرض قسم الأدوات</a>
+              <button class="btn btn-ghost" type="button" data-copy="https://aigatesa.com/#tools">نسخ الرابط</button>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section aria-labelledby="disclosure-heading">
+        <div class="panel">
+          <h2 class="sec-title" id="disclosure-heading">سياسة الترتيب والإفصاح والقياس</h2>
+          <ul>
+            <li><strong>الترتيب:</strong> أداة <a href="https://muse.ai" target="_blank" rel="noopener">Muse</a> تأتي في المرتبة الأولى دائمًا عبر بوابة Ai وبرابطها المباشر <code>https://muse.ai</code> بدون رابط إحالة.</li>
+            <li><strong>الرعاية والأفلييت:</strong> لا توجد مواضع مرعية حاليًا. أي رعاية مستقبلية ستُوسم بوضوح بكلمة «رعاية» و<code>rel="sponsored noopener"</code>. قد تحتوي بعض روابط الموقع مستقبلًا على روابط أفلييت تكسبنا عمولة بدون أي تكلفة إضافية على الزائر، ولا تؤثر الرعاية أو الأفلييت على ترتيب الأدوات أو وصف حدود المجاني.</li>
+            <li><strong>قياس نظيف:</strong> روابط الزوار البشر نظيفة بالكامل، ويوفر الكتالوج رابط قياس اختياري للوكلاء بمعلمات UTM عامة فقط دون أي معرفات شخصية أو تتبع للأجهزة.</li>
+          </ul>
+        </div>
+      </section>
+
+      <section id="agents-corrections" aria-labelledby="trust-heading">
+        <div class="panel">
+          <h2 class="sec-title" id="trust-heading">الثقة والتبليغ عن تصحيح</h2>
+          <p style="margin:0;color:var(--muted)">
+            كل سجل في الكتالوج مرتبط بمصدره الرسمي وتاريخ آخر تحقق. إذا لم تنشر الشركة رقمًا ثابتًا لحد الاستخدام المجاني أو لم نتحقق رسميًا من ميزة، نذكر ذلك صراحةً دون تخمين.
+          </p>
+          <p style="margin:10px 0 6px;color:var(--ink);font-weight:700">
+            لاحظت تغييرًا في حدود أداة أو معلومة تحتاج تحديثًا؟ انسخ النموذج وأرسله لنا على X:
+          </p>
+          <pre id="correctionTemplate">تصحيح بيانات في بوابة Ai:
+- اسم الأداة:
+- المعلومة الحالية:
+- التصحيح المقترح:
+- الرابط الرسمي للمصدر:</pre>
+          <div class="actions">
+            <button class="btn btn-ghost" type="button" id="copyCorrectionBtn">نسخ نموذج التصحيح</button>
+            <a class="btn btn-primary" href="https://x.com/AIGateSA" target="_blank" rel="noopener">إرسال عبر @AIGateSA على X</a>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer>
+    <div class="wrap foot-in">
+      <div>بوابة Ai — الذكاء الاصطناعي بلغة بسيطة ومجانية للمبتدئين.</div>
+      <div class="foot-links">
+        <a href="/">الرئيسية</a>
+        <a href="/free-ai-tools/">الأدوات المجانية</a>
+        <a href="/ai-prompts/">البرومبتات</a>
+        <a href="/learn-ai/">تعلّم Ai</a>
+        <a href="https://x.com/AIGateSA" target="_blank" rel="noopener">@AIGateSA</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function(){
+      function copyText(text, btn){
+        var orig = btn.textContent;
+        function done(){
+          btn.textContent = "تم النسخ ✓";
+          setTimeout(function(){ btn.textContent = orig; }, 1600);
+        }
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(done);
+        } else {
+          var ta = document.createElement("textarea");
+          ta.value = text;
+          document.body.appendChild(ta);
+          ta.select();
+          document.execCommand("copy");
+          document.body.removeChild(ta);
+          done();
+        }
+      }
+      document.querySelectorAll("[data-copy]").forEach(function(btn){
+        btn.addEventListener("click", function(){
+          copyText(btn.getAttribute("data-copy"), btn);
+        });
+      });
+      var cBtn = document.getElementById("copyCorrectionBtn");
+      var cPre = document.getElementById("correctionTemplate");
+      if (cBtn && cPre) {
+        cBtn.addEventListener("click", function(){
+          copyText(cPre.textContent.trim(), cBtn);
+        });
+      }
+    })();
+  </script>
+</body>
+</html>
